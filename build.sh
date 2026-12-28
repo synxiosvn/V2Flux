@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Magic V2Ray — release builder.
+# V2Flux — release builder.
 #
 # Builds the APKs only. There is no separate zip packaging step any more: each
 # APK is also a flashable module zip (rename .apk -> .zip), because it carries
@@ -9,7 +9,7 @@
 #
 #   ./build.sh                     -> APKs: arm64-v8a, armeabi-v7a, x86_64, x86 and universal
 #   ./build.sh --update-xray       -> force rebuild of xray even if up to date
-#   ./build.sh --update-helper     -> force rebuild of xhuskydg_helper even if up to date
+#   ./build.sh --update-helper     -> force rebuild of v2flux_helper even if up to date
 #   ./build.sh --update-busybox    -> force rebuild of busybox even if up to date
 #   ./build.sh --prepare           -> first-time setup only (no build): submodules, and whatever of
 #                                     JDK 17 / Go / Android SDK + NDK / Gradle / BoringSSL is missing,
@@ -22,16 +22,16 @@
 # module/bin/<arch>/xray.version with a hash of the sources, and rebuilt whenever
 # they change or --update-xray was passed.
 #
-# xhuskydg_helper is built from source in native/ (C++ applets in native/jni,
+# v2flux_helper is built from source in native/ (C++ applets in native/jni,
 # the C service daemon in native/jni/service) with the Android NDK. The result
-# is cached per-arch in module/bin/<arch>/xhuskydg_helper, stamped in
-# module/bin/<arch>/xhuskydg_helper.version with a hash of native/ + build settings, and
+# is cached per-arch in module/bin/<arch>/v2flux_helper, stamped in
+# module/bin/<arch>/v2flux_helper.version with a hash of native/ + build settings, and
 # rebuilt whenever the sources change or --update-helper is passed.
 # The helper only runs the xray it was built with: build_helper hashes module/bin/<arch>/xray (SHA-256) and compiles
 # the digest in (-DMV_XRAY_SHA256, native/jni/service/xray_verify.c). The service daemon, `openxtun` and `vpnrun`
 # refuse to exec any xray binary with a different digest. The digest is part of the helper's cache stamp, so a
 # changed xray always rebuilds the helper; verify_flashable also checks that each APK carries that exact xray.
-# It also carries curl (`xhuskydg_helper curl ...`): native/curl is vendored curl-android (curl tool + libcurl +
+# It also carries curl (`v2flux_helper curl ...`): native/curl is vendored curl-android (curl tool + libcurl +
 # nghttp2/nghttp3/ngtcp2) compiled with the NDK and linked against BoringSSL, which build.sh downloads (Maven
 # Central AAR, cached in native/curl/.deps; MV_BORINGSSL_DIR / MV_BORINGSSL_VERSION override it).
 #
@@ -172,7 +172,7 @@ build_xray() {
     echo "    built ${dest}/xray ($(du -h "${dest}/xray" | cut -f1))"
 }
 
-# Builds module/bin/<arch>/xhuskydg_helper from native/. The service daemon is plain C
+# Builds module/bin/<arch>/v2flux_helper from native/. The service daemon is plain C
 # (compiled with the C driver, clang) and the applets are C++ (clang++); both are
 # linked statically by clang++. Skipped when the cached binary matches the hash
 # of the current sources and build settings.
@@ -272,7 +272,7 @@ build_curl_lib() {
     echo -n "$hash" > "$out/.stamp"
 }
 
-# SHA-256 of the xray binary built for <arch>; baked into that arch's xhuskydg_helper.
+# SHA-256 of the xray binary built for <arch>; baked into that arch's v2flux_helper.
 xray_sha256() { sha256sum "module/bin/$1/xray" | cut -d' ' -f1; }
 
 helper_src_hash() {
@@ -289,12 +289,12 @@ helper_src_hash() {
 build_helper() {
     local arch="$1"
     local dest="module/bin/${arch}"
-    local vfile="${dest}/xhuskydg_helper.version"
+    local vfile="${dest}/v2flux_helper.version"
     need "${dest}/xray"          # build_xray runs first: its digest is compiled into the helper
     local xsha; xsha=$(xray_sha256 "$arch")
     local hash; hash=$(helper_src_hash "$arch")
-    if [[ "$FORCE_UPDATE_HELPER" != "1" && -x "${dest}/xhuskydg_helper" && -f "$vfile" && "$(cat "$vfile")" == "$hash" ]]; then
-        echo "==> module/bin/${arch}/xhuskydg_helper is up to date, skipping build"
+    if [[ "$FORCE_UPDATE_HELPER" != "1" && -x "${dest}/v2flux_helper" && -f "$vfile" && "$(cat "$vfile")" == "$hash" ]]; then
+        echo "==> module/bin/${arch}/v2flux_helper is up to date, skipping build"
         return
     fi
     local triple
@@ -313,7 +313,7 @@ build_helper() {
     fetch_boringssl "$arch"; locate_boringssl "$arch"
     build_curl_lib "$arch" "$cc" "${tc}/llvm-ar"
 
-    echo "==> building xhuskydg_helper for ${arch} (NDK: ${ndk}, xray sha256 ${xsha})"
+    echo "==> building v2flux_helper for ${arch} (NDK: ${ndk}, xray sha256 ${xsha})"
     local obj; obj=$(mktemp -d)
     local cflags=(-std=gnu11 -D_GNU_SOURCE -Os -ffunction-sections -fdata-sections
                   -fstack-protector-strong -Wall -Wextra -Wno-override-init
@@ -334,12 +334,12 @@ build_helper() {
     mkdir -p "$dest"
     # curl's archive comes before BoringSSL (it needs it); zlib is the NDK's static libz.a.
     "$cxx" "${objs[@]}" "native/curl/.build/${arch}/libmvcurl.a" "$BSSL_SSL" "$BSSL_CRYPTO" \
-        -static -Wl,--gc-sections "$PAGE_LDFLAG" -lz -o "${obj}/xhuskydg_helper"
-    "${tc}/llvm-strip" "${obj}/xhuskydg_helper"
-    install -m 0755 "${obj}/xhuskydg_helper" "${dest}/xhuskydg_helper"
+        -static -Wl,--gc-sections "$PAGE_LDFLAG" -lz -o "${obj}/v2flux_helper"
+    "${tc}/llvm-strip" "${obj}/v2flux_helper"
+    install -m 0755 "${obj}/v2flux_helper" "${dest}/v2flux_helper"
     echo -n "$hash" > "$vfile"
     rm -rf "$obj"
-    echo "    built ${dest}/xhuskydg_helper ($(du -h "${dest}/xhuskydg_helper" | cut -f1))"
+    echo "    built ${dest}/v2flux_helper ($(du -h "${dest}/v2flux_helper" | cut -f1))"
 }
 
 # bpf2socks (native/bpf2socks): the eBPF-to-SOCKS bridge of the root bpf2socks mode. Its own
@@ -392,14 +392,14 @@ build_busybox() {
 
 # Stages the executables as fake JNI libs so the APK can carry them per
 # ABI. The package manager extracts lib*.so to nativeLibraryDir; the app then
-# copies them to /data/adb/modules/magic_v2ray/bin/ as root.
+# copies them to /data/adb/modules/v2flux/bin/ as root.
 stage_jnilibs() {
     local arch="$1"
     local dst="app/src/main/jniLibs/${arch}"
-    need "module/bin/${arch}/xray" "module/bin/${arch}/xhuskydg_helper" "module/bin/${arch}/busybox" "module/bin/${arch}/bpf2socks"
+    need "module/bin/${arch}/xray" "module/bin/${arch}/v2flux_helper" "module/bin/${arch}/busybox" "module/bin/${arch}/bpf2socks"
     mkdir -p "$dst"
     install -m 0755 "module/bin/${arch}/xray"             "$dst/libxray.so"
-    install -m 0755 "module/bin/${arch}/xhuskydg_helper"  "$dst/libxhuskydg_helper.so"
+    install -m 0755 "module/bin/${arch}/v2flux_helper"  "$dst/libv2flux_helper.so"
     install -m 0755 "module/bin/${arch}/busybox"          "$dst/libbusybox.so"
     install -m 0755 "module/bin/${arch}/bpf2socks"        "$dst/libbpf2socks.so"
     echo "    staged $dst"
@@ -638,7 +638,7 @@ verify_flashable() {
         *)             abis="arm64-v8a armeabi-v7a x86_64 x86" ;;
     esac
     for abi in $abis; do
-        for lib in libxray.so libxhuskydg_helper.so libbusybox.so libbpf2socks.so; do
+        for lib in libxray.so libv2flux_helper.so libbusybox.so libbpf2socks.so; do
             grep -q " lib/${abi}/${lib}\$" <<<"$list" || { echo "!! $f is missing lib/${abi}/${lib}" >&2; exit 1; }
         done
         # the xray in the APK must be the one whose digest this ABI's helper has compiled in

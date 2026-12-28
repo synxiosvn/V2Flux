@@ -4,7 +4,7 @@
  * one Java process running through app_process, from the module's copy of the APK:
  *
  *     CLASSPATH=<moddir>/app.apk app_process /system/bin --nice-name=mv2r_webui \
- *         com.huskydg.magicv2ray.RemoteWebMain <moddir> <DATADIR> <RUN_DIR>
+ *         vn.synxiosvn.v2flux.RemoteWebMain <moddir> <DATADIR> <RUN_DIR>
  *
  * It runs as root like this service. The Java side refuses to start without credentials as well; this file only
  * decides whether to try. The process polls the config file and exits when it changed, so a new port, address or
@@ -28,7 +28,7 @@
 #define WEBUI_LOG      DATADIR "/webui.log"
 #define WEBUI_LOG_MAX  (256 * 1024)
 #define WEBUI_POLL_MS  3000
-#define WEBUI_MAIN     "com.huskydg.magicv2ray.RemoteWebMain"
+#define WEBUI_MAIN     "vn.synxiosvn.v2flux.RemoteWebMain"
 
 extern char **environ;
 

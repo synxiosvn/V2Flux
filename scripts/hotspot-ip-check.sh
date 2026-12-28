@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # Standalone hotspot check: fake a hotspot client (veth + network namespace) and compare the public IP the client
-# sees with the public IP of the phone itself. Needs nothing from Magic V2Ray or any other app: it only tests what
+# sees with the public IP of the phone itself. Needs nothing from V2Flux or any other app: it only tests what
 # is running on the phone (a transparent proxy, a VPN, plain tethering, ...).
 #
 #   su -c 'sh hotspot-ip-check.sh'          PASS when client IP == phone IP

@@ -10,7 +10,7 @@
 // Implemented in openxtun.cpp / dnsjson.cpp (renamed from their old main()).
 int run_openxtun(int argc, char* argv[]);
 int run_dnsjson(int argc, char* argv[]);
-// Implemented in service/service_main.c (C, magic_v2ray daemon; formerly its own main()).
+// Implemented in service/service_main.c (C, v2flux daemon; formerly its own main()).
 extern "C" int run_service(int argc, char* argv[]);
 // Implemented in vpnrun.cpp (non-root mode: receive the VpnService tun fd, then exec xray).
 int run_vpnrun(int argc, char* argv[]);
@@ -39,7 +39,7 @@ static void print_usage(const char* prog) {
               << "  " << prog << " curl [curl args...]   (full curl tool: HTTP/1-3, TLS via BoringSSL)\n";
 }
 
-// Applets reachable through a symlink named after them (e.g. bin/curl -> xhuskydg_helper),
+// Applets reachable through a symlink named after them (e.g. bin/curl -> v2flux_helper),
 // BusyBox-style: when argv[0]'s basename is a subcommand name, that subcommand runs and every
 // argument belongs to it.
 static bool is_applet_name(const std::string& n) {

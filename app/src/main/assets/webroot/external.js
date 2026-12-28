@@ -1,11 +1,11 @@
 // ===== External control: magicv2ray://connect, intents, trusted apps ("Access permissions" tab) =====
 //
-// Another app or a web page asks Magic V2Ray to use a node, and/or other settings, for a while:
+// Another app or a web page asks V2Flux to use a node, and/or other settings, for a while:
 //
 //   magicv2ray://connect?uri=<urlencoded node uri>&name=<display name>&exclude=<package,package>
 //                       &overrides=<base64url JSON>
 //   magicv2ray://disconnect
-//   startActivity / sendBroadcast with the action com.huskydg.magicv2ray.action.CONNECT | DISCONNECT
+//   startActivity / sendBroadcast with the action vn.synxiosvn.v2flux.action.CONNECT | DISCONNECT
 //     and the extras uri, name, exclude, overrides              (see ExternalSession.java)
 //
 // `uri` is optional when `overrides` is given: the node the user selected keeps being used. Besides a normal node uri it
@@ -40,7 +40,7 @@
 // is not the caller itself, is confirmed. A request with setting overrides is confirmed too, unless the app is trusted and sends the same overrides as when it was allowed;
 // new or changed overrides are confirmed again ("Always allow" remembers them).
 
-const EXT_SELF_PKG = 'com.huskydg.magicv2ray';
+const EXT_SELF_PKG = 'vn.synxiosvn.v2flux';
 const EXT_SESSION_EXCLUDE_NAME = 'excludelist.session.txt';
 const EXT_NAME_MAX = 60;
 const EXT_GENERIC_REMARKS = ['SOCKS', 'HTTP Proxy', 'Unnamed Node', 'Hysteria2', 'MASQUE'];
@@ -306,7 +306,7 @@ function _extConfirm(info) {
         const set = (id, text) => { $(id).textContent = text; };
         const native = !!(req.caller && !req.browser);
 
-        // the question, with the app name in bold: "Allow <b>app</b> to connect through Magic V2Ray?"
+        // the question, with the app name in bold: "Allow <b>app</b> to connect through V2Flux?"
         const who = native ? (req.callerLabel || req.caller)
             : req.caller ? t('ext_who_web') : t('ext_who_unknown');
         const q = $('ext-question');
@@ -571,7 +571,7 @@ async function _extHandleConnectInner(req) {
     _markStatusPending();
     renderExtBanner();
     _extMsg(req, t('ext_connected', { name }), 'success');
-    // The user stays where they are: a silent request never brings Magic V2Ray forward. Only when the app had to be
+    // The user stays where they are: a silent request never brings V2Flux forward. Only when the app had to be
     // started for it (cold start) does it step back again, to the app that asked.
     if (silent ? req.cold === true : (req.caller && !req.browser)) {
         if (typeof window.ksu.moveToBack === 'function') window.ksu.moveToBack();
@@ -623,7 +623,7 @@ async function _extStart(req, ov, name, excludes, configText, nodeInfo) {
     try {
         const wasRunning = prev.active
             ? prev.wasRunning       // a session is already on: what it remembered is still the user's own state
-            : (await _extExec(`${MODDIR}/bin/xhuskydg_helper proxy_control status`)).out === 'running';
+            : (await _extExec(`${MODDIR}/bin/v2flux_helper proxy_control status`)).out === 'running';
 
         // Everything below is computed first, then written to OVERRIDE_DIR only.
         const merged = await _extWithOverlay(ov, async s => JSON.parse(JSON.stringify(s)));
@@ -673,10 +673,10 @@ async function _extStart(req, ov, name, excludes, configText, nodeInfo) {
         }
 
         // A full restart: the exclusion list and the network settings are read when the VPN / the iptables rules are built.
-        const r = await _extExec(`${MODDIR}/bin/xhuskydg_helper proxy_control restart`);
+        const r = await _extExec(`${MODDIR}/bin/v2flux_helper proxy_control restart`);
         let up = false;
         for (let i = 0; i < 4 && !up && r.errno === 0; i++) {
-            up = (await _extExec(`${MODDIR}/bin/xhuskydg_helper proxy_control status`)).out === 'running';
+            up = (await _extExec(`${MODDIR}/bin/v2flux_helper proxy_control status`)).out === 'running';
             if (!up) await _extSleep(1500);
         }
         if (!up) {
@@ -715,7 +715,7 @@ async function extReconcile() {
     if (_extReconciling || !extState().active) return;
     _extReconciling = true;
     try {
-        const st = (await _extExec(`${MODDIR}/bin/xhuskydg_helper proxy_control status`)).out;
+        const st = (await _extExec(`${MODDIR}/bin/v2flux_helper proxy_control status`)).out;
         const hasBase = (await _extExec(`[ -s ${shQuote(OVERRIDE_DIR + '/config.v3.json')} ] && echo y`)).out === 'y';
         if (st === 'running' && hasBase) return;
         const r = await _extCall('extAbandon');     // too young a session is left alone (its engine may be starting)

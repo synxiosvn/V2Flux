@@ -1,17 +1,17 @@
 #!/system/bin/sh
 #
-# Magic V2Ray — installer stub, manager "Action" button.
+# V2Flux — installer stub, manager "Action" button.
 #
 # This zip is only a catalog entry: it carries module.prop and this script.
-# Tapping Action downloads the Magic V2Ray APK of the same version from the
+# Tapping Action downloads the V2Flux APK of the same version from the
 # GitHub release, checks its SHA-256 (pinned when the stub was built), installs
 # it and opens it. On first launch the app installs the real module
-# (service.sh, xray, ...) over this stub in /data/adb/modules/magic_v2ray.
+# (service.sh, xray, ...) over this stub in /data/adb/modules/v2flux.
 #
 # The @...@ placeholders are filled in by stub/build-stub.sh.
 # Output goes straight to the manager's action dialog, so keep it short.
 
-PKG="com.huskydg.magicv2ray"
+PKG="vn.synxiosvn.v2flux"
 VERSION="@VERSION@"
 VERSION_CODE="@VERSION_CODE@"
 BASE_URL="@BASE_URL@"
@@ -23,7 +23,7 @@ APK_ARM32="@APK_ARM32@"
 SHA_ARM32="@SHA_ARM32@"
 APK_X86="@APK_X86@"
 SHA_X86="@SHA_X86@"
-TMPAPK="/data/local/tmp/magic_v2ray_install.apk"
+TMPAPK="/data/local/tmp/v2flux_install.apk"
 
 trap 'rm -f "$TMPAPK"' EXIT
 
@@ -33,7 +33,7 @@ installed_code() {
 }
 
 launch() {
-    echo "Starting Magic V2Ray..."
+    echo "Starting V2Flux..."
     if ! am start --user 0 -n "$PKG/.MainActivity" >/dev/null 2>&1; then
         # Fallback: let the package manager resolve the launcher activity.
         monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 \
@@ -117,7 +117,7 @@ if [ "$(sha256_of "$TMPAPK")" != "$SHA" ]; then
 fi
 
 chmod 644 "$TMPAPK"
-echo "Installing Magic V2Ray app..."
+echo "Installing V2Flux app..."
 PMOUT="$(pm install -r "$TMPAPK" 2>&1)"
 case "$PMOUT" in
     *Success*) echo "App installed." ;;

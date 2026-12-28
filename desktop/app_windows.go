@@ -22,8 +22,8 @@ import (
 )
 
 const (
-	appOrigin = "https://magicv2ray.invalid" // .invalid can never resolve on a network
-	title     = "Magic V2Ray"
+	appOrigin = "https://v2flux.invalid" // .invalid can never resolve on a network
+	title     = "V2Flux"
 
 	wmDestroy, wmSize, wmClose, wmApp = 0x0002, 0x0005, 0x0010, 0x8000
 )
@@ -198,7 +198,7 @@ func serve(handler http.Handler, req *edge.ICoreWebView2WebResourceRequest, args
 func run() {
 	runtime.LockOSThread()
 	// the third result of Call is GetLastError
-	if _, _, e := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(utf16("Local\\MagicV2RayPC")))); e == syscall.ERROR_ALREADY_EXISTS {
+	if _, _, e := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(utf16("Local\\V2FluxPC")))); e == syscall.ERROR_ALREADY_EXISTS {
 		if other, _, _ := pFind.Call(uintptr(unsafe.Pointer(utf16(title))), uintptr(unsafe.Pointer(utf16(title)))); other != 0 {
 			pShow.Call(other, 5) // it may be hidden in the tray
 			pShow.Call(other, 9)

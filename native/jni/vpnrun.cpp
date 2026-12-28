@@ -1,4 +1,4 @@
-// `xhuskydg_helper vpnrun <socket-name> <program> [args...]`
+// `v2flux_helper vpnrun <socket-name> <program> [args...]`
 //
 // Non-root mode glue. A normal Android process cannot hand a file descriptor to a child
 // (java.lang.ProcessBuilder closes everything above stderr), but the VpnService tun fd is

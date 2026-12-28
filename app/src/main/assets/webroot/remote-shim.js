@@ -100,11 +100,11 @@
     var ROUTES = [
         // Log tab: root reads the service's ring buffer, non-root tails / truncates the log file
         [new RegExp("^(" + WORD + ")\\s+proxy_control\\s+log_read\\s+([0-9]{1,4})$"), function (m, cb) {
-            if (unq(m[1]) !== MOD + '/bin/xhuskydg_helper') return finish(cb, NOPE, '', 'not allowed');
+            if (unq(m[1]) !== MOD + '/bin/v2flux_helper') return finish(cb, NOPE, '', 'not allowed');
             readLog(m[2], cb);
         }],
         [new RegExp("^(" + WORD + ")\\s+proxy_control\\s+log_flush$"), function (m, cb) {
-            if (unq(m[1]) !== MOD + '/bin/xhuskydg_helper') return finish(cb, NOPE, '', 'not allowed');
+            if (unq(m[1]) !== MOD + '/bin/v2flux_helper') return finish(cb, NOPE, '', 'not allowed');
             clearLog(cb);
         }],
         [new RegExp("^tail -n ([0-9]{1,4}) " + WORD + " 2>/dev/null$"), function (m, cb) { readLog(m[1], cb); }],
@@ -121,11 +121,11 @@
         [/^\[ -f '[^']*\/run\/time_res' \] && echo 1 \|\| echo 0$/, function (m, cb) {
             xhr('GET', '/api/latency', null, true, function (r) { finish(cb, 0, r.running ? '1' : '0', ''); });
         }],
-        // <moddir>/bin/xhuskydg_helper proxy_control <verb> [mac [n]] [>/dev/null 2>&1 (; echo $? | && cat <file>)]
+        // <moddir>/bin/v2flux_helper proxy_control <verb> [mac [n]] [>/dev/null 2>&1 (; echo $? | && cat <file>)]
         [new RegExp("^(" + WORD + ")\\s+proxy_control\\s+([a-z_]+)((?:\\s+[0-9a-fA-F:]+){0,2})\\s*(>/dev/null 2>&1\\s*(?:;\\s*echo \\$\\?|&&\\s*cat\\s+" + WORD + "))?\\s*$"),
             function (m, cb) {
                 var bin = unq(m[1]), verb = m[2], args = (m[3] || '').trim() ? m[3].trim().split(/\s+/) : [], tail = m[4] || '';
-                if (bin !== MOD + '/bin/xhuskydg_helper') return finish(cb, NOPE, '', 'not allowed');
+                if (bin !== MOD + '/bin/v2flux_helper') return finish(cb, NOPE, '', 'not allowed');
                 if (TRAFFIC.test(verb)) {
                     var quiet = tail.indexOf('echo') >= 0;
                     if (verb === 'poll' || verb === 'traffic_poll' || tail.indexOf('cat') >= 0) {
@@ -205,9 +205,9 @@
             var name = tmp.slice(dir.length + 1, -4);
             xhr('POST', '/api/geo/install', { src: unq(m[2]), name: name }, true, function (r) { finish(cb, 0, r.result || 'FAIL_DL', r.error); });
         }],
-        // `timeout N '<moddir>/bin/xhuskydg_helper' tcping 'host[,host]' PORT MS 2>/dev/null` (node TCPing, pre-check of Get flag)
+        // `timeout N '<moddir>/bin/v2flux_helper' tcping 'host[,host]' PORT MS 2>/dev/null` (node TCPing, pre-check of Get flag)
         [new RegExp("^timeout\\s+[0-9]+\\s+(" + WORD + ")\\s+tcping\\s+(" + WORD + ")\\s+([0-9]{1,5})\\s+([0-9]{1,5})(?:\\s+2>/dev/null)?\\s*$"), function (m, cb) {
-            if (unq(m[1]) !== MOD + '/bin/xhuskydg_helper') return finish(cb, NOPE, '', 'not allowed');
+            if (unq(m[1]) !== MOD + '/bin/v2flux_helper') return finish(cb, NOPE, '', 'not allowed');
             xhr('POST', '/api/tcping', { host: unq(m[2]), port: +m[3], timeoutMs: +m[4] }, true, function (r) {
                 finish(cb, r.ok ? 0 : 1, r._status === 0 || r.ms === undefined ? '-1' : String(r.ms), r.error);
             });

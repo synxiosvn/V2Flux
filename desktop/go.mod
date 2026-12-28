@@ -1,4 +1,4 @@
-module magicv2ray/desktop
+module v2flux/desktop
 
 go 1.24
 

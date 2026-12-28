@@ -3,8 +3,14 @@ name: CI
 on:
   push:
     branches: [ "**" ]
+    tags: [ "v*" ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a GitHub Release from this run (main branch only)"
+        type: boolean
+        default: false
 
 jobs:
   shell:
@@ -46,7 +52,7 @@ jobs:
             -e SC2148 customize.sh
 
   native:
-    name: Native (xhuskydg_helper)
+    name: Native (v2flux_helper)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -68,9 +74,9 @@ jobs:
           done
           # the curl applet (native/curl) needs the NDK + BoringSSL; the host link uses a stub for run_curl
           printf 'int run_curl(int a, char **v) { (void)a; (void)v; return 0; }\n' | gcc -x c -c - -o /tmp/o/curl_stub.o
-          g++ /tmp/o/*.o -o /tmp/xhuskydg_helper -lpthread
+          g++ /tmp/o/*.o -o /tmp/v2flux_helper -lpthread
           # no args / bad flag must print usage and not touch the system
-          /tmp/xhuskydg_helper service -x 2>&1 | grep -q 'usage: xhuskydg_helper service'
+          /tmp/v2flux_helper service -x 2>&1 | grep -q 'usage: v2flux_helper service'
 
       # iptables engine against a fake kernel (ASan + UBSan).
       - name: iptables engine tests
@@ -254,8 +260,8 @@ jobs:
           path: |
             module/bin/*/xray
             module/bin/*/xray.version
-            module/bin/*/xhuskydg_helper
-            module/bin/*/xhuskydg_helper.version
+            module/bin/*/v2flux_helper
+            module/bin/*/v2flux_helper.version
           key: bins-xray-${{ hashFiles('core/xray-core/**') }}-helper-${{ hashFiles('native/**') }}-build-${{ hashFiles('build.sh') }}
 
       # Secret MV2R_KEYSTORE_ENV = the whole content of MV2R_KEYSTORE.env
@@ -278,8 +284,24 @@ jobs:
             echo "$MV_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "MV_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
           else
-            echo "::error::neither secret MV2R_KEYSTORE_ENV nor MV_KEYSTORE_BASE64 is set"
-            exit 1
+            # No signing secret configured (fresh fork): generate an ephemeral
+            # keystore in the runner so the APKs still install. The signature
+            # WILL change on the next release until a fixed keystore is put in
+            # the MV2R_KEYSTORE_ENV / MV_KEYSTORE_BASE64 secrets; users would
+            # then have to uninstall before updating. Never commit a keystore.
+            echo "::warning::no signing secret set; using an ephemeral keystore for this run"
+            KS_PASS="$(openssl rand -hex 16)"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storetype PKCS12 \
+              -alias v2flux -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PASS" -keypass "$KS_PASS" \
+              -dname "CN=V2Flux, O=SynxiosVN, C=VN" >/dev/null 2>&1
+            {
+              echo "MV_KEYSTORE_BASE64=$(base64 -w0 "$RUNNER_TEMP/release.jks")"
+              echo "MV_KEYSTORE_PASSWORD=$KS_PASS"
+              echo "MV_KEY_ALIAS=v2flux"
+              echo "MV_KEY_PASSWORD=$KS_PASS"
+            } > MV2R_KEYSTORE.env
+            chmod 600 MV2R_KEYSTORE.env
           fi
 
       # APKs only (build.sh checks each one doubles as a flashable module zip).
@@ -298,9 +320,9 @@ jobs:
 
       - name: Run release packager
         env:
-          MV_KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.MV_KEYSTORE_PASSWORD || '' }}
-          MV_KEY_ALIAS: ${{ github.event_name != 'pull_request' && secrets.MV_KEY_ALIAS || '' }}
-          MV_KEY_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.MV_KEY_PASSWORD || '' }}
+          MV_KEYSTORE_PASSWORD: ${{ github.event_name != 'pull_request' && (secrets.MV_KEYSTORE_PASSWORD || env.MV_KEYSTORE_PASSWORD) || '' }}
+          MV_KEY_ALIAS: ${{ github.event_name != 'pull_request' && (secrets.MV_KEY_ALIAS || env.MV_KEY_ALIAS) || '' }}
+          MV_KEY_PASSWORD: ${{ github.event_name != 'pull_request' && (secrets.MV_KEY_PASSWORD || env.MV_KEY_PASSWORD) || '' }}
         run: |
           chmod +x build.sh
           ./build.sh
@@ -322,35 +344,35 @@ jobs:
       - name: Upload arm64-v8a artifact
         uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-arm64-v8a
+          name: v2flux-arm64-v8a
           path: dist/*-arm64-v8a.apk
           if-no-files-found: error
 
       - name: Upload x86_64 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-x86_64
+          name: v2flux-x86_64
           path: dist/*-x86_64.apk
           if-no-files-found: error
 
       - name: Upload armeabi-v7a artifact
         uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-armeabi-v7a
+          name: v2flux-armeabi-v7a
           path: dist/*-armeabi-v7a.apk
           if-no-files-found: error
 
       - name: Upload x86 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-x86
+          name: v2flux-x86
           path: dist/*-x86.apk
           if-no-files-found: error
 
       - name: Upload universal artifact
         uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-universal
+          name: v2flux-universal
           path: dist/*-universal.apk
           if-no-files-found: error
 
@@ -399,13 +421,13 @@ jobs:
           file_ver=$(printf '%s' "$ver" | tr ' /&' '_')
           MV_VERSION="$ver" sh desktop/build.sh windows
           mkdir -p dist
-          cp desktop/dist/MagicV2Ray-Setup.exe "dist/magic_v2ray-${file_ver}-windows-x64-setup.exe"
+          cp desktop/dist/V2Flux-Setup.exe "dist/v2flux-${file_ver}-windows-x64-setup.exe"
           ls -la dist
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-windows
+          name: v2flux-windows
           path: dist/*-windows-x64-setup.exe
           if-no-files-found: error
 
@@ -430,13 +452,13 @@ jobs:
           if [ "$GITHUB_REF" = "refs/heads/alpha" ]; then ver="x-alpha-build-${GITHUB_SHA::8}"; fi
           for arch in amd64 arm64; do
             MV_VERSION="$ver" sh desktop/build.sh linux "$arch"
-            f="magic_v2ray-linux-$arch.tar.gz"
-            tar -C desktop/dist --transform "s/^linux-$arch/magicv2ray/" -czf "dist/$f" "linux-$arch"
+            f="v2flux-linux-$arch.tar.gz"
+            tar -C desktop/dist --transform "s/^linux-$arch/v2flux/" -czf "dist/$f" "linux-$arch"
             (cd dist && sha256sum "$f" > "$f.sha256")
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: magic_v2ray-linux
+          name: v2flux-linux
           path: dist/*
           if-no-files-found: error
 
@@ -445,8 +467,10 @@ jobs:
       runs-on: ubuntu-latest
       needs: [build, windows, linux]
       if: |
-        github.ref == 'refs/heads/main' &&
-        contains(github.event.head_commit.message, '[release]')
+        (github.ref == 'refs/heads/main' &&
+         (contains(github.event.head_commit.message, '[release]') ||
+          (github.event_name == 'workflow_dispatch' && inputs.release))) ||
+        startsWith(github.ref, 'refs/tags/v')
       permissions:
         contents: write
       steps:
@@ -456,7 +480,7 @@ jobs:
           uses: actions/download-artifact@v4
           with:
             path: dist
-            pattern: magic_v2ray-*
+            pattern: v2flux-*
             merge-multiple: true
 
         - name: Derive tag and release name from module.prop
@@ -489,7 +513,13 @@ jobs:
             zip: ${{ steps.stub.outputs.zip }}
             dry-run: true
             tag: ${{ steps.ver.outputs.tag }}
-            asset-pattern: "magic_v2ray-*.zip"
+            asset-pattern: "v2flux-*.zip"
+
+        - name: Checksums (SHA-256)
+          run: |
+            cd dist
+            sha256sum *.apk > SHA256SUMS.txt
+            cat SHA256SUMS.txt
 
         # Created as a DRAFT with every asset attached, then published below:
         # an immutable release locks its assets the moment it is published, so
@@ -505,9 +535,10 @@ jobs:
             fail_on_unmatched_files: true
             files: |
               dist/*.apk
+              dist/SHA256SUMS.txt
               dist/*-stub.zip
               dist/*-windows-x64-setup.exe
-              dist/magic_v2ray-linux-*
+              dist/v2flux-linux-*
 
         - name: Publish release
           env:
@@ -541,7 +572,7 @@ jobs:
           uses: actions/download-artifact@v4
           with:
             path: dist
-            pattern: magic_v2ray-*
+            pattern: v2flux-*
             merge-multiple: true
 
         # build.sh names APKs <id>-<version>-<abi>.apk; the alpha channel uses
@@ -552,7 +583,7 @@ jobs:
             for abi in universal arm64-v8a armeabi-v7a x86_64 x86; do
               src=$(ls dist/*-"$abi".apk 2>/dev/null | head -n1 || true)
               [ -n "$src" ] || { echo "::error::no $abi APK in dist/"; exit 1; }
-              mv -f "$src" "dist/magic_v2ray-alpha-$abi.apk"
+              mv -f "$src" "dist/v2flux-alpha-$abi.apk"
             done
             ls -la dist
 
@@ -580,11 +611,11 @@ jobs:
             base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/alpha-build"
             jq -n \
               --arg version "$ver" --argjson code "$code" \
-              --arg zip "$base/magic_v2ray-alpha-universal.apk" \
-              --arg a64 "$base/magic_v2ray-alpha-arm64-v8a.apk" \
-              --arg x64 "$base/magic_v2ray-alpha-x86_64.apk" \
-              --arg a32 "$base/magic_v2ray-alpha-armeabi-v7a.apk" \
-              --arg x32 "$base/magic_v2ray-alpha-x86.apk" \
+              --arg zip "$base/v2flux-alpha-universal.apk" \
+              --arg a64 "$base/v2flux-alpha-arm64-v8a.apk" \
+              --arg x64 "$base/v2flux-alpha-x86_64.apk" \
+              --arg a32 "$base/v2flux-alpha-armeabi-v7a.apk" \
+              --arg x32 "$base/v2flux-alpha-x86.apk" \
               --arg cl "$base/changelog.md" \
               '{version:$version, versionCode:$code, zipUrl:$zip,
                 arch:{"arm64-v8a":$a64, "armeabi-v7a":$a32, "x86_64":$x64, "x86":$x32}, changelog:$cl}' > dist/update.json
@@ -597,18 +628,18 @@ jobs:
             set -e
             pub="$RUNNER_TEMP/alpha-build"
             rm -rf "$pub" && mkdir -p "$pub"
-            cp dist/magic_v2ray-alpha-*.apk dist/update.json dist/changelog.md "$pub/"
-            cp dist/*-windows-x64-setup.exe "$pub/magic_v2ray-alpha-windows-x64-setup.exe"
-            cp dist/magic_v2ray-linux-* "$pub/"
+            cp dist/v2flux-alpha-*.apk dist/update.json dist/changelog.md "$pub/"
+            cp dist/*-windows-x64-setup.exe "$pub/v2flux-alpha-windows-x64-setup.exe"
+            cp dist/v2flux-linux-* "$pub/"
             # Front page of the branch: download links, then the same changelog the app shows.
             repo="https://github.com/${GITHUB_REPOSITORY}"
             {
-              printf '# Magic V2Ray Alpha (%s)\n\n' "${GITHUB_SHA::8}"
-              printf -- '- Alpha APK: [universal](magic_v2ray-alpha-universal.apk)'
+              printf '# V2Flux Alpha (%s)\n\n' "${GITHUB_SHA::8}"
+              printf -- '- Alpha APK: [universal](v2flux-alpha-universal.apk)'
               for abi in arm64-v8a armeabi-v7a x86_64 x86; do
-                printf ' | [%s](magic_v2ray-alpha-%s.apk)' "$abi" "$abi"
+                printf ' | [%s](v2flux-alpha-%s.apk)' "$abi" "$abi"
               done
-              printf '\n- Windows: [installer](magic_v2ray-alpha-windows-x64-setup.exe)\n'
+              printf '\n- Windows: [installer](v2flux-alpha-windows-x64-setup.exe)\n'
               printf -- '- Stable release: [GitHub Releases](%s/releases)\n\n' "$repo"
               cat dist/changelog.md
             } > "$pub/README.md"
@@ -661,7 +692,7 @@ jobs:
           file_ver=$(printf '%s' "$version_line" | tr ' /&' '_')
           [ -n "$tag" ] && [ -n "$code" ] || { echo "::error::version/versionCode missing in module.prop"; exit 1; }
 
-          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/magic_v2ray-${file_ver}"
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/v2flux-${file_ver}"
           jq -n --indent 4 \
             --arg version "$tag" --argjson code "$code" --arg base "$base" \
             --arg cl "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/tags/${tag}/CHANGELOG.md" \

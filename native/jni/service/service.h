@@ -46,11 +46,11 @@ void ensure_exclude_app_chain(void);
 void sync_exclude_apps(void);
 void apps_monitor_start(void);
 void apps_monitor_stop(void);
-long self_app_uid(int tries);          /* uid of the Magic V2Ray app, -1 if unknown */
+long self_app_uid(int tries);          /* uid of the V2Flux app, -1 if unknown */
 
 /* bpf.c - the "bpf2socks" root engine */
 #define BPF_SOCKS_PORT 809          /* xray's flow-metadata inbound on TUN_ADDR (helper.js) */
-#define BPF_PIN_DIR    "/sys/fs/bpf/magicv2ray"   /* bpf2socks' pinned objects (the tc programs for tether.c too) */
+#define BPF_PIN_DIR    "/sys/fs/bpf/v2flux"   /* bpf2socks' pinned objects (the tc programs for tether.c too) */
 typedef struct {
     const char *const *ifaces; int n_ifaces;           /* outgoing interfaces left alone */
     const char *const *skip4; int n4;

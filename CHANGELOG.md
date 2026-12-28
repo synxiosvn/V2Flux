@@ -1,3 +1,15 @@
+# V2Flux v1.0.0 Release Notes
+
+First V2Flux release. V2Flux is a fork of Magic V2Ray (HuskyDG @vincentng295, based on v8.1.3-alpha) with the full feature set and protocol support kept intact.
+
+- **New identity:** app/module name V2Flux, package `vn.synxiosvn.v2flux`, module id `v2flux`, data directory `/data/adb/v2flux`. It installs alongside Magic V2Ray; flashing the module migrates old root data once and disables the old module (both engines share the TUN device and iptables chains).
+- **Deep links:** `v2flux://install-sub`, `v2flux://install-config`, `v2flux://add-provider`, `v2flux://connect`, `v2flux://disconnect`. Legacy `magicv2ray://` and `v2rayng://` links, and the old external intent actions, are still accepted.
+- **Interface:** flat, minimal redesign of the WebUI and native setup screens (neutral surfaces, one teal accent, light/dark), new icon. No feature or protocol was removed: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, WireGuard, MASQUE, SOCKS5, HTTP/HTTPS proxy, freedom/direct, proxy chain and policy groups all work as before.
+- **Updates:** update checks now read `update.json` from the V2Flux repository instead of upstream.
+- **Releases:** GitHub Actions builds 32-bit (`armeabi-v7a`) and 64-bit (`arm64-v8a`) APKs (plus x86/x86_64/universal, Windows and Linux) with `SHA256SUMS.txt`.
+
+---
+
 # Magic V2Ray v8.1.3 Release Notes
 
 Patches for Magic V2Ray v8.1.1:

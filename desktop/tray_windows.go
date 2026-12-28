@@ -11,7 +11,7 @@ import (
 
 const (
 	wmTray, wmEndSession                          = 0x8001, 0x0016
-	taskName                                      = "MagicV2Ray"
+	taskName                                      = "V2Flux"
 	menuOpen, menuToggle, menuAutostart, menuExit = 1, 2, 3, 4
 )
 

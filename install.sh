@@ -1,13 +1,13 @@
 #!/bin/sh
-# Magic V2Ray for Linux servers.
+# V2Flux for Linux servers.
 # Usage: install.sh [install|update|reset-password|status|uninstall|help] [options], see usage() below.
 # The panel uses plain HTTP unless --tls (self-signed certificate) is given.
 # MV_TARBALL=/path/to.tar.gz installs a local build instead of downloading.
 set -eu
-REPO=vincentng295/Magic_V2Ray
-DIR=/usr/local/magicv2ray
-DATA=/etc/magicv2ray
-UNIT=/etc/systemd/system/magicv2ray.service
+REPO=synxiosvn/V2Flux
+DIR=/usr/local/v2flux
+DATA=/etc/v2flux
+UNIT=/etc/systemd/system/v2flux.service
 
 die() { echo "Error: $*" >&2; exit 1; }
 rand() { head -c 256 /dev/urandom | tr -dc 'A-Za-z0-9' | head -c "$1"; }
@@ -77,7 +77,7 @@ show_urls() {
 }
 
 save_password() { # user password
-    printf '%s\n' "$2" | "$DIR/magicv2ray-pc" -data "$DATA" -set-password "$1"
+    printf '%s\n' "$2" | "$DIR/v2flux-pc" -data "$DATA" -set-password "$1"
 }
 
 set_password() {
@@ -137,7 +137,7 @@ fetch() {
         *) die "unsupported CPU: $(uname -m)" ;;
     esac
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
-    f=magic_v2ray-linux-$arch.tar.gz
+    f=v2flux-linux-$arch.tar.gz
     if [ -n "${MV_TARBALL:-}" ]; then
         cp "$MV_TARBALL" "$tmp/$f"
     else
@@ -150,35 +150,35 @@ fetch() {
     tar -C "$tmp" -xzf "$tmp/$f"
     # this script is not in the tarball: "mv2" gets it from the repo
     if [ -n "${MV_TARBALL:-}" ]; then
-        cp "$0" "$tmp/magicv2ray/install.sh"
+        cp "$0" "$tmp/v2flux/install.sh"
     else
         branch=main; [ -z "$alpha" ] || branch=alpha
-        curl -fsSL -o "$tmp/magicv2ray/install.sh" "https://raw.githubusercontent.com/$REPO/refs/heads/$branch/install.sh"
+        curl -fsSL -o "$tmp/v2flux/install.sh" "https://raw.githubusercontent.com/$REPO/refs/heads/$branch/install.sh"
     fi
-    chmod 755 "$tmp/magicv2ray/install.sh"
-    systemctl stop magicv2ray 2>/dev/null || true
+    chmod 755 "$tmp/v2flux/install.sh"
+    systemctl stop v2flux 2>/dev/null || true
     rm -rf "$DIR"
-    mv "$tmp/magicv2ray" "$DIR"
+    mv "$tmp/v2flux" "$DIR"
 }
 
 case $cmd in
 status)
-    systemctl status magicv2ray --no-pager || true
+    systemctl status v2flux --no-pager || true
     show_urls ;;
 reset-password)
     [ -f "$UNIT" ] || die "not installed"
     ask_password
-    systemctl restart magicv2ray
+    systemctl restart v2flux
     echo "Password changed." ;;
 uninstall)
-    systemctl disable --now magicv2ray 2>/dev/null || true
+    systemctl disable --now v2flux 2>/dev/null || true
     rm -rf "$UNIT" "$DIR" /usr/local/bin/mv2
     systemctl daemon-reload
     echo "Removed. Your data is still in $DATA." ;;
 update)
     [ -f "$UNIT" ] || die "not installed"
     fetch
-    systemctl start magicv2ray
+    systemctl start v2flux
     echo "Updated." ;;
 install)
     [ -c /dev/net/tun ] || die "/dev/net/tun is missing (enable TUN for this VPS/container)"
@@ -190,16 +190,16 @@ install)
     if [ -n "$tls" ]; then scheme=https; tlsargs="-cert $DATA/cert.pem -key $DATA/key.pem"; fi
     if [ -n "$tls" ] && [ ! -f "$DATA/cert.pem" ]; then
         openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 825 \
-            -subj /CN=magicv2ray -keyout "$DATA/key.pem" -out "$DATA/cert.pem" 2>/dev/null
+            -subj /CN=v2flux -keyout "$DATA/key.pem" -out "$DATA/cert.pem" 2>/dev/null
     fi
     cat > "$UNIT" <<UNIT_EOF
 [Unit]
-Description=Magic V2Ray panel
+Description=V2Flux panel
 Wants=network-online.target
 After=network-online.target
 
 [Service]
-ExecStart=$DIR/magicv2ray-pc -data $DATA -listen $listen -port $port $tlsargs
+ExecStart=$DIR/v2flux-pc -data $DATA -listen $listen -port $port $tlsargs
 Restart=on-failure
 RestartSec=3
 UMask=0077
@@ -208,11 +208,11 @@ UMask=0077
 WantedBy=multi-user.target
 UNIT_EOF
     ln -sf "$DIR/install.sh" /usr/local/bin/mv2
-    echo "Magic V2Ray installed."
+    echo "V2Flux installed."
     set_password
     systemctl daemon-reload
-    systemctl enable magicv2ray >/dev/null 2>&1
-    systemctl restart magicv2ray
+    systemctl enable v2flux >/dev/null 2>&1
+    systemctl restart v2flux
     if [ $listen = 0.0.0.0 ] && command -v ufw >/dev/null && ufw status | grep -q '^Status: active'; then
         ufw allow "$port/tcp" >/dev/null
     fi

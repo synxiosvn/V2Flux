@@ -1,6 +1,6 @@
 #!/system/bin/sh
 #
-# Magic V2Ray — module removal teardown.
+# V2Flux — module removal teardown.
 #
 # Runs when the user uninstalls the module (Magisk / KernelSU / APatch all
 # execute this from the module directory before deleting it).
@@ -17,8 +17,8 @@
 # rule definitions are being factored into bin/lib_rules.sh separately.
 
 MODDIR=${0%/*}
-DATADIR="/data/adb/magic_v2ray"
-STUB_DIR="/mnt/runtime/magicv2ray"          # runtime state: a plain directory, no mount
+DATADIR="/data/adb/v2flux"
+STUB_DIR="/mnt/runtime/v2flux"          # runtime state: a plain directory, no mount
 LEGACY_STUB_DIR="/dev/sysctl_stubs"        # older builds kept it on a private tmpfs there
 TUN_NAME="xraytun0"
 TUN_ADDR="127.17.1.3"
@@ -29,18 +29,18 @@ ip="/system/bin/ip"
 iptables="/system/bin/iptables"
 ip6tables="/system/bin/ip6tables"
 
-log() { echo "[magic_v2ray uninstall] $*"; }
+log() { echo "[v2flux uninstall] $*"; }
 
 # --- 1. Stop our processes -------------------------------------------------
 # Let the native service tear itself down first (xray, monitors, ip rules, iptables, mounts).
-[ -x "$MODDIR/bin/xhuskydg_helper" ] && timeout 40 "$MODDIR/bin/xhuskydg_helper" service --stop 2>/dev/null
+[ -x "$MODDIR/bin/v2flux_helper" ] && timeout 40 "$MODDIR/bin/v2flux_helper" service --stop 2>/dev/null
 # Matched by full binary path so we never touch an unrelated xray/curl.
 for proc in xray hev-socks5-tunnel curl; do
     pkill -9 -f "$MODDIR/bin/$proc" 2>/dev/null
-    pkill -9 -f "/data/adb/modules/magic_v2ray/bin/$proc" 2>/dev/null
+    pkill -9 -f "/data/adb/modules/v2flux/bin/$proc" 2>/dev/null
 done
-# curl is the helper's applet now (`xhuskydg_helper curl ...`); the loop above still covers a pre-merge bin/curl.
-pkill -9 -f "$MODDIR/bin/xhuskydg_helper curl" 2>/dev/null
+# curl is the helper's applet now (`v2flux_helper curl ...`); the loop above still covers a pre-merge bin/curl.
+pkill -9 -f "$MODDIR/bin/v2flux_helper curl" 2>/dev/null
 pkill -9 -f "ip monitor route" 2>/dev/null
 log "stopped module processes"
 

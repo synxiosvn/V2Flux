@@ -2,7 +2,7 @@
  * which is opened O_RDWR so a reader is always present and read() never sees EOF:
  *
  *   plain   "<verb>\n"                      fire and forget (boot sequencer, older callers, `service --stop`)
- *   request "REQ <reply-fifo> <verb>\n"     `xhuskydg_helper proxy_control <verb>`: the answer comes back through
+ *   request "REQ <reply-fifo> <verb>\n"     `v2flux_helper proxy_control <verb>`: the answer comes back through
  *                                           a FIFO the client created, same scheme as `proxy_control log_read`.
  *                                           Reply = "<exit code>\n" then output lines "o <stdout>" / "e <stderr>".
  *

@@ -3,12 +3,12 @@
 #define MV_PATHS_H
 
 #ifndef MV_DATADIR
-#define MV_DATADIR "/data/adb/magic_v2ray"
+#define MV_DATADIR "/data/adb/v2flux"
 #endif
 /* Runtime state (control pipe, log pipes, time_res, ...). A plain directory on Android's /mnt tmpfs:
  * no extra mount, gone at reboot. Recreated empty by every service start. */
 #ifndef MV_STUB_DIR
-#define MV_STUB_DIR "/mnt/runtime/magicv2ray"
+#define MV_STUB_DIR "/mnt/runtime/v2flux"
 #endif
 /* Where older builds kept it (a private tmpfs mounted there). Only used to stop / clean up a service
  * that was started by an older module version. */

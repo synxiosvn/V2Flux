@@ -1,4 +1,4 @@
-# Magic V2Ray API
+# V2Flux API
 
 [English](../API.md) | [Tiếng Việt](./API.md) | [Русский](../ru/API.md) | [简体中文](../zh-CN/API.md) | [繁體中文（台灣）](../zh-TW/API.md) | [繁體中文（香港）](../zh-HK/API.md)
 
@@ -8,12 +8,12 @@
 
 ## Deep Link cho nhà cung cấp
 
-Magic V2Ray đăng ký hai scheme `magicv2ray://` và `v2rayng://`. Các nhà bán VPN có thể đặt link này trên website hoặc trong tin nhắn bot để khách hàng thiết lập chỉ bằng một chạm. Link mở từ bên ngoài app luôn hỏi người dùng xác nhận trước khi thêm; riêng link Đồng bộ bên trong mini trình duyệt của chính nhà cung cấp thì nhập thẳng.
+V2Flux đăng ký hai scheme `v2flux://` và `v2rayng://`. Các nhà bán VPN có thể đặt link này trên website hoặc trong tin nhắn bot để khách hàng thiết lập chỉ bằng một chạm. Link mở từ bên ngoài app luôn hỏi người dùng xác nhận trước khi thêm; riêng link Đồng bộ bên trong mini trình duyệt của chính nhà cung cấp thì nhập thẳng.
 
-### Tự thêm nhà cung cấp: `magicv2ray://add-provider`
+### Tự thêm nhà cung cấp: `v2flux://add-provider`
 
 ```
-magicv2ray://add-provider?url=<website>&remark=<tên hiển thị>
+v2flux://add-provider?url=<website>&remark=<tên hiển thị>
 ```
 
 | Tham số | Bắt buộc | Mô tả |
@@ -24,7 +24,7 @@ magicv2ray://add-provider?url=<website>&remark=<tên hiển thị>
 Ví dụ (nhớ mã hóa URL các giá trị):
 
 ```
-magicv2ray://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20VLESS
+v2flux://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20VLESS
 ```
 
 Sau khi người dùng xác nhận, app tạo danh mục, tải `<title>` và icon của site rồi mở site trong mini trình duyệt. `add-privider` được chấp nhận như bí danh của `add-provider`.
@@ -37,7 +37,7 @@ Trong mini trình duyệt, link sau sẽ nhập subscription vào **danh mục c
 v2rayng://install-config?url=<URL subscription đã mã hóa>
 ```
 
-`v2rayng://install-sub?...`, `magicv2ray://install-config?...` và `magicv2ray://install-sub?...` hoạt động tương tự. Lưu ý cho người làm website:
+`v2rayng://install-sub?...`, `v2flux://install-config?...` và `v2flux://install-sub?...` hoạt động tương tự. Lưu ý cho người làm website:
 
 - Mã hóa URL subscription bằng `encodeURIComponent` (phải là `http(s)://`). Dấu `&` không mã hóa sẽ làm cụt URL.
 - Đặt link sau một nút hoặc `<a href>` thông thường; gán `location.href = ...` bằng JavaScript cũng được.
@@ -49,13 +49,13 @@ Ngoài mini trình duyệt (trình duyệt hay app bất kỳ), cùng các link 
 
 ```
 v2rayng://install-config?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
-magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
+v2flux://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 ```
 
 ### Đoạn mã mẫu cho website nhà cung cấp
 
 ```html
-<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">Thêm vào Magic V2Ray</a>
+<a href="v2flux://add-provider?url=example.com&remark=My%20VPN">Thêm vào V2Flux</a>
 
 <script>
   const sub = 'https://example.com/sub/USER_TOKEN';
@@ -69,52 +69,52 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ## Kết nối từ ứng dụng và website khác
 
-Bất kỳ ứng dụng hoặc website nào cũng có thể yêu cầu Magic V2Ray đưa lưu lượng qua một máy chủ trong một lúc. Máy chủ này chỉ là **tạm thời**: node của bạn không bị đụng tới, và khi ngắt kết nối, node đã chọn trước đó được trả lại (chạy lại nếu trước đó đang chạy).
+Bất kỳ ứng dụng hoặc website nào cũng có thể yêu cầu V2Flux đưa lưu lượng qua một máy chủ trong một lúc. Máy chủ này chỉ là **tạm thời**: node của bạn không bị đụng tới, và khi ngắt kết nối, node đã chọn trước đó được trả lại (chạy lại nếu trước đó đang chạy).
 
 | Cách | Định dạng |
 |---|---|
-| Liên kết | `magicv2ray://connect?uri=<uri mã hóa>&name=<tên>&exclude=<package,package>` |
-| Liên kết | `magicv2ray://disconnect` |
-| App native | `startActivity` với action `com.huskydg.magicv2ray.action.CONNECT` / `.DISCONNECT` và extras `uri`, `name`, `exclude` |
+| Liên kết | `v2flux://connect?uri=<uri mã hóa>&name=<tên>&exclude=<package,package>` |
+| Liên kết | `v2flux://disconnect` |
+| App native | `startActivity` với action `vn.synxiosvn.v2flux.action.CONNECT` / `.DISCONNECT` và extras `uri`, `name`, `exclude` |
 | App native | `sendBroadcast` với cùng action và extras (connect sẽ hiện thông báo "chạm để xem xét", vì Android 10+ không cho mở hộp xác nhận từ nền) |
 
 - **SOCKS5 cục bộ**: gửi `uri=socks://127.0.0.1:4311`. Không cần cơ chế mới vì app đã hỗ trợ node SOCKS.
 - **Tên hiển thị** (thanh trạng thái, thông báo, tile: `RUNNING - <tên>`): tham số `name`, rồi tên app gọi, rồi remark trong URI, cuối cùng là hostname. Chỉ là nhãn, không dùng để tin tưởng ai.
 - **Chống vòng lặp**: app chạy SOCKS5 và ra mạng bằng chính thiết bị này phải được loại khỏi VPN, nếu không lưu lượng của nó quay vòng vào chính nó. Truyền `exclude=<package>`; app native đã xác minh mà phục vụ địa chỉ cục bộ sẽ được loại tự động. Chế độ non-root dùng danh sách disallowed-apps của VPN, chế độ root thêm uid vào chuỗi iptables `XRAY_EXCLUDE_APP`. Cả hai chỉ có hiệu lực trong lúc kết nối, bất kể công tắc Loại trừ ứng dụng.
-- **Ngắt**: `magicv2ray://disconnect`, nút trong thông báo, tile Cài đặt nhanh, nút Dừng / Ngắt kết nối trong app. Khởi động lại máy cũng kết thúc phiên.
+- **Ngắt**: `v2flux://disconnect`, nút trong thông báo, tile Cài đặt nhanh, nút Dừng / Ngắt kết nối trong app. Khởi động lại máy cũng kết thúc phiên.
 - **Bảo mật**: website nào cũng có thể bắn link `connect`, nên mọi kết nối đều phải xác nhận, hiện đủ uri, người gọi và app bị loại. Người gọi chỉ "đã xác minh" khi Android cung cấp (không bao giờ dùng `EXTRA_REFERRER` có thể giả mạo) và không phải trình duyệt. Node VLESS / Trojan không mã hóa vẫn giữ cảnh báo cũ. Tab **Cấp quyền truy cập** liệt kê các app "luôn tin"; tùy chọn này chỉ có với intent tường minh từ app native đã xác minh (không áp dụng cho link hay trình duyệt) và gắn với chứng chỉ ký của app. App đã tin vẫn bị hỏi với node không mã hóa và với mục loại trừ khác chính nó.
 
 ### Thông tin và sự kiện trạng thái (API level 1)
 
-Ứng dụng khác có thể hỏi Magic V2Ray đang chạy phiên bản nào, hỗ trợ API gì, và được **báo khi proxy ngắt** (hoặc kết nối), bất kể ngắt bằng cách nào: app yêu cầu, Quick Settings tile, nút trên thông báo, crash, hoặc dừng từ root service.
+Ứng dụng khác có thể hỏi V2Flux đang chạy phiên bản nào, hỗ trợ API gì, và được **báo khi proxy ngắt** (hoặc kết nối), bất kể ngắt bằng cách nào: app yêu cầu, Quick Settings tile, nút trên thông báo, crash, hoặc dừng từ root service.
 
 **1. Info** (version, API hỗ trợ, trạng thái hiện tại)
 
 ```java
 // A) ContentProvider: đồng bộ, không cần giao diện, gọi được từ mọi thread
-Bundle b = getContentResolver().call(Uri.parse("content://com.huskydg.magicv2ray.api"), "getInfo", null, null);
+Bundle b = getContentResolver().call(Uri.parse("content://vn.synxiosvn.v2flux.api"), "getInfo", null, null);
 String json = b.getString("json");        // JSON đầy đủ, xem bên dưới
 int apiLevel = b.getInt("apiLevel");      // ngoài ra có: versionName, versionCode, mode, connected, known
-// "getState" chỉ trả trạng thái. query(content://com.huskydg.magicv2ray.api/info hoặc /state) trả một dòng.
+// "getState" chỉ trả trạng thái. query(content://vn.synxiosvn.v2flux.api/info hoặc /state) trả một dòng.
 
 // B) Ordered broadcast: câu trả lời là JSON (result data) + extras json / versionName / apiLevel
-Intent i = new Intent("com.huskydg.magicv2ray.action.GET_INFO").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.GET_INFO").setPackage("vn.synxiosvn.v2flux");
 sendOrderedBroadcast(i, null, new BroadcastReceiver() {
-    @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = chưa cài Magic V2Ray
+    @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = chưa cài V2Flux
 }, null, Activity.RESULT_CANCELED, null, null);
 ```
 
-Android 11+: thêm `<queries><package android:name="com.huskydg.magicv2ray"/></queries>` vào manifest của app gọi.
+Android 11+: thêm `<queries><package android:name="vn.synxiosvn.v2flux"/></queries>` vào manifest của app gọi.
 
 ```json
-{ "app": "Magic V2Ray", "package": "com.huskydg.magicv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
+{ "app": "V2Flux", "package": "vn.synxiosvn.v2flux", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
   "api": { "level": 3,
-           "actions": ["com.huskydg.magicv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
-           "schemes": ["magicv2ray://connect", "magicv2ray://disconnect"],
-           "events": ["com.huskydg.magicv2ray.event.STATE_CHANGED"],
+           "actions": ["vn.synxiosvn.v2flux.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
+           "schemes": ["v2flux://connect", "v2flux://disconnect"],
+           "events": ["vn.synxiosvn.v2flux.event.STATE_CHANGED"],
            "extras": ["uri", "name", "exclude", "overrides", "overridesUri", "assets"],
            "overrides": ["traffic", "network", "exclude", "routing", "hosts", "assets"],
-           "provider": { "authority": "com.huskydg.magicv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
+           "provider": { "authority": "vn.synxiosvn.v2flux.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
            "features": ["connect", "disconnect", "overrides", "exclude", "info", "state_events", "state_provider", "nodes", "node_access_request", "connect_freedom", "connect_chain", "connect_nodeid", "overrides_unlimited", "overrides_uri", "custom_assets", "connect_policygroup", "custom_outbounds", "dns_outbound_domain"] },
   "state": { "connected": true, "known": true, "mode": "root",
              "session": { "active": true, "name": "My server", "caller": "com.example.app", "startedAt": 1731670000000 } } }
@@ -122,7 +122,7 @@ Android 11+: thêm `<queries><package android:name="com.huskydg.magicv2ray"/></q
 
 | Trường | Ý nghĩa |
 |---|---|
-| `versionName`, `versionCode` | Phiên bản Magic V2Ray đang cài |
+| `versionName`, `versionCode` | Phiên bản V2Flux đang cài |
 | `mode` | `root` hoặc `nonroot` |
 | `api.level` | Tăng lên mỗi khi API có thêm thứ app khác cần kiểm tra |
 | `api.actions`, `schemes`, `extras`, `overrides` | Các action, deep link, extras và nhóm `overrides` được hỗ trợ |
@@ -134,7 +134,7 @@ Android 11+: thêm `<queries><package android:name="com.huskydg.magicv2ray"/></q
 
 Nên kiểm tra `api.level` hoặc một tên trong `features` thay vì so sánh version của app. Dữ liệu trả về không bao giờ chứa địa chỉ server hay cài đặt.
 
-**2. Sự kiện trạng thái**: broadcast `com.huskydg.magicv2ray.event.STATE_CHANGED`
+**2. Sự kiện trạng thái**: broadcast `vn.synxiosvn.v2flux.event.STATE_CHANGED`
 
 | Extra | Giá trị |
 |---|---|
@@ -142,23 +142,23 @@ Nên kiểm tra `api.level` hoặc một tên trong `features` thay vì so sánh
 | `reason` | `started`, `session_started`, `session_ended` (phiên ngoài đã kết thúc), `stopped` (dừng bình thường), `error` (engine lỗi, mất quyền VPN), `crashed` |
 | `session`, `sessionName`, `caller` | Có phiên ngoài liên quan hay không / tên phiên / package của app đã bắt đầu phiên |
 | `mode` | `root` hoặc `nonroot` |
-| `time`, `seq` | Thời điểm (epoch ms) và số thứ tự, tăng dần theo mỗi tiến trình Magic V2Ray |
+| `time`, `seq` | Thời điểm (epoch ms) và số thứ tự, tăng dần theo mỗi tiến trình V2Flux |
 
 ```java
 registerReceiver(new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent i) {
         if (!i.getBooleanExtra("connected", false)) {
-            onMagicV2RayDisconnected(i.getStringExtra("reason"));
+            onV2FluxDisconnected(i.getStringExtra("reason"));
         }
     }
-}, new IntentFilter("com.huskydg.magicv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
+}, new IntentFilter("vn.synxiosvn.v2flux.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
 ```
 
-- **Ai nhận được**: receiver đăng ký lúc chạy (`registerReceiver`) của mọi app nhận như broadcast thường; app sở hữu phiên có thể nhận cùng một sự kiện hai lần, hãy loại trùng theo `seq` + `time`. App đã bắt đầu phiên ngoài còn được gửi **trực tiếp** nên khai báo receiver trong manifest cũng nhận được. Với phiên bắt đầu bằng `sendBroadcast` trên Android dưới 14, Magic V2Ray không biết app nào gọi, hãy dùng receiver đăng ký lúc chạy hoặc observer bên dưới.
-- **Dùng observer thay cho receiver**: `registerContentObserver(Uri.parse("content://com.huskydg.magicv2ray.api/state"), false, observer)`, khi được gọi thì đọc `getState`.
+- **Ai nhận được**: receiver đăng ký lúc chạy (`registerReceiver`) của mọi app nhận như broadcast thường; app sở hữu phiên có thể nhận cùng một sự kiện hai lần, hãy loại trùng theo `seq` + `time`. App đã bắt đầu phiên ngoài còn được gửi **trực tiếp** nên khai báo receiver trong manifest cũng nhận được. Với phiên bắt đầu bằng `sendBroadcast` trên Android dưới 14, V2Flux không biết app nào gọi, hãy dùng receiver đăng ký lúc chạy hoặc observer bên dưới.
+- **Dùng observer thay cho receiver**: `registerContentObserver(Uri.parse("content://vn.synxiosvn.v2flux.api/state"), false, observer)`, khi được gọi thì đọc `getState`.
 - **Thời điểm báo**: ngắt chỉ được báo nếu sau 2 giây engine vẫn tắt, nên restart hoặc reload (đổi node, đổi cài đặt) không bị tính là ngắt. Kết thúc phiên ngoài (`session_ended`) được báo ngay. Khởi động thất bại khi trước đó chưa chạy thì không có sự kiện.
 - **Root mode**: root service gọi `am broadcast ... ENGINE_CHANGED` tới app, app đọc lại trạng thái thật rồi mới phát sự kiện. Nội dung broadcast đó không được tin, nên app khác gửi giả cũng chỉ khiến app kiểm tra lại trạng thái. Cách này cũng bắt được crash và lệnh dừng từ shell.
-- **Giới hạn**: ở non-root, nếu tiến trình Magic V2Ray bị hệ thống kill thì VPN chết theo và không gửi được sự kiện nào. Khi việc này quan trọng, hãy gọi `getState` định kỳ.
+- **Giới hạn**: ở non-root, nếu tiến trình V2Flux bị hệ thống kill thì VPN chết theo và không gửi được sự kiện nào. Khi việc này quan trọng, hãy gọi `getState` định kỳ.
 - **Riêng tư**: sự kiện và info chỉ có trạng thái, không có địa chỉ server, uri node hay cài đặt.
 
 ### Node và các uri connect đặc biệt (API level 2, chỉ dành cho ứng dụng)
@@ -177,11 +177,11 @@ registerReceiver(new BroadcastReceiver() {
 
 ```java
 // 1) ask. status: ok | permission_required | unknown_caller | unavailable
-Uri api = Uri.parse("content://com.huskydg.magicv2ray.api");
+Uri api = Uri.parse("content://vn.synxiosvn.v2flux.api");
 Bundle b = getContentResolver().call(api, "getNodes", null, null);
 if ("permission_required".equals(b.getString("status"))) {
     // 2) the permission dialog: MUST be startActivityForResult (that is how the caller is verified)
-    Intent i = new Intent("com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.huskydg.magicv2ray");
+    Intent i = new Intent("vn.synxiosvn.v2flux.action.REQUEST_NODE_ACCESS").setPackage("vn.synxiosvn.v2flux");
     i.putExtra("level", "full");          // optional: what the app would like; the dialog still starts on "anonymous"
     startActivityForResult(i, 42);        // result: granted, level ("anonymous" | "full"), persistent
 }
@@ -213,41 +213,41 @@ Shell không đăng ký receiver được và không gọi provider được n�
 
 ```sh
 # Info: `am broadcast` là ordered broadcast và in câu trả lời dạng data="<json>"
-am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray
+am broadcast -a vn.synxiosvn.v2flux.action.GET_INFO -p vn.synxiosvn.v2flux
 # Có root thì gọi thẳng provider:
-su -c 'content call --uri content://com.huskydg.magicv2ray.api --method getInfo'
+su -c 'content call --uri content://vn.synxiosvn.v2flux.api --method getInfo'
 
 # Connect / disconnect (connect vẫn cần người dùng xác nhận)
-am start -a com.huskydg.magicv2ray.action.CONNECT -p com.huskydg.magicv2ray \
+am start -a vn.synxiosvn.v2flux.action.CONNECT -p vn.synxiosvn.v2flux \
   --es uri 'socks://127.0.0.1:5353' --es name 'Termux' --es exclude com.termux
-am start -a com.huskydg.magicv2ray.action.DISCONNECT -p com.huskydg.magicv2ray
+am start -a vn.synxiosvn.v2flux.action.DISCONNECT -p vn.synxiosvn.v2flux
 ```
 
-Shell không nhận được `STATE_CHANGED`, nên hãy poll info. Script dưới đây kiểm tra API level, rồi báo mỗi lần trạng thái đổi cho tới khi Magic V2Ray ngắt:
+Shell không nhận được `STATE_CHANGED`, nên hãy poll info. Script dưới đây kiểm tra API level, rồi báo mỗi lần trạng thái đổi cho tới khi V2Flux ngắt:
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-info() { am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray 2>/dev/null \
+info() { am broadcast -a vn.synxiosvn.v2flux.action.GET_INFO -p vn.synxiosvn.v2flux 2>/dev/null \
          | sed -n 's/.*data="\(.*\)".*/\1/p'; }
 J=$(info)
-[ -n "$J" ] || { echo "Magic V2Ray chưa cài hoặc quá cũ (không có API level 1)"; exit 1; }
-echo "$J" | jq -r '"Magic V2Ray \(.versionName), API \(.api.level), \(.mode)"'
+[ -n "$J" ] || { echo "V2Flux chưa cài hoặc quá cũ (không có API level 1)"; exit 1; }
+echo "$J" | jq -r '"V2Flux \(.versionName), API \(.api.level), \(.mode)"'
 last=
 while sleep 2; do
   c=$(info | jq -r '.state.connected')
   [ "$c" = "$last" ] || { echo "connected=$c"; last=$c; }
   [ "$c" = "false" ] && break
 done
-echo "Magic V2Ray đã ngắt"
+echo "V2Flux đã ngắt"
 ```
 
-Lưu ý: từ Android 10, `am start` chạy nền cần cấp cho Termux quyền "Hiển thị trên các ứng dụng khác". Magic V2Ray có nhận ra Termux là app gọi (để hiện "Luôn tin cậy") hay không tùy thứ Android báo cho `am`; app gọi không xác định thì luôn phải xác nhận. Cài `jq` bằng `pkg install jq`.
+Lưu ý: từ Android 10, `am start` chạy nền cần cấp cho Termux quyền "Hiển thị trên các ứng dụng khác". V2Flux có nhận ra Termux là app gọi (để hiện "Luôn tin cậy") hay không tùy thứ Android báo cho `am`; app gọi không xác định thì luôn phải xác nhận. Cài `jq` bằng `pkg install jq`.
 
 ### Thiết lập tạm (`overrides`)
 
 Ngoài node, `connect` có thể kèm tham số `overrides` để **đổi tạm** Thiết lập lưu lượng, Thiết lập mạng, Loại trừ ứng dụng, Định tuyến và Hosts tùy chỉnh trong lúc kết nối. `uri` là tùy chọn khi có `overrides` (khi đó dùng node bạn đang chọn).
 
-- Liên kết: `magicv2ray://connect?uri=...&overrides=<base64url của JSON>`; intent / broadcast: extra `overrides` là chuỗi JSON.
+- Liên kết: `v2flux://connect?uri=...&overrides=<base64url của JSON>`; intent / broadcast: extra `overrides` là chuỗi JSON.
 - Chỉ các khóa trong danh sách trắng và đúng kiểu / khoảng giá trị mới được nhận, phần còn lại bị bỏ (xem `ExternalSession.sanitizeOverrides`). Không thể đổi: `exposeSocks*`, chế độ chuyên nghiệp, ngôn ngữ / giao diện. Quy tắc định tuyến nhận `outboundTag` là `proxy`, `direct`, `block`, `drop` hoặc tên một outbound tùy chỉnh khai báo trong cùng request (API level 4, xem bên dưới); không bao giờ là node hoặc nhóm của người dùng.
 
 ```json
@@ -267,7 +267,7 @@ Ngoài node, `connect` có thể kèm tham số `overrides` để **đổi tạm
 
 | Chế độ | Nơi giữ phiên | Không bao giờ ghi vào |
 |---|---|---|
-| Root | `/mnt/runtime/magicv2ray/run/override/` (tmpfs, mất khi khởi động lại) | `/data/adb/magic_v2ray` |
+| Root | `/mnt/runtime/v2flux/run/override/` (tmpfs, mất khi khởi động lại) | `/data/adb/v2flux` |
 | Non-root | `cache/override/` | `files/data/` (kể cả `config.v2.json`) |
 
 - Engine đọc `config.v2.json`, `settings.base64`, `excludelist.txt`, `bypassIface.txt` trong thư mục phiên **thay cho** file cùng tên của bạn; file của bạn chỉ được đọc, không bị sửa. Ngắt kết nối = xóa thư mục phiên rồi khởi động lại engine trên thiết lập của bạn.
@@ -314,7 +314,7 @@ JSONArray assets = new JSONArray()
     .put(new JSONObject().put("name", "geoip.dat").put("uri", geoip.toString()))
     .put(new JSONObject().put("name", "geosite.dat").put("uri", site.toString()));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("uri", "freedom://localhost");                 // optional, as before
 i.putExtra("overridesUri", ov.toString());                // the same JSON as `overrides`, from a file
 i.putExtra("assets", assets.toString());
@@ -363,7 +363,7 @@ JSONArray members = new JSONArray()
 
 String uri = "policygroup://localhost/?type=leastPing&members=" + Uri.encode(members.toString());
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("uri", uri);
 startActivity(i);
 ```
@@ -408,7 +408,7 @@ Request có thể khai báo thêm các outbound **không phải** node của k�
 
 #### `overrides.traffic.dnsOutboundDomain`: DNS phân giải domain của outbound
 
-Các DNS server dùng **chỉ** để phân giải địa chỉ mà outbound sắp kết nối (domain của chính node, hop của chuỗi, outbound tùy chỉnh ở trên), không bao giờ cho truy vấn của app. Đây cũng là giá trị "DNS domain outbound" trong thiết lập DNS, nên nó cũng quyết định lượt tra cứu Magic V2Ray làm trước khi kết nối.
+Các DNS server dùng **chỉ** để phân giải địa chỉ mà outbound sắp kết nối (domain của chính node, hop của chuỗi, outbound tùy chỉnh ở trên), không bao giờ cho truy vấn của app. Đây cũng là giá trị "DNS domain outbound" trong thiết lập DNS, nên nó cũng quyết định lượt tra cứu V2Flux làm trước khi kết nối.
 
 ```json
 { "traffic": { "dnsOutboundDomain": "localdns, https://one.one.one.one/dns-query, 1.1.1.1" } }

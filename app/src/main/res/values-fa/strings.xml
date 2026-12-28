@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Magic V2Ray</string>
+    <string name="app_name">V2Flux</string>
     <string name="setup_checking_root">در حال بررسی دسترسی روت…</string>
-    <string name="setup_checking_module">در حال بررسی ماژول Magic V2Ray…</string>
-    <string name="setup_installing">در حال نصب ماژول در /data/adb/modules/magic_v2ray…</string>
+    <string name="setup_checking_module">در حال بررسی ماژول V2Flux…</string>
+    <string name="setup_installing">در حال نصب ماژول در /data/adb/modules/v2flux…</string>
     <string name="setup_starting">در حال اجرای سرویس…</string>
-    <string name="err_no_root">دسترسی روت لازم است.\n\nدر Magisk، KernelSU یا APatch به Magic V2Ray مجوز کاربر ارشد بدهید و «تلاش دوباره» را بزنید.</string>
+    <string name="err_no_root">دسترسی روت لازم است.\n\nدر Magisk، KernelSU یا APatch به V2Flux مجوز کاربر ارشد بدهید و «تلاش دوباره» را بزنید.</string>
     <string name="err_install">نصب ماژول ممکن نشد.</string>
     <string name="reboot_hint">ماژول به‌روز شد. برای اجرای موتور جدید، دستگاه را دوباره راه‌اندازی کنید.</string>
     <string name="retry">تلاش دوباره</string>
     <string name="exit">خروج</string>
-    <string name="tile_label">Magic V2Ray</string>
+    <string name="tile_label">V2Flux</string>
     <string name="tile_on">روشن</string>
     <string name="tile_off">خاموش</string>
     <string name="tile_busy">در حال انجام…</string>
     <string name="tile_unavailable">در دسترس نیست</string>
     <string name="use_nonroot">استفاده از حالت بدون روت (VpnService)</string>
-    <string name="welcome_title">به Magic V2Ray خوش آمدید!</string>
-    <string name="welcome_subtitle">Magic V2Ray دو روش برای اجرای پراکسی دارد. روش مناسب خود را انتخاب کنید:</string>
+    <string name="welcome_title">به V2Flux خوش آمدید!</string>
+    <string name="welcome_subtitle">V2Flux دو روش برای اجرای پراکسی دارد. روش مناسب خود را انتخاب کنید:</string>
     <string name="welcome_hint">هر زمان می‌توانید حالت را در تنظیمات برنامه تغییر دهید.</string>
     <string name="mode_root_title">حالت روت</string>
     <string name="mode_vpn_title">حالت VPN</string>
@@ -28,7 +28,7 @@
     <string name="feat_background">در پس‌زمینه اجرا می‌شود</string>
     <string name="feat_compatible">سازگار</string>
     <string name="err_no_root_title">دسترسی روت لازم است</string>
-    <string name="err_no_root_body">در Magisk، KernelSU یا APatch به Magic V2Ray مجوز کاربر ارشد بدهید و «تلاش دوباره» را بزنید.</string>
+    <string name="err_no_root_body">در Magisk، KernelSU یا APatch به V2Flux مجوز کاربر ارشد بدهید و «تلاش دوباره» را بزنید.</string>
     <string name="err_install_title">راه‌اندازی ناموفق بود</string>
     <string name="vpn_channel">وضعیت پراکسی</string>
     <string name="notif_title_on">پراکسی فعال است</string>
@@ -58,7 +58,7 @@
     <string name="ext_unnamed">یک اتصال بی‌نام</string>
     <string name="ext_ended">اتصال خارجی پایان یافت</string>
     <string name="ext_no_session">اتصال خارجی در حال اجرا نیست</string>
-    <string name="ext_prompt_question">به %1$s اجازه می‌دهید از طریق Magic V2Ray وصل شود؟</string>
+    <string name="ext_prompt_question">به %1$s اجازه می‌دهید از طریق V2Flux وصل شود؟</string>
     <string name="ext_prompt_always">همیشه مجاز</string>
     <string name="ext_prompt_once">فقط این بار</string>
     <string name="ext_prompt_deny">رد کردن</string>
@@ -96,7 +96,7 @@
     <string name="ext_ov_selected_node">نود انتخابی شما حفظ می‌شود</string>
     <string name="update_channel">به‌روزرسانی‌های برنامه</string>
     <string name="update_notif_title">به‌روزرسانی موجود است</string>
-    <string name="update_notif_text">Magic V2Ray %1$s موجود است. برای مشاهده لمس کنید.</string>
+    <string name="update_notif_text">V2Flux %1$s موجود است. برای مشاهده لمس کنید.</string>
     <string name="adb_title">جفت‌سازی adb</string>
     <string name="adb_subtitle">اشتراک پراکسی روی هات‌اسپات بدون Shizuku</string>
     <string name="adb_status_paired">جفت شده</string>
@@ -151,5 +151,5 @@
     <string name="terms_agree">موافقم</string>
     <string name="terms_read">خواندن متن کامل شرایط</string>
     <string name="terms_decline">نمی‌پذیرم</string>
-    <string name="terms_body">با استفاده از Magic V2Ray موارد زیر را می‌پذیرید.\n\n1. Magic V2Ray یک ابزار فنی رایگان و متن‌باز است. هیچ سرور، پراکسی، VPN یا محتوایی ارائه نمی‌کند.\n\n2. حالت روت تنظیمات شبکهٔ سیستم (iptables، مسیریابی، TUN، فایل‌های ماژول) را تغییر می‌دهد. این کار می‌تواند باعث قطع اتصال، مشکل VoLTE/IMS یا هات‌اسپات، بوت‌لوپ یا از دست رفتن داده شود. مسئولیت استفاده با خود شماست؛ ابتدا از داده‌هایتان پشتیبان بگیرید.\n\n3. سرورها، نودها، اشتراک‌ها و فایل‌های قوانین را شما تهیه می‌کنید. سازنده مالک یا کنترل‌کنندهٔ آن‌ها نیست و ایمنی، قانونی بودن یا حریم خصوصی آن‌ها را تضمین نمی‌کند. سرور پراکسی می‌تواند ترافیک شما را ببیند یا ثبت کند. پروتکل‌های بدون رمز ممکن است توسط دیگران خوانده یا دستکاری شوند.\n\n4. رعایت قوانینی که شامل شما می‌شود تنها بر عهدهٔ خودتان است. از این نرم‌افزار برای کار غیرقانونی یا آسیب به دیگران استفاده نکنید.\n\n5. برنامه‌هایی که از API خارجی استفاده می‌کنند توسط سازنده بررسی نمی‌شوند. فقط به برنامه‌های مورد اعتماد اجازه دهید.\n\n6. نرم‌افزار «همان‌گونه که هست» و بدون هیچ ضمانتی ارائه می‌شود. ناشناس ماندن، امنیت یا دسترسی به هیچ سرویسی تضمین نمی‌شود.\n\n7. تا بیشترین حد مجاز قانونی، سازنده و مشارکت‌کنندگان مسئول هیچ خسارت ناشی از استفاده یا ناتوانی در استفاده از این نرم‌افزار نیستند.\n\nنام‌های شخص ثالث (Xray، V2Ray، Magisk، KernelSU، Cloudflare، ...) متعلق به صاحبانشان است؛ این پروژه وابسته به آن‌ها نیست. تحت مجوز GPL-3.0.</string>
+    <string name="terms_body">با استفاده از V2Flux موارد زیر را می‌پذیرید.\n\n1. V2Flux یک ابزار فنی رایگان و متن‌باز است. هیچ سرور، پراکسی، VPN یا محتوایی ارائه نمی‌کند.\n\n2. حالت روت تنظیمات شبکهٔ سیستم (iptables، مسیریابی، TUN، فایل‌های ماژول) را تغییر می‌دهد. این کار می‌تواند باعث قطع اتصال، مشکل VoLTE/IMS یا هات‌اسپات، بوت‌لوپ یا از دست رفتن داده شود. مسئولیت استفاده با خود شماست؛ ابتدا از داده‌هایتان پشتیبان بگیرید.\n\n3. سرورها، نودها، اشتراک‌ها و فایل‌های قوانین را شما تهیه می‌کنید. سازنده مالک یا کنترل‌کنندهٔ آن‌ها نیست و ایمنی، قانونی بودن یا حریم خصوصی آن‌ها را تضمین نمی‌کند. سرور پراکسی می‌تواند ترافیک شما را ببیند یا ثبت کند. پروتکل‌های بدون رمز ممکن است توسط دیگران خوانده یا دستکاری شوند.\n\n4. رعایت قوانینی که شامل شما می‌شود تنها بر عهدهٔ خودتان است. از این نرم‌افزار برای کار غیرقانونی یا آسیب به دیگران استفاده نکنید.\n\n5. برنامه‌هایی که از API خارجی استفاده می‌کنند توسط سازنده بررسی نمی‌شوند. فقط به برنامه‌های مورد اعتماد اجازه دهید.\n\n6. نرم‌افزار «همان‌گونه که هست» و بدون هیچ ضمانتی ارائه می‌شود. ناشناس ماندن، امنیت یا دسترسی به هیچ سرویسی تضمین نمی‌شود.\n\n7. تا بیشترین حد مجاز قانونی، سازنده و مشارکت‌کنندگان مسئول هیچ خسارت ناشی از استفاده یا ناتوانی در استفاده از این نرم‌افزار نیستند.\n\nنام‌های شخص ثالث (Xray، V2Ray، Magisk، KernelSU، Cloudflare، ...) متعلق به صاحبانشان است؛ این پروژه وابسته به آن‌ها نیست. تحت مجوز GPL-3.0.</string>
 </resources>

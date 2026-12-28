@@ -1,10 +1,10 @@
-# magic_v2ray service (C port of `service.sh`)
+# v2flux service (C port of `service.sh`)
 
 One static-ish binary replaces `service.sh` and every external tool it called
 (`ip`, `iptables`, `ip6tables`, `busybox`/`toybox`: `sed grep tr base64 stat mount umount
 mkfifo date kill inotifyd getprop sleep`, and `curl`), and the control front-end `proxy_control.sh`
 (now the `proxy_control` applet).
-Only your own helper `bin/xhuskydg_helper` is still used.
+Only your own helper `bin/v2flux_helper` is still used.
 
 ## Layout
 | file | replaces in service.sh |
@@ -23,7 +23,7 @@ Only your own helper `bin/xhuskydg_helper` is still used.
 | `src/settings.c`, `proc_track.c`, `log.c`, `util.c`, `worker.c` | settings.base64 reader, child pid tracking + reaping, logging, threads |
 
 ## Runtime directory
-`/mnt/runtime/magicv2ray` (`MV_STUB_DIR`): a plain directory, **no tmpfs mount of its own** (`/mnt` already is one, so
+`/mnt/runtime/v2flux` (`MV_STUB_DIR`): a plain directory, **no tmpfs mount of its own** (`/mnt` already is one, so
 it is gone at reboot). Every service start recreates it empty; `stop_svc` removes it. Layout: `run/` (control pipe, pid
 files, `time_res`, `addr_info`, `override/`, ...) and `logs/` (log pipes). Builds before this one kept it on a private
 tmpfs at `/dev/sysctl_stubs` (`MV_LEGACY_STUB_DIR`); that location is only looked at to stop / clean up an old service.
@@ -39,7 +39,7 @@ Monitor threads need no tracking: the service owns them.
 ## Control pipe protocol
 `run/control.pipe` takes one line per command:
 * plain `<verb>` - fire and forget (boot sequencer, older callers, `service --stop` writes `stop_svc`).
-* `REQ <reply-fifo> <verb>` - what `xhuskydg_helper proxy_control <verb>` sends, the same scheme as the log reads: the
+* `REQ <reply-fifo> <verb>` - what `v2flux_helper proxy_control <verb>` sends, the same scheme as the log reads: the
   client creates `<pipe>.r<pid>`, the service answers `<exit code>\n` then lines `o <stdout>` / `e <stderr>` and closes it.
 
 `status` and `latency_heartbeat` are answered by the reader thread at once; every other verb goes through a queue to one
@@ -49,22 +49,22 @@ latency_heartbeat reset_mobile_network traffic_poll traffic_readonly traffic_res
 `crashed` 2); with no service it prints `stopped`. Diagnostics go to `$DATADIR/proxy_control.log`, never to stdout.
 
 ## Stopping and live upgrade
-`xhuskydg_helper service --stop` writes `stop_svc` into `run/control.pipe` and waits for the service to exit. It does so
+`v2flux_helper service --stop` writes `stop_svc` into `run/control.pipe` and waits for the service to exit. It does so
 for the current runtime dir **and** the legacy `/dev/sysctl_stubs`, so it stops whichever version of the service is
 running. On `stop_svc` the service stops its monitors, kills xray, removes the iptables chains / ip rules / ULA / fwmark
 rule / traffic hold, stops the log daemon and the subscription loop, deletes the runtime directory (and detaches / removes
 what an old version left at the legacy path, unless an old service is still alive there), then exits. The "xray was running" flag is kept,
 so a freshly started service resumes xray by itself. The app uses this for updates from versionCode 176 on
-(no reboot); older installs get the new module staged in `/data/adb/modules_update/magic_v2ray`, plus
-`touch /data/adb/modules/magic_v2ray/update`, and need a reboot.
+(no reboot); older installs get the new module staged in `/data/adb/modules_update/v2flux`, plus
+`touch /data/adb/modules/v2flux/update`, and need a reboot.
 
 ## Build
 ```
-ANDROID_NDK_HOME=/path/to/ndk ./build_android.sh arm64-v8a   # -> build/arm64-v8a/magic_v2ray_service
+ANDROID_NDK_HOME=/path/to/ndk ./build_android.sh arm64-v8a   # -> build/arm64-v8a/v2flux_service
 ```
-Install it as `<module>/bin/magic_v2ray_service` and use `dist/service.sh` as the module's
+Install it as `<module>/bin/v2flux_service` and use `dist/service.sh` as the module's
 `service.sh` (Magisk/KernelSU only execute a file with that name; it just `exec`s the binary).
-Run `magic_v2ray_service -f` to stay in the foreground.
+Run `v2flux_service -f` to stay in the foreground.
 
 ## Tests
 ```
@@ -84,7 +84,7 @@ gcc -Wno-override-init -o live_ipt tests/live_ipt.c src/ipt.c -lpthread && unsha
 
 ## Non-root mode (VpnService)
 Without root the app drives `MagicVpnService` instead of this daemon: `VpnService.establish()` gives a tun fd,
-`xhuskydg_helper vpnrun <socket> xray run -c ...` receives it over `SCM_RIGHTS` and execs xray with `XRAY_TUN_FD`
+`v2flux_helper vpnrun <socket> xray run -c ...` receives it over `SCM_RIGHTS` and execs xray with `XRAY_TUN_FD`
 (same contract as the root engine). The app itself is excluded from the VPN, so xray's sockets need no fwmark
 (`sockopt.mark` is stripped from the runtime config). Exclude Apps maps to `addDisallowedApplication`, Bypass LAN to
 `excludeRoute` (Android 13+). Interface / tethering / apply-on / other-VPN options need iptables and are greyed out.
@@ -121,7 +121,7 @@ Counts every hotspot / LAN client **at the phone's own door**, independent of `x
   counted by any iptables rule. The `H` line (interface counters) shows whether that happens.
 
 ### Device control (block / limit by MAC)
-The Devices list can block a device, give it a data limit, or reset its counters (`xhuskydg_helper proxy_control`
+The Devices list can block a device, give it a data limit, or reset its counters (`v2flux_helper proxy_control`
 verbs `traffic_block|unblock <mac>`, `traffic_limit <mac> <bytes>` (0 = none), `traffic_limit_all <bytes>`,
 `traffic_reset_mac <mac>`). The `mac` match is not valid in POSTROUTING, so a second chain `MV2R_TRAFFIC_CTL` hangs
 off `mangle FORWARD` (position 1, any interface):

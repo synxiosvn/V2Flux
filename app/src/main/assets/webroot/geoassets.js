@@ -89,7 +89,7 @@
 
     // The engine reads the databases when it starts, so a change needs a restart (only if it is running).
     async function offerRestart() {
-        var status = await execShellAsync(MODDIR + '/bin/xhuskydg_helper proxy_control status');
+        var status = await execShellAsync(MODDIR + '/bin/v2flux_helper proxy_control status');
         if (status !== 'running') return;
         if (!(await showConfirm(t('geo_confirm_restart')))) return;
         showLoading(t('toast_reload_xray'));

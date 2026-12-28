@@ -1,6 +1,6 @@
 /* Root engine "tproxy": kernel Netfilter xt_TPROXY + policy routing to loopback.
  *
- * Written natively on Magic V2Ray's atomic xtables + rtnetlink stack for universal
+ * Written natively on V2Flux's atomic xtables + rtnetlink stack for universal
  * compatibility across Android 8..17+ kernels (3.10/3.18/4.x/5.x/6.x), SoCs and ROMs:
  *
  *   - No TUN device (xraytun0), no CONNMARK (immune to OEM/SLA connmark writers),

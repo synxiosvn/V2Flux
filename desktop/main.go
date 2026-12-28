@@ -1,4 +1,4 @@
-// Magic V2Ray for PC: serves the Android WebUI (remote mode) and runs Xray with its own TUN.
+// V2Flux for PC: serves the Android WebUI (remote mode) and runs Xray with its own TUN.
 package main
 
 import (
@@ -49,7 +49,7 @@ func guard(next http.Handler) http.Handler {
 			return
 		}
 		if c, err := r.Cookie("mv"); err != nil || c.Value != token {
-			http.Error(w, "open the URL printed by magicv2ray-pc", http.StatusUnauthorized)
+			http.Error(w, "open the URL printed by v2flux-pc", http.StatusUnauthorized)
 			return
 		}
 		if r.Method != http.MethodGet && r.Header.Get("X-MV-CSRF") != csrf {
@@ -113,7 +113,7 @@ func main() {
 		xn = "xray.exe"
 	}
 	flag.StringVar(&webroot, "webroot", filepath.Join(base, "webroot"), "WebUI directory")
-	flag.StringVar(&dataDir, "data", filepath.Join(cfgDir, "magic_v2ray"), "data directory")
+	flag.StringVar(&dataDir, "data", filepath.Join(cfgDir, "v2flux"), "data directory")
 	flag.StringVar(&xrayBin, "xray", filepath.Join(base, xn), "Xray binary (wintun.dll next to it on Windows)")
 	frontFlags()
 	flag.Parse()

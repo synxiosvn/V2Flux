@@ -1,4 +1,4 @@
-# Magic V2Ray
+# V2Flux
 
 [English](../README.md) | [Tiếng Việt](./README.md) | [Русский](../ru/README.md) | [简体中文](../zh-CN/README.md) | [繁體中文（台灣）](../zh-TW/README.md) | [繁體中文（香港）](../zh-HK/README.md)
 
@@ -10,16 +10,16 @@ Một ứng dụng quản lý proxy Internet mạnh mẽ và hiện đại cho A
 
 ## Tải về
 
-- **Bản release ổn định**: [GitHub Releases](https://github.com/vincentng295/Magic_V2Ray/releases)
-- **Bản alpha (dùng trước các tính năng)**: [alpha-build](https://github.com/vincentng295/Magic_V2Ray/tree/alpha-build)
+- **Bản release ổn định**: [GitHub Releases](https://github.com/synxiosvn/V2Flux/releases)
+- **Bản alpha (dùng trước các tính năng)**: [alpha-build](https://github.com/synxiosvn/V2Flux/tree/alpha-build)
 
 ---
 
-## Magic V2Ray là gì?
+## V2Flux là gì?
 
-**Magic V2Ray** là giải pháp mạng nâng cao dành cho Android. Được thiết kế lại thành một ứng dụng Android độc lập, ứng dụng đóng gói sẵn toàn bộ các binary và tài nguyên quản lý proxy để tạo ra trải nghiệm mượt mà nhất.
+**V2Flux** là giải pháp mạng nâng cao dành cho Android. Được thiết kế lại thành một ứng dụng Android độc lập, ứng dụng đóng gói sẵn toàn bộ các binary và tài nguyên quản lý proxy để tạo ra trải nghiệm mượt mà nhất.
 
-Từ phiên bản **v2.0**, Magic V2Ray chính thức hỗ trợ **Chế độ Non-Root (VpnService)**, cho phép người dùng máy chưa root sử dụng lõi proxy an toàn và tiện lợi. Đối với máy đã root, ứng dụng vẫn giữ nguyên sức mạnh với cơ chế định tuyến tiến trình daemon cấp hệ thống.
+Từ phiên bản **v2.0**, V2Flux chính thức hỗ trợ **Chế độ Non-Root (VpnService)**, cho phép người dùng máy chưa root sử dụng lõi proxy an toàn và tiện lợi. Đối với máy đã root, ứng dụng vẫn giữ nguyên sức mạnh với cơ chế định tuyến tiến trình daemon cấp hệ thống.
 
 Đi kèm với ứng dụng là một giao diện Web UI tối giản, giúp bạn dễ dàng tổ chức các cấu hình proxy, quản lý liên kết đăng ký (subscription) và kiểm soát mạng chỉ với vài thao tác.
 
@@ -36,7 +36,7 @@ Dành cho máy đã root (Magisk, KernelSU, APatch) với hiệu năng tối đa
 * **Chuyển mạng siêu tốc:** Phát hiện sự kiện chuyển đổi giữa Wi-Fi ↔ 4G/5G trực tiếp từ kernel (`ip monitor`) để áp dụng ngay lập tức các quy tắc mạng.
 
 ### 2. Chế độ Non-Root (VpnService)
-Từ phiên bản **v2.0**, các thiết bị chưa root có thể chạy Magic V2Ray dễ dàng thông qua API `VpnService` tích hợp sẵn của Android:
+Từ phiên bản **v2.0**, các thiết bị chưa root có thể chạy V2Flux dễ dàng thông qua API `VpnService` tích hợp sẵn của Android:
 * Chạy an toàn ở không gian người dùng (user-space).
 * Dễ dàng cài đặt và sử dụng ngay mà không cần quyền Root hay module kernel.
 
@@ -57,24 +57,24 @@ Từ phiên bản **v2.0**, các thiết bị chưa root có thể chạy Magic 
 
 ## Cài đặt & Sử dụng
 
-File APK phát hành của Magic V2Ray vừa là ứng dụng Android độc lập, vừa đóng vai trò là một file zip module có thể flash qua bộ quản lý Root.
+File APK phát hành của V2Flux vừa là ứng dụng Android độc lập, vừa đóng vai trò là một file zip module có thể flash qua bộ quản lý Root.
 
 > [!IMPORTANT]
-> File `.zip` tải từ [modules.kernelsu.org](https://modules.kernelsu.org) **chỉ là trình cài đặt**, không phải file APK. Hãy tải APK tại [trang Releases của repo](https://github.com/vincentng295/Magic_V2Ray/releases).
+> File `.zip` tải từ [modules.kernelsu.org](https://modules.kernelsu.org) **chỉ là trình cài đặt**, không phải file APK. Hãy tải APK tại [trang Releases của repo](https://github.com/synxiosvn/V2Flux/releases).
 
 ### Dành cho máy Chưa Root (Non-Root)
-1. Tải và cài đặt file `magic_v2ray-*-arm64-v8a.apk` (hoặc `-x86_64.apk`).
+1. Tải và cài đặt file `v2flux-*-arm64-v8a.apk` (hoặc `-x86_64.apk`).
 2. Mở app, chọn **Chế độ Non-Root (VpnService)**, cấp quyền VPN và bắt đầu sử dụng.
 
 ### Dành cho máy Đã Root (Magisk / KernelSU / APatch)
 **Cách A: Flash qua Root Manager (Cài cả Module + App)**
-1. Đổi tên file `magic_v2ray-*.apk` thành `magic_v2ray-*.zip`.
+1. Đổi tên file `v2flux-*.apk` thành `v2flux-*.zip`.
 2. Flash file zip trong Magisk / KernelSU / APatch (Modules → Install from storage). Hệ thống sẽ cài module nền và tự động gọi `pm install` để cài ứng dụng.
 3. Khởi động lại máy hoặc mở trực tiếp ứng dụng.
 
 **Cách B: Cài file APK thông thường**
-1. Cài đặt `magic_v2ray-*-arm64-v8a.apk` rồi mở app.
-2. Cấp quyền Root. Ứng dụng sẽ tự động kiểm tra và cài đặt/cập nhật module daemon tại `/data/adb/modules/magic_v2ray` (cài đặt cá nhân được giữ tại `/data/adb/magic_v2ray`).
+1. Cài đặt `v2flux-*-arm64-v8a.apk` rồi mở app.
+2. Cấp quyền Root. Ứng dụng sẽ tự động kiểm tra và cài đặt/cập nhật module daemon tại `/data/adb/modules/v2flux` (cài đặt cá nhân được giữ tại `/data/adb/v2flux`).
 
 *Lưu ý: Nút **Action** của module (Magisk 27+ / KernelSU / APatch) cho phép mở nhanh ứng dụng và tự động cài `app.apk` nếu thiết bị chưa cài đặt.*
 
@@ -82,30 +82,30 @@ File APK phát hành của Magic V2Ray vừa là ứng dụng Android độc l�
 
 ## Windows & Linux (thử nghiệm)
 
-Magic V2Ray còn có phiên bản máy tính (đang thử nghiệm), dùng chung WebUI.
+V2Flux còn có phiên bản máy tính (đang thử nghiệm), dùng chung WebUI.
 
 ### Windows
 
 Yêu cầu Windows 64-bit, quyền Administrator và [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Xray và `wintun.dll` đã có sẵn trong bộ cài.
 
 1. Tải bộ cài đặt:
-   - Bản ổn định: [GitHub Releases](https://github.com/vincentng295/Magic_V2Ray/releases) (`magic_v2ray-*-windows-x64-setup.exe`)
-   - Alpha: [magic_v2ray-alpha-windows-x64-setup.exe](https://github.com/vincentng295/Magic_V2Ray/raw/alpha-build/magic_v2ray-alpha-windows-x64-setup.exe)
+   - Bản ổn định: [GitHub Releases](https://github.com/synxiosvn/V2Flux/releases) (`v2flux-*-windows-x64-setup.exe`)
+   - Alpha: [v2flux-alpha-windows-x64-setup.exe](https://github.com/synxiosvn/V2Flux/raw/alpha-build/v2flux-alpha-windows-x64-setup.exe)
 2. Chạy file và làm theo hướng dẫn. Nếu SmartScreen cảnh báo, hãy kiểm tra file được tải từ liên kết ở trên rồi chọn **More info → Run anyway**.
-3. Mở **Magic V2Ray**, thêm node hoặc link đăng ký rồi khởi động. Khi đóng cửa sổ, ứng dụng vẫn chạy ở khay hệ thống; menu khay có **Start/Stop**, **Start with Windows** và **Exit**.
+3. Mở **V2Flux**, thêm node hoặc link đăng ký rồi khởi động. Khi đóng cửa sổ, ứng dụng vẫn chạy ở khay hệ thống; menu khay có **Start/Stop**, **Start with Windows** và **Exit**.
 
-Gỡ cài đặt tại **Settings → Apps**. Dữ liệu trong `%APPDATA%\magic_v2ray` được giữ lại, trừ khi bạn chọn xoá.
+Gỡ cài đặt tại **Settings → Apps**. Dữ liệu trong `%APPDATA%\v2flux` được giữ lại, trừ khi bạn chọn xoá.
 
 ### Linux
 
 Yêu cầu máy x86_64 hoặc arm64 có systemd, `/dev/net/tun`, quyền root, `ip`, `curl` và `tar` (thêm `openssl` nếu dùng `--tls`).
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/main/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/synxiosvn/V2Flux/main/install.sh -o install.sh
 sudo sh install.sh install
 ```
 
-Trình cài đặt chạy Magic V2Ray dưới dạng service, sau đó in ra địa chỉ panel, user `admin` và mật khẩu ngẫu nhiên (**chỉ hiện một lần**). Mở địa chỉ đó bằng trình duyệt và đăng nhập.
+Trình cài đặt chạy V2Flux dưới dạng service, sau đó in ra địa chỉ panel, user `admin` và mật khẩu ngẫu nhiên (**chỉ hiện một lần**). Mở địa chỉ đó bằng trình duyệt và đăng nhập.
 
 > [!WARNING]
 > Mặc định panel lắng nghe trên mọi giao diện mạng bằng HTTP thường, nên mật khẩu được gửi không mã hoá. Trên máy chủ hoặc mạng không tin cậy, hãy dùng `--tls`, `--local` hoặc VPN.
@@ -129,7 +129,7 @@ sudo mv2 status           # trạng thái và địa chỉ panel
 mv2 help                  # xem tất cả lệnh
 sudo mv2 reset-password   # đặt username và mật khẩu tuỳ chỉnh
 sudo mv2 update           # cập nhật
-sudo mv2 uninstall        # gỡ cài đặt (dữ liệu vẫn ở /etc/magicv2ray)
+sudo mv2 uninstall        # gỡ cài đặt (dữ liệu vẫn ở /etc/v2flux)
 ```
 
 **Chưa hỗ trợ trên máy tính:** giới hạn lưu lượng theo thiết bị, thiết lập hotspot, công cụ mạng di động, nhập file geo từ máy và chạy dạng Windows service.
@@ -138,7 +138,7 @@ sudo mv2 uninstall        # gỡ cài đặt (dữ liệu vẫn ở /etc/magicv2
 
 ## API & Tích hợp
 
-Mọi thứ dành cho website, nhà bán VPN và ứng dụng khác muốn tích hợp Magic V2Ray (deep link, kết nối / ngắt kết nối, đọc node, thiết lập tạm) được ghi trong [API.md](API.md):
+Mọi thứ dành cho website, nhà bán VPN và ứng dụng khác muốn tích hợp V2Flux (deep link, kết nối / ngắt kết nối, đọc node, thiết lập tạm) được ghi trong [API.md](API.md):
 
 - [Deep Link cho nhà cung cấp](API.md#deep-link-cho-nhà-cung-cấp)
 - [Kết nối từ ứng dụng và website khác](API.md#kết-nối-từ-ứng-dụng-và-website-khác)
@@ -178,11 +178,8 @@ Mã nguồn Web UI nằm tại `app/src/main/assets/webroot`. Ứng dụng cung 
 
 ## Ủng hộ
 
-Magic V2Ray hoàn toàn miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ để dự án tiếp tục phát triển qua chuyển khoản ngân hàng:
+V2Flux hoàn toàn miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ để dự án tiếp tục phát triển.
 
-* **Ngân hàng:** BIDV
-* **Số tài khoản:** `6110710542`
-* **Chủ tài khoản:** NGUYEN HOANG THE VI
 
 ---
 
@@ -190,4 +187,4 @@ Magic V2Ray hoàn toàn miễn phí. Nếu thấy hữu ích, bạn có thể �
 
 Dự án này được phát hành dưới giấy phép **GNU General Public License v3.0 (GPL-3.0)**. Bằng cách sử dụng dự án này, bạn đồng ý với các điều khoản và điều kiện được quy định trong giấy phép. Để biết thêm chi tiết, vui lòng xem tệp [LICENSE](../../LICENSE) trong kho lưu trữ này.
 
-Về cơ bản, bạn được tự do sử dụng, sửa đổi và phân phối phần mềm này, miễn là bạn giữ nguyên giấy phép và công khai mã nguồn trong dự án của chính bạn. Thêm nữa, việc sử dụng mã nguồn hoặc sao chép các tính năng của Magic V2Ray trong phần mềm nguồn đóng có thể vi phạm điều khoản giấy phép.
+Về cơ bản, bạn được tự do sử dụng, sửa đổi và phân phối phần mềm này, miễn là bạn giữ nguyên giấy phép và công khai mã nguồn trong dự án của chính bạn. Thêm nữa, việc sử dụng mã nguồn hoặc sao chép các tính năng của V2Flux trong phần mềm nguồn đóng có thể vi phạm điều khoản giấy phép.

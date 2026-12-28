@@ -53,10 +53,10 @@ static bool parse_entry(const char *e, char *pkg, size_t cap, int *user)
     return true;
 }
 
-/* The Magic V2Ray app itself is always bypassed while Exclude apps is on, whether
+/* The V2Flux app itself is always bypassed while Exclude apps is on, whether
  * or not the user listed it: its own traffic (UI, update checks, helper calls)
  * must never be looped through the tunnel it controls. */
-#define SELF_PKG "com.huskydg.magicv2ray"
+#define SELF_PKG "vn.synxiosvn.v2flux"
 
 /* Appends the entries of one list file: comments, CRs and blank lines removed. */
 static void read_file(const char *path, char ***v, int *n, bool *self)
@@ -406,7 +406,7 @@ static void monitor_main(int stop_fd)
 void apps_monitor_stop(void) { worker_stop(&g_mon); }
 
 /* Always runs while the engine does: besides keeping the Exclude apps rules current (only when that is on) it
- * has to notice the Magic V2Ray app's uid, which gets access to the proxy inbound. */
+ * has to notice the V2Flux app's uid, which gets access to the proxy inbound. */
 void apps_monitor_start(void)
 {
     apps_monitor_stop();

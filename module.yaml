@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
 schemaVersion: 1
-id: magic_v2ray
-name: Magic V2Ray
+id: v2flux
+name: V2Flux
 summary: System-level transparent proxy for rooted Android, built on Xray-core, with a full management app. Tap Action after installing to get the app.
 description: docs/README.md
 license: GPL-3.0-or-later
-homepage: https://github.com/vincentng295/Magic_V2Ray
-support: https://github.com/vincentng295/Magic_V2Ray/issues
+homepage: https://github.com/synxiosvn/V2Flux
+support: https://github.com/synxiosvn/V2Flux/issues
 tags: [proxy, vpn, network, xray, tproxy]
 icon: app/src/main/res/drawable-nodpi/module_icon.png
 metamodule: false
@@ -22,4 +22,4 @@ compatibility:
 
 release:
   # The release holds the three APKs plus exactly one .zip: the installer stub.
-  assetPattern: "magic_v2ray-*-stub.zip"
+  assetPattern: "v2flux-*-stub.zip"

@@ -86,7 +86,7 @@ func routes(mux *http.ServeMux) {
 		}
 		if err != nil {
 			code, msg = 1, err.Error()
-			core.log.Write([]byte("[magicv2ray] " + msg + "\n"))
+			core.log.Write([]byte("[v2flux] " + msg + "\n"))
 		}
 		reply(w, 200, map[string]any{"ok": code == 0, "code": code, "out": s + "\n", "err": msg, "state": s})
 	})

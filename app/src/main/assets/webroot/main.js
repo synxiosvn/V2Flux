@@ -175,7 +175,7 @@ const _sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // While the engine runs, fetches go out through its local SOCKS5 inbound so they use the tunnel;
 // otherwise '' = a direct request.
 async function _socksIfRunning() {
-    const status = await execShellAsync(`${MODDIR}/bin/xhuskydg_helper proxy_control status`);
+    const status = await execShellAsync(`${MODDIR}/bin/v2flux_helper proxy_control status`);
     return status === 'running' ? `${SOCKS_TEST_ADDR}:${SOCKS_TEST_PORT}` : '';
 }
 
@@ -345,7 +345,7 @@ function resolveXrayConfigChecked(rawUri) {
 // ===== System DNS resolver for outbound domains =====
 // Before the config is written (i.e. before every connect / restart / reload) the
 // domain(s) of the outbound server(s) are resolved with the DEVICE's DNS servers
-// (ksu.getSystemDnsServers) through `xhuskydg_helper dnsjson <domain> <server>`, and
+// (ksu.getSystemDnsServers) through `v2flux_helper dnsjson <domain> <server>`, and
 // every returned IP (v4 + v6) is pinned in dns.hosts of the generated config:
 //     "example.com": ["1.2.3.4", "2001:db8::1234"]
 // so Xray never has to resolve its own server through its (not yet usable) DNS chain.
@@ -477,7 +477,7 @@ function _collectDnsServerDomains(cfg) {
 function _dnsjsonQuery(domain, server) {
     return new Promise(resolve => {
         if (_isReservedLocalName(domain)) return resolve([]);   // never ask system DNS for these
-        execShell(`${shQuote(MODDIR + '/bin/xhuskydg_helper')} dnsjson ${shQuote(domain)} ${shQuote(server)}`, (out) => {
+        execShell(`${shQuote(MODDIR + '/bin/v2flux_helper')} dnsjson ${shQuote(domain)} ${shQuote(server)}`, (out) => {
             try {
                 const j = JSON.parse(out);
                 if (!j || j.error) return resolve([]);
@@ -595,11 +595,11 @@ function _forceRestart(options, onDone) {
         if (onDone) onDone(true);
     };
     if (!options.onlyIfRunning) {
-        execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control restart`, done);
+        execShell(`${MODDIR}/bin/v2flux_helper proxy_control restart`, done);
         return;
     }
-    execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control status`, (status) => {
-        if (status === 'running') execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control restart`, done);
+    execShell(`${MODDIR}/bin/v2flux_helper proxy_control status`, (status) => {
+        if (status === 'running') execShell(`${MODDIR}/bin/v2flux_helper proxy_control restart`, done);
         else done();
     });
 }
@@ -652,12 +652,12 @@ function applyActiveConfig(options = {}) {
             _forceRestart(options, onDone);
             return;
         }
-        execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control status`, (status) => {
+        execShell(`${MODDIR}/bin/v2flux_helper proxy_control status`, (status) => {
             if (status === 'running') {
                 // Node/config changed but nothing that apply_routing_rules
                 // reads did — swap the xray process only, leave the
                 // iptables/policy routing rules exactly as they are.
-                execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control reload`, () => {
+                execShell(`${MODDIR}/bin/v2flux_helper proxy_control reload`, () => {
                     hideLoading();
                     _markStatusPending();
                 });
@@ -834,9 +834,9 @@ function writeProConfigAndReload(text, options = {}) {
             _forceRestart(options, onDone);
             return;
         }
-        execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control status`, (status) => {
+        execShell(`${MODDIR}/bin/v2flux_helper proxy_control status`, (status) => {
             if (status === 'running') {
-                execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control reload`, () => {
+                execShell(`${MODDIR}/bin/v2flux_helper proxy_control reload`, () => {
                     hideLoading();
                     _markStatusPending();
                 });
@@ -1068,7 +1068,7 @@ function applyRunModeUi() {
 }
 
 // Traffic Settings (non-root only): the SOCKS5 loopback endpoint of this install. The APK picks it at random on
-// the first start (xhuskydg_helper get_randport) and keeps it, so apps cannot find the proxy by probing a
+// the first start (v2flux_helper get_randport) and keeps it, so apps cannot find the proxy by probing a
 // well-known port; the button rolls a new one. Root mode has no such box: iptables keeps apps out already.
 function refreshSocksLoopbackUi() {
     const box = document.getElementById('socks-loopback-box');
@@ -1144,7 +1144,7 @@ function _setStatusBadge(text, nodeName, isExternal = false) {
 }
 
 function updateStatusDisplay(done) {
-    execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control status`, (status, stderr, errno) => {
+    execShell(`${MODDIR}/bin/v2flux_helper proxy_control status`, (status, stderr, errno) => {
         const badge = document.getElementById('service-status');
         const s = status || 'stopped';
         // "RUNNING - <name>" while an external session (magicv2ray://connect) is on
@@ -1377,7 +1377,7 @@ function _markStatusPending(expect = 'running') {
     setTimeout(poll, 1200);
 }
 
-// Only these verbs may be forwarded to `xhuskydg_helper proxy_control`. `action` reaches us
+// Only these verbs may be forwarded to `v2flux_helper proxy_control`. `action` reaches us
 // from inline handlers, so it is validated against a fixed list rather than
 // interpolated straight into the command.
 const PROXY_CONTROL_ACTIONS = [
@@ -1407,7 +1407,7 @@ async function toggleService(action) {
         // Re-apply the mark rule for the live interface first, and only start
         // once that has actually completed — this used to be fire-and-forget,
         // racing the engine start against the routing rule it depends on.
-        execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control reapply`, () => {
+        execShell(`${MODDIR}/bin/v2flux_helper proxy_control reapply`, () => {
             applyActiveConfig({
                 force: true,
                 onDone: (ok) => { if (ok) _markStatusPending(); }
@@ -1421,7 +1421,7 @@ async function toggleService(action) {
         return;
     }
     const expect = action === 'stop' ? 'stopped' : action === 'reload' ? 'running' : null;
-    execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control ${action}`, () => {
+    execShell(`${MODDIR}/bin/v2flux_helper proxy_control ${action}`, () => {
         _markStatusPending(expect);
     });
 }
@@ -4649,7 +4649,7 @@ window.addEventListener('pagehide', () => {
     // which is exactly why the backend also self-terminates on heartbeat
     // timeout rather than relying on this.
     if (_isLatencyTabActive()) {
-        execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control stop_monitor_latency`, () => {});
+        execShell(`${MODDIR}/bin/v2flux_helper proxy_control stop_monitor_latency`, () => {});
     }
 });
  
@@ -4833,6 +4833,7 @@ function onAboutTabOpened() {
     if (_aboutInited) return;
     _aboutInited = true;
 
+    if (!DONATE_BANK.account) { const b = document.querySelector('.about-bank'); if (b) b.hidden = true; }
     document.getElementById('donate-bank-name').textContent = DONATE_BANK.bank;
     document.getElementById('donate-bank-account').textContent = DONATE_BANK.account;
     document.getElementById('donate-bank-holder').textContent = DONATE_BANK.holder;
@@ -4903,6 +4904,7 @@ function renderDonors(donors) {
 
 async function loadDonors() {
     if (_donorsLoading) return;
+    if (!DONATION_LIST_URL) { _donorsLoaded = true; return; }
     _donorsLoading = true;
     const status = document.getElementById('donor-status');
     const retry = document.getElementById('donor-retry');
@@ -6874,7 +6876,7 @@ const TCPING_CONCURRENCY = NODE_TEST_CONCURRENCY * 2;
 //   1. No TCP pre-check: the HTTP probe alone decides. A server that does not answer a quick
 //      TCPing (slow handshake, CDN, resolver differences) can still carry traffic.
 //   2. An isolated xray with no inbound. Its `observatory` dials the test URL through the node's
-//      outbound by itself (routing bypassed) and `xhuskydg_helper obsprobe` reads the result over
+//      outbound by itself (routing bypassed) and `v2flux_helper obsprobe` reads the result over
 //      xray's gRPC API (`api.listen`, only ObservatoryService enabled). Observatory selectors
 //      match by tag PREFIX, so "proxy" also observes a chain's "proxy-hop1"; the result is picked
 //      by exact tag. The observatory (Xray fork commit "observatory: probe twice on one
@@ -7013,10 +7015,10 @@ async function _resolveDialHosts(baseCfgStr, target) {
     return ips.slice(0, 8).join(',');                          // the remote API caps the list at 8
 }
 
-// One TCP handshake timed by `xhuskydg_helper tcping`. Returns ms (>= 1), or -1 on failure.
+// One TCP handshake timed by `v2flux_helper tcping`. Returns ms (>= 1), or -1 on failure.
 async function _tcpPing(host, port, timeoutMs = TCPING_TIMEOUT_MS) {
     const out = await execShellAsync(
-        `timeout ${Math.ceil(timeoutMs / 1000) + 4} ${shQuote(MODDIR + '/bin/xhuskydg_helper')} ` +
+        `timeout ${Math.ceil(timeoutMs / 1000) + 4} ${shQuote(MODDIR + '/bin/v2flux_helper')} ` +
         `tcping ${shQuote(host)} ${port} ${timeoutMs} 2>/dev/null`
     );
     const ms = parseInt(out.split('\n').pop(), 10);
@@ -7097,7 +7099,7 @@ function _buildProbeScript(tmpFile, configB64, innerCmd, settleSec = 1) {
         else
             export XRAY_LOCATION_ASSET=${shQuote(MODDIR + '/bin')}
         fi
-        ${MV_NONROOT ? '' : MODDIR + '/bin/xhuskydg_helper runas '}${MODDIR}/bin/xray run -c ${shQuote(tmpFile)} >/dev/null 2>&1 &
+        ${MV_NONROOT ? '' : MODDIR + '/bin/v2flux_helper runas '}${MODDIR}/bin/xray run -c ${shQuote(tmpFile)} >/dev/null 2>&1 &
         XPID=$!
         ${settleSec > 0 ? `sleep ${settleSec}` : ''}
         ${innerCmd}
@@ -7124,7 +7126,7 @@ async function _startProbeXray(tmpFile, configB64) {
         else
             export XRAY_LOCATION_ASSET=${shQuote(MODDIR + '/bin')}
         fi
-        ${MV_NONROOT ? '' : MODDIR + '/bin/xhuskydg_helper runas '}${MODDIR}/bin/xray run -c ${shQuote(tmpFile)} >/dev/null 2>&1 &
+        ${MV_NONROOT ? '' : MODDIR + '/bin/v2flux_helper runas '}${MODDIR}/bin/xray run -c ${shQuote(tmpFile)} >/dev/null 2>&1 &
         XPID=$!
         ( sleep ${PROBE_XRAY_TTL_S}
           grep -qa ${shQuote(tmpFile)} /proc/$XPID/cmdline 2>/dev/null && kill -9 $XPID 2>/dev/null
@@ -7206,7 +7208,7 @@ async function _runObsProbe(baseCfgStr, probeUrl) {
         const configB64 = utoa(finalConfig);
 
         // obsprobe prints lines of "<tag>\t<alive 0|1>\t<delay ms>" from the observatory.
-        const innerCmd = `RES=$(${shQuote(MODDIR + '/bin/xhuskydg_helper')} obsprobe ${testIp}:${testPort} ` +
+        const innerCmd = `RES=$(${shQuote(MODDIR + '/bin/v2flux_helper')} obsprobe ${testIp}:${testPort} ` +
             `${OBS_WAIT_MS} ${OBS_SUBJECT} 2>/dev/null)`;
 
         // Hard ceiling on the whole probe so a wedged xray cannot hold the slot — or a root
@@ -7652,7 +7654,7 @@ function refreshLog() {
     // inside the app's own directory.
     const readCmd = MV_NONROOT
         ? `tail -n ${nLines} ${shQuote(LOG_FILE)} 2>/dev/null`
-        : `${MODDIR}/bin/xhuskydg_helper proxy_control log_read ${nLines}`;
+        : `${MODDIR}/bin/v2flux_helper proxy_control log_read ${nLines}`;
     execShell(
         readCmd,
         (output) => {
@@ -7786,7 +7788,7 @@ function setLogFilter(level) {
 function clearLogView() {
     const flushCmd = MV_NONROOT
         ? `: > ${shQuote(LOG_FILE)}`
-        : `${MODDIR}/bin/xhuskydg_helper proxy_control log_flush`;
+        : `${MODDIR}/bin/v2flux_helper proxy_control log_flush`;
     execShell(flushCmd, () => {
         _logAllLines = [];
         _logLineBase = 0;
@@ -7907,7 +7909,7 @@ let _tmonCtl = { blocked: new Set(), limit: {}, quota: {} };   // latest B / L /
 const TMON_FILE = `${STUB_DIR}/run/traffic`;
 
 function _tmonVerb(verb) {
-    return `${MODDIR}/bin/xhuskydg_helper proxy_control ${verb}`;
+    return `${MODDIR}/bin/v2flux_helper proxy_control ${verb}`;
 }
 
 function _tmonParse(out) {
@@ -8478,7 +8480,7 @@ function _isLatencyTabActive() {
 // state, so a leftover probe from a previous visit can never be mistaken for
 // a live one.
 function startLatencyMonitor() {
-    execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control start_monitor_latency`, () => {
+    execShell(`${MODDIR}/bin/v2flux_helper proxy_control start_monitor_latency`, () => {
         // The user may have left the tab (or backgrounded the WebUI) while
         // the exec was in flight. Don't poll then; with no heartbeat the
         // backend loop ends by itself after LATENCY_HB_TIMEOUT.
@@ -8496,7 +8498,7 @@ function stopLatencyMonitor() {
     dot && dot.classList.remove('live');
     renderNetworkInterfaceInfo('');
     try { if (MV_NONROOT && window.ksu && typeof ksu.latencyProbeReset === 'function') ksu.latencyProbeReset(); } catch (e) { /* older APK */ }
-    execShell(`${MODDIR}/bin/xhuskydg_helper proxy_control stop_monitor_latency`, () => {});
+    execShell(`${MODDIR}/bin/v2flux_helper proxy_control stop_monitor_latency`, () => {});
 }
 
 // Used when the WebUI comes back to the foreground while the Latency tab is
@@ -9298,7 +9300,7 @@ async function checkProviderConnect() {
     try { job = JSON.parse(String(k.takeProviderConnect() || '')); } catch (e) { return; }
     if (!job || !profiles[job.category]) return;
     if (!await selectNode(job.category, job.id)) return;
-    const status = await execShellAsync(`${MODDIR}/bin/xhuskydg_helper proxy_control status`);
+    const status = await execShellAsync(`${MODDIR}/bin/v2flux_helper proxy_control status`);
     if (status !== 'running') toggleService('start');
 }
 window.checkProviderConnect = checkProviderConnect;

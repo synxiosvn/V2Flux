@@ -1,25 +1,25 @@
-# Magic V2Ray — Development Guide
+# V2Flux — Development Guide
 
 ---
 
 ## 1. What the project is
 
-Magic V2Ray is a transparent proxy manager for Android built around [Xray-core](https://github.com/XTLS/Xray-core). It ships as **one APK** that is also a **flashable root module** (rename `.apk` → `.zip`).
+V2Flux is a transparent proxy manager for Android built around [Xray-core](https://github.com/XTLS/Xray-core). It ships as **one APK** that is also a **flashable root module** (rename `.apk` → `.zip`).
 
 | | Root mode | Non-root mode |
 |---|---|---|
 | Capture traffic | Netfilter (iptables/ip6tables `mangle`/`nat`/`filter`) + policy routing + a TUN device `xraytun0` | Android `VpnService` |
-| Engine owner | A native daemon (`xhuskydg_helper service`) started at boot by the module | `MagicVpnService` inside the app |
+| Engine owner | A native daemon (`v2flux_helper service`) started at boot by the module | `MagicVpnService` inside the app |
 | Per-app bypass | uid-based iptables chain `XRAY_EXCLUDE_APP` | `VpnService.addDisallowedApplication` |
 | Hotspot / tethering | `PREROUTING` interception, native | Optional, via Shizuku (`HotspotService`) |
 | Survives low-memory kill | Yes (daemon is root, `oom_score_adj` protected) | Foreground VPN service |
-| State/config dir | `/data/adb/magic_v2ray` | `<app files>/data` |
+| State/config dir | `/data/adb/v2flux` | `<app files>/data` |
 
 The UI is an **HTML/JS WebUI** rendered in a WebView (`app/src/main/assets/webroot`). Business logic is split three ways:
 
 1. **WebUI (JavaScript)**: settings, node/profile management, Xray config generation.
 2. **App (Java)**: host for the WebView, bridge to root/native, non-root VPN engine, external API, remote WebUI server.
-3. **Native (C/C++)**: root service daemon (routing, firewall, Xray lifecycle) and small applets, all inside one binary called `xhuskydg_helper`.
+3. **Native (C/C++)**: root service daemon (routing, firewall, Xray lifecycle) and small applets, all inside one binary called `v2flux_helper`.
 
 ---
 
@@ -27,10 +27,10 @@ The UI is an **HTML/JS WebUI** rendered in a WebView (`app/src/main/assets/webro
 
 | Term | Meaning |
 |---|---|
-| **MODDIR** | `/data/adb/modules/magic_v2ray` (root). Holds `bin/xray`, `bin/xhuskydg_helper`, `bin/bpf2socks`, geo `.dat` files, `app.apk`. Non-root uses `files/module` in app storage. |
-| **DATADIR** | User data: `/data/adb/magic_v2ray` (root) or `files/data` (non-root). Survives module updates. |
-| **STUB_DIR** | Runtime state in `/mnt/runtime/magicv2ray` (tmpfs, wiped at reboot and on every service start): `run/` (control pipe, status files) and `logs/`. |
-| **xhuskydg_helper** | The single native multi-call binary: `service`, `proxy_control`, `openxtun`, `vpnrun`, `dnsjson`, `tcping`, `obsprobe`, `runas`, `get_randport`, `curl`. |
+| **MODDIR** | `/data/adb/modules/v2flux` (root). Holds `bin/xray`, `bin/v2flux_helper`, `bin/bpf2socks`, geo `.dat` files, `app.apk`. Non-root uses `files/module` in app storage. |
+| **DATADIR** | User data: `/data/adb/v2flux` (root) or `files/data` (non-root). Survives module updates. |
+| **STUB_DIR** | Runtime state in `/mnt/runtime/v2flux` (tmpfs, wiped at reboot and on every service start): `run/` (control pipe, status files) and `logs/`. |
+| **v2flux_helper** | The single native multi-call binary: `service`, `proxy_control`, `openxtun`, `vpnrun`, `dnsjson`, `tcping`, `obsprobe`, `runas`, `get_randport`, `curl`. |
 | **proxy_control** | Client applet that sends a verb (`start`, `stop`, `status`, …) to the service's control FIFO. The WebUI always drives the engine through this. |
 | **xraytun0** | TUN device used by the default (`tun`) root engine. |
 | **bpf2socks** | eBPF-to-SOCKS bridge (submodule `native/bpf2socks`), installed as `MODDIR/bin/bpf2socks`; used by the experimental root engine of the same name (§6.5). |
@@ -50,10 +50,10 @@ The UI is an **HTML/JS WebUI** rendered in a WebView (`app/src/main/assets/webro
  config gen      └───────┬───────────────────────┬──────────────────────────────┬────────────┘
                          │ root: sh via su       │ non-root                      │ other apps
                          ▼                       ▼                               ▼
-           xhuskydg_helper proxy_control   VpnService.establish()      magicv2ray:// links,
+           v2flux_helper proxy_control   VpnService.establish()      magicv2ray:// links,
                          │ FIFO                  │ tun fd (SCM_RIGHTS)    intents, ContentProvider
                          ▼                       ▼
-           xhuskydg_helper service      xhuskydg_helper vpnrun
+           v2flux_helper service      v2flux_helper vpnrun
            (root daemon, C)                      │
               │ ipt.c / netlink.c                │
               │ iptables + ip rule               │
@@ -68,13 +68,13 @@ The UI is an **HTML/JS WebUI** rendered in a WebView (`app/src/main/assets/webro
 ## 4. Repository map
 
 ```
-Magic_V2Ray/
+V2Flux/
 ├── app/                              Android app (Gradle module)
-│   ├── build.gradle                  compileSdk/targetSdk 37, minSdk 26, applicationId com.huskydg.magicv2ray
+│   ├── build.gradle                  compileSdk/targetSdk 37, minSdk 26, applicationId vn.synxiosvn.v2flux
 │   └── src/main/
 │       ├── AndroidManifest.xml       activities, services, receivers, provider
 │       ├── aidl/…/IHotspotService.aidl   Binder contract for Shizuku hotspot helper
-│       ├── java/com/huskydg/magicv2ray/  (see §7)
+│       ├── java/vn/synxiosvn/v2flux/  (see §7)
 │       ├── res/                      native UI for welcome/setup/ADB-pair, strings in en/vi/ru/zh-*
 │       └── assets/webroot/           the WebUI (see §8)
 ├── native/
@@ -102,7 +102,7 @@ Magic_V2Ray/
 
 ## 5. On-device files
 
-### DATADIR (`/data/adb/magic_v2ray` or app `files/data`)
+### DATADIR (`/data/adb/v2flux` or app `files/data`)
 
 | File | Written by | Purpose |
 |---|---|---|
@@ -119,7 +119,7 @@ Magic_V2Ray/
 | `traffic_ctl`, `traffic_off`, `enabled` | service | Device block/limit rules, counting switch, "xray was running" flag |
 | `xray.log`, `service.log`, `proxy_control.log` | service | Logs (Xray output is also kept in an in-RAM ring buffer) |
 
-### STUB_DIR (`/mnt/runtime/magicv2ray`, tmpfs)
+### STUB_DIR (`/mnt/runtime/v2flux`, tmpfs)
 
 `run/control.pipe` (command FIFO), `run/time_res`, `run/addr_info`, `run/traffic`, `run/latency.hb`, `run/override/` (external-session overrides), `logs/` (log pipes).
 
@@ -127,7 +127,7 @@ Magic_V2Ray/
 
 ## 6. Native layer
 
-### 6.1 `xhuskydg_helper` applets (`native/jni/main.cpp` dispatches)
+### 6.1 `v2flux_helper` applets (`native/jni/main.cpp` dispatches)
 
 | Applet | Source | Used for |
 |---|---|---|
@@ -214,11 +214,11 @@ Important points:
 
 * **Repo / branch:** [`vincentng295/Xray-core`](https://github.com/vincentng295/Xray-core), branch `huskydg/xhuskydg` (tracked in `.gitmodules`).
 * **Pinned base:** upstream **v26.11.9** (commit `676eaf66`). The fork carries **5 small commits** on top. Everything else is stock Xray.
-* The helper only runs the Xray it was built with: its SHA-256 is compiled into `xhuskydg_helper` (see §6.1), so bumping the submodule always rebuilds the helper.
+* The helper only runs the Xray it was built with: its SHA-256 is compiled into `v2flux_helper` (see §6.1), so bumping the submodule always rebuilds the helper.
 
 | Commit | Change | Files | Why |
 |---|---|---|---|
-| `b90d0b4c` | **Allow VLESS and Trojan without transport security.** Comments out `requiresTransportSecurity(...)` checks in `validateOutboundTransportSecurity` | `infra/conf/xray.go` | Upstream rejects plaintext VLESS/Trojan to public addresses; Magic V2Ray allows it (UI shows warnings) |
+| `b90d0b4c` | **Allow VLESS and Trojan without transport security.** Comments out `requiresTransportSecurity(...)` checks in `validateOutboundTransportSecurity` | `infra/conf/xray.go` | Upstream rejects plaintext VLESS/Trojan to public addresses; V2Flux allows it (UI shows warnings) |
 | `197a07e5` | **Android UID-based process finder.** Registers `RegisterAndroidProcessFinder(findProcessByUID)`; for routing `process` rules it returns the socket **owner UID as the process name** (`"10123"`), `"-1"` when a local socket is not found; `self/` still works. Reads `/proc/net/{tcp,tcp6,udp,udp6}` (IPv4 also looked up as `::ffff:a.b.c.d`; unconnected UDP matches wildcard bind); 3 s / 4096-entry cache; tethered (non-local) sources return `ErrNotLocal` | `common/net/find_process_android_uid.go`, `common/net/find_uid_procnet.go` | Android has no per-app `/proc/<pid>`; WebUI converts package names to UIDs when building rules |
 | `db05c1cc` | **Non-root lookup through the app** (`getConnectionOwnerUid`) and **original-target matching.** If env `MV_UID_SOCK` is set, Xray asks the app over an abstract unix socket (`tcp\|udp SRC SPORT DST DPORT` → UID / `err …`); `ProcessNameMatcher` now uses the connection's *original* IP:port (before sniffing replaced it with a domain) | `common/net/find_uid_app.go`, `common/net/find_process_android_uid.go`, `app/router/condition.go` | Non-root Xray cannot read `/proc/net` (SELinux); the VPN app can call `getConnectionOwnerUid` (needs the full 5-tuple). Server side: `UidLookupServer.java` |
 | `114340b5` | **DNS: route lookups by purpose.** New optional `purpose` list on a DNS server: `routing` (resolving for routing rules), `outbound` (resolving an address an outbound will dial), `hijack` (answering captured port-53 traffic). Empty = all purposes. A server dedicated to a purpose and without domain rules is picked ahead of domain matching; FakeDNS may not serve `outbound`. Call sites (`proxy/dns`, `proxy/wireguard`, `transport/internet/dialer`, routing DNS context) now state their purpose | `app/dns/*`, `features/dns/client.go`, `features/routing/dns/context.go`, `infra/conf/dns.go`, `proxy/dns/dns.go`, `proxy/wireguard/client.go`, `transport/internet/dialer.go` | Lets the WebUI send outbound-domain lookups (`dnsOutboundDomain`) to different servers than hijacked app DNS |
@@ -250,7 +250,7 @@ hotspot client ─► tc ingress/egress ─► bpf2socks bridge ─► (same)
 
 | File | Role |
 |---|---|
-| `service/bpf.c` | Writes `STUB_DIR/run/bpf2socks.json` (mode 0600), runs `--probe`, `--start`, `--stop`; pid in `run/bpf2socks.pid`; pinned objects in `/sys/fs/bpf/magicv2ray` |
+| `service/bpf.c` | Writes `STUB_DIR/run/bpf2socks.json` (mode 0600), runs `--probe`, `--start`, `--stop`; pid in `run/bpf2socks.pid`; pinned objects in `/sys/fs/bpf/v2flux` |
 | `service/routing.c` (`apply_bpf_rules`) | Builds the bridge policy and the filter rules that keep the loopback inbounds closed to ordinary apps |
 | `service/routing.c` (`fake_icmp_apply`, `fake_icmp_clear`) | Fake ICMP echo replies (see below) |
 | `service/tether.c` | Hotspot: attaches the pinned tc programs, reply routes, forward guard |
@@ -261,7 +261,7 @@ hotspot client ─► tc ingress/egress ─► bpf2socks bridge ─► (same)
 
 **Policy.** UIDs `9999`, `1001` and excluded apps bypass the bridge. uid `0` does not: netd lives there and sends the system DNS and Private DNS (DoT) of every app, so those go through xray like the tun path does. The exclude list is read when the bridge starts, so changes need the bridge to be restarted. Bypass interfaces, LAN CIDRs and `networkMode` are passed as ignored interfaces and CIDRs.
 
-**Private DNS.** Both engines call `dns_nat_apply()` (the bridge skips LAN destinations; the tun path relies on the DNS capture of `XRAY_MARK`, which marks the packet in `mangle` before this `nat` rule rewrites it, and the re-route keeps the mark): `nat/OUTPUT` chain `XRAY_DNS_NAT` DNATs UDP/TCP 53 to a still-bypassed private range (`10/8`, `100.64/10`, `169.254/16`, `172.16/12`, `192.168/16`) to `1.1.1.1`. Not rewritten: uids `9999` and `1001`, the Magic V2Ray app (uid `0`, i.e. netd, is rewritten), Exclude apps, `lo` and the bypass interfaces. The chain is dropped by `clear_routing_rules()`.
+**Private DNS.** Both engines call `dns_nat_apply()` (the bridge skips LAN destinations; the tun path relies on the DNS capture of `XRAY_MARK`, which marks the packet in `mangle` before this `nat` rule rewrites it, and the re-route keeps the mark): `nat/OUTPUT` chain `XRAY_DNS_NAT` DNATs UDP/TCP 53 to a still-bypassed private range (`10/8`, `100.64/10`, `169.254/16`, `172.16/12`, `192.168/16`) to `1.1.1.1`. Not rewritten: uids `9999` and `1001`, the V2Flux app (uid `0`, i.e. netd, is rewritten), Exclude apps, `lo` and the bypass interfaces. The chain is dropped by `clear_routing_rules()`.
 
 **IPv6 token route.** The connect hooks rewrite IPv6 destinations into `fd7a:7374:6572:6973::/64`. `bpf.c` installs `local <prefix> dev lo` when the bridge starts and removes it in `bpf_stop()`, with or without a hotspot. IPv4 needs no route because all of `127.0.0.0/8` is already local.
 
@@ -291,7 +291,7 @@ hotspot client ─► tc ingress/egress ─► bpf2socks bridge ─► (same)
 
 ---
 
-## 7. Java layer (`app/src/main/java/com/huskydg/magicv2ray`)
+## 7. Java layer (`app/src/main/java/vn/synxiosvn/v2flux`)
 
 | Area | Classes |
 |---|---|
@@ -404,12 +404,12 @@ Rules of thumb: a connect request is only a *request* (the user confirms); the s
 JDK 17+, Gradle 9.4.1+ (AGP 9.2.1), Android SDK platform `android-37.0`, Android NDK r27+ (BusyBox; r23b fallback is looked up as `./android-ndk-r23b`), Go (version from `core/xray-core/go.mod`), `curl`, `unzip`.
 
 ```sh
-git clone --recurse-submodules https://github.com/vincentng295/Magic_V2Ray
-cd Magic_V2Ray
+git clone --recurse-submodules https://github.com/synxiosvn/V2Flux
+cd V2Flux
 ./build.sh --prepare           # first time only: submodules + missing JDK 17 / Go / SDK+NDK / Gradle into .toolchain/
 ./build.sh                     # APKs: arm64-v8a, armeabi-v7a, x86_64, x86, universal -> dist/
 ./build.sh --update-xray       # force-rebuild Xray
-./build.sh --update-helper     # force-rebuild xhuskydg_helper
+./build.sh --update-helper     # force-rebuild v2flux_helper
 ./build.sh --update-busybox
 stub/build-stub.sh             # installer stub zip (run AFTER build.sh)
 ```
@@ -455,7 +455,7 @@ Jobs: shell (dash/shellcheck), native compile + iptables tests, web UI (syntax, 
 * **KernelSU API** is called through `window.ksu`, never `import … from 'kernelsu'`.
 * **Root exec safety:** the root bridge runs whatever string the WebUI builds; treat every external string as hostile.
 * **Parity:** a change in root mode must be considered for non-root (VpnService) mode and vice versa; options that need iptables are greyed out in non-root.
-* **Runtime dir** `/mnt/runtime/magicv2ray` is recreated on every service start; never store persistent state there.
+* **Runtime dir** `/mnt/runtime/v2flux` is recreated on every service start; never store persistent state there.
 * **Counters survive table commits** in `ipt.c` via `IPT_SO_SET_ADD_COUNTERS`; keep that invariant when touching table replacement.
 * **Tethering offload** in hardware bypasses netfilter, so traffic counters can under-report; the `H` interface line exposes it.
 * **Remote WebUI is deliberately locked down:** auth required, PBKDF2 hash, CSRF, strict CSP, typed endpoints only. Do not add generic exec/file endpoints.
@@ -538,7 +538,7 @@ sequenceDiagram
 
     UI->>UI: convert_uri_to_xray_json(), finalizeConfigDns()
     UI->>K: writeFileB64(config.v3.json)
-    UI->>K: exec "xhuskydg_helper proxy_control start"
+    UI->>K: exec "v2flux_helper proxy_control start"
     K->>PC: su sh
     PC->>S: REQ <reply-fifo> start  (run/control.pipe)
     S->>S: queue -> executor thread
@@ -560,7 +560,7 @@ sequenceDiagram
     participant KB as KsuBridge
     participant VC as VpnController
     participant VS as MagicVpnService
-    participant H as xhuskydg_helper vpnrun
+    participant H as v2flux_helper vpnrun
     participant X as xray
 
     UI->>KB: exec "...proxy_control start"

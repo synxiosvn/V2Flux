@@ -1,4 +1,4 @@
-/* Magic V2Ray service - shared constants and tiny utilities.
+/* V2Flux service - shared constants and tiny utilities.
  * Port of service.sh sections 1 and 4. */
 #ifndef MV_COMMON_H
 #define MV_COMMON_H
@@ -78,7 +78,7 @@
 #define ULA_ROUTE_METRIC 9999          /* worse than any real default: a native IPv6 route always wins */
 
 extern char g_moddir[256];       /* directory holding bin/ and module.prop */
-extern char g_self[256];         /* path of this binary (xhuskydg_helper); its applets are re-exec'd */
+extern char g_self[256];         /* path of this binary (v2flux_helper); its applets are re-exec'd */
 extern bool g_debug;
 extern pthread_mutex_t g_lock;   /* serialises network/xray state changes */
 

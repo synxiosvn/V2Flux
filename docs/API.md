@@ -1,4 +1,4 @@
-# Magic V2Ray API
+# V2Flux API
 
 [English](./API.md) | [Tiếng Việt](./vi/API.md) | [Русский](./ru/API.md) | [简体中文](./zh-CN/API.md) | [繁體中文（台灣）](./zh-TW/API.md) | [繁體中文（香港）](./zh-HK/API.md)
 
@@ -8,12 +8,12 @@
 
 ## Deep Links for Providers
 
-Magic V2Ray registers the schemes `magicv2ray://` and `v2rayng://`. VPN sellers can put these links on their website or in their bot messages so customers can set up with one tap. Links opened from outside the app ask the user to confirm before anything is added; only the Sync link inside a provider's own mini browser imports directly.
+V2Flux registers the schemes `v2flux://` and `v2rayng://` (legacy `magicv2ray://` links and the old `com.huskydg.magicv2ray.action.*` intent actions are still accepted). VPN sellers can put these links on their website or in their bot messages so customers can set up with one tap. Links opened from outside the app ask the user to confirm before anything is added; only the Sync link inside a provider's own mini browser imports directly.
 
-### Add the provider itself: `magicv2ray://add-provider`
+### Add the provider itself: `v2flux://add-provider`
 
 ```
-magicv2ray://add-provider?url=<website>&remark=<display name>
+v2flux://add-provider?url=<website>&remark=<display name>
 ```
 
 | Parameter | Required | Description |
@@ -24,7 +24,7 @@ magicv2ray://add-provider?url=<website>&remark=<display name>
 Example (URL-encode the values):
 
 ```
-magicv2ray://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20VLESS
+v2flux://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20VLESS
 ```
 
 After the user confirms, the app creates a category, fetches the site's `<title>` and icon, and opens the site in the mini browser. `add-privider` is accepted as an alias of `add-provider`.
@@ -37,7 +37,7 @@ Inside the mini browser, a link like the following imports the subscription into
 v2rayng://install-config?url=<URL-encoded subscription URL>
 ```
 
-`v2rayng://install-sub?...` and `magicv2ray://install-config?...` / `magicv2ray://install-sub?...` work the same. Notes for website authors:
+`v2rayng://install-sub?...` and `v2flux://install-config?...` / `v2flux://install-sub?...` work the same. Notes for website authors:
 
 - Encode the subscription URL with `encodeURIComponent` (it must be `http(s)://`). An unencoded `&` cuts the URL.
 - Put the link behind a normal button or `<a href>`; JavaScript `location.href = ...` also works.
@@ -49,13 +49,13 @@ Outside the mini browser (any browser or app), the same install links add a plai
 
 ```
 v2rayng://install-config?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
-magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
+v2flux://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 ```
 
 ### Example snippet for a provider website
 
 ```html
-<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">Add to Magic V2Ray</a>
+<a href="v2flux://add-provider?url=example.com&remark=My%20VPN">Add to V2Flux</a>
 
 <script>
   const sub = 'https://example.com/sub/USER_TOKEN';
@@ -69,19 +69,19 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ## Connect from other apps and websites
 
-Any app or website can ask Magic V2Ray to route traffic through a server for a while. The server is **temporary**: your own nodes are not touched, and ending the connection brings your previously selected node back (running again if it was running before).
+Any app or website can ask V2Flux to route traffic through a server for a while. The server is **temporary**: your own nodes are not touched, and ending the connection brings your previously selected node back (running again if it was running before).
 
 | How | Format |
 |---|---|
-| Link | `magicv2ray://connect?uri=<urlencoded uri>&name=<name>&exclude=<package,package>` |
-| Link | `magicv2ray://disconnect` |
-| Native app | `startActivity` with the action `com.huskydg.magicv2ray.action.CONNECT` / `.DISCONNECT` and the extras `uri`, `name`, `exclude` |
+| Link | `v2flux://connect?uri=<urlencoded uri>&name=<name>&exclude=<package,package>` |
+| Link | `v2flux://disconnect` |
+| Native app | `startActivity` with the action `vn.synxiosvn.v2flux.action.CONNECT` / `.DISCONNECT` and the extras `uri`, `name`, `exclude` |
 | Native app | `sendBroadcast` with the same action and extras (a connect shows a "tap to review" notification, because Android 10+ blocks opening the confirmation from the background) |
 
 - **Local SOCKS5**: send `uri=socks://127.0.0.1:4311`. No new mechanism is needed, SOCKS nodes are already supported.
 - **Display name** (status chip, notification, tile: `RUNNING - <name>`): the `name` parameter, then the calling app's name, then the remark of the uri, then its host. It is only a label, nothing is trusted because of it.
 - **Loop prevention**: an app that serves the SOCKS5 port and reaches the internet through this device must be kept out of the VPN, otherwise its traffic loops back into it. Pass `exclude=<package>`; a verified native caller that serves a local address is excluded automatically. Non-root mode uses the VPN's disallowed-apps list, root mode adds the uid to the `XRAY_EXCLUDE_APP` iptables chain. Both apply only while the connection lasts, whatever the Exclude Apps switch says.
-- **Ending it**: `magicv2ray://disconnect`, the notification button, the Quick Settings tile, the Stop / Disconnect buttons in the app. A reboot also ends it.
+- **Ending it**: `v2flux://disconnect`, the notification button, the Quick Settings tile, the Stop / Disconnect buttons in the app. A reboot also ends it.
 - **Security**: any website can fire a `connect` link, so every connect is confirmed, showing the full uri, the caller and the excluded apps. The caller is only "verified" when Android supplies it (never the spoofable `EXTRA_REFERRER`) and it is not a browser. A plaintext VLESS / Trojan node keeps its existing warning. The **Access permissions** tab lists the apps set to "always trust"; that option is only offered for explicit intents from verified native apps (never links or browsers) and is tied to the app's signing certificate. Even a trusted app is confirmed for plaintext nodes and for exclusions other than itself.
 
 ### Info and state events (API level 1)
@@ -92,29 +92,29 @@ Apps can ask what is running and be told when the proxy **disconnects** (or conn
 
 ```java
 // A) ContentProvider: synchronous, no UI, works from any thread
-Bundle b = getContentResolver().call(Uri.parse("content://com.huskydg.magicv2ray.api"), "getInfo", null, null);
+Bundle b = getContentResolver().call(Uri.parse("content://vn.synxiosvn.v2flux.api"), "getInfo", null, null);
 String json = b.getString("json");        // full JSON below
 int apiLevel = b.getInt("apiLevel");      // also: versionName, versionCode, mode, connected, known
-// "getState" returns only the state. query(content://com.huskydg.magicv2ray.api/info | /state) gives one row.
+// "getState" returns only the state. query(content://vn.synxiosvn.v2flux.api/info | /state) gives one row.
 
 // B) Ordered broadcast: the reply is the JSON (result data) + extras json / versionName / apiLevel
-Intent i = new Intent("com.huskydg.magicv2ray.action.GET_INFO").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.GET_INFO").setPackage("vn.synxiosvn.v2flux");
 sendOrderedBroadcast(i, null, new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = not installed
 }, null, Activity.RESULT_CANCELED, null, null);
 ```
 
-Android 11+: add `<queries><package android:name="com.huskydg.magicv2ray"/></queries>` to your manifest.
+Android 11+: add `<queries><package android:name="vn.synxiosvn.v2flux"/></queries>` to your manifest.
 
 ```json
-{ "app": "Magic V2Ray", "package": "com.huskydg.magicv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
+{ "app": "V2Flux", "package": "vn.synxiosvn.v2flux", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
   "api": { "level": 3,
-           "actions": ["com.huskydg.magicv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
-           "schemes": ["magicv2ray://connect", "magicv2ray://disconnect"],
-           "events": ["com.huskydg.magicv2ray.event.STATE_CHANGED"],
+           "actions": ["vn.synxiosvn.v2flux.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
+           "schemes": ["v2flux://connect", "v2flux://disconnect"],
+           "events": ["vn.synxiosvn.v2flux.event.STATE_CHANGED"],
            "extras": ["uri", "name", "exclude", "overrides", "overridesUri", "assets"],
            "overrides": ["traffic", "network", "exclude", "routing", "hosts", "assets"],
-           "provider": { "authority": "com.huskydg.magicv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
+           "provider": { "authority": "vn.synxiosvn.v2flux.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
            "features": ["connect", "disconnect", "overrides", "exclude", "info", "state_events", "state_provider", "nodes", "node_access_request", "connect_freedom", "connect_chain", "connect_nodeid", "overrides_unlimited", "overrides_uri", "custom_assets", "connect_policygroup", "custom_outbounds", "dns_outbound_domain"] },
   "state": { "connected": true, "known": true, "mode": "root",
              "session": { "active": true, "name": "My server", "caller": "com.example.app", "startedAt": 1731670000000 } } }
@@ -122,28 +122,28 @@ Android 11+: add `<queries><package android:name="com.huskydg.magicv2ray"/></que
 
 `api.level` grows when something is added: test for it (or for a name in `features`) instead of the app version. No server address and no settings are ever included.
 
-**2. State events**: broadcast `com.huskydg.magicv2ray.event.STATE_CHANGED`
+**2. State events**: broadcast `vn.synxiosvn.v2flux.event.STATE_CHANGED`
 
 | Extra | Value |
 |---|---|
 | `state` / `connected` | `"connected"` / `"disconnected"` and `true` / `false` |
 | `reason` | `started`, `session_started`, `session_ended` (the external session ended), `stopped`, `error`, `crashed` |
 | `session`, `sessionName`, `caller` | an external session is involved / its name / the package that started it |
-| `mode`, `time`, `seq` | `root` / `nonroot`, epoch ms, counter (per process of Magic V2Ray) |
+| `mode`, `time`, `seq` | `root` / `nonroot`, epoch ms, counter (per process of V2Flux) |
 
 ```java
 registerReceiver(new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent i) {
-        if (!i.getBooleanExtra("connected", false)) onMagicV2RayDisconnected(i.getStringExtra("reason"));
+        if (!i.getBooleanExtra("connected", false)) onV2FluxDisconnected(i.getStringExtra("reason"));
     }
-}, new IntentFilter("com.huskydg.magicv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
+}, new IntentFilter("vn.synxiosvn.v2flux.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
 ```
 
 - Receivers registered at run time get it as a normal broadcast. The app that owns the session also gets an explicit copy, so a run-time receiver may see the same event twice: drop duplicates by `seq` + `time`. The app that owns the external session also gets it **explicitly**, so a receiver declared in its manifest works (Android 14+ for broadcast-started sessions only when the caller is known, otherwise use a run-time receiver or the observer below).
-- Observer instead of a receiver: `registerContentObserver(Uri.parse("content://com.huskydg.magicv2ray.api/state"), false, observer)`, then read `getState`.
+- Observer instead of a receiver: `registerContentObserver(Uri.parse("content://vn.synxiosvn.v2flux.api/state"), false, observer)`, then read `getState`.
 - A disconnect is announced after 2 s if the engine is still down, so a restart or reload does not look like a disconnect. Ending a session is announced at once.
 - Root mode: the service tells the app through `am broadcast ... ENGINE_CHANGED`, which makes it re-read the real status. The same broadcast from anyone else can do no more than that.
-- If the Magic V2Ray process is killed in non-root mode the VPN dies with it and nothing can be sent: poll `getState` when it matters.
+- If the V2Flux process is killed in non-root mode the VPN dies with it and nothing can be sent: poll `getState` when it matters.
 
 ### Nodes and special connect uris (API level 2, apps only)
 
@@ -161,11 +161,11 @@ registerReceiver(new BroadcastReceiver() {
 
 ```java
 // 1) ask. status: ok | permission_required | unknown_caller | unavailable
-Uri api = Uri.parse("content://com.huskydg.magicv2ray.api");
+Uri api = Uri.parse("content://vn.synxiosvn.v2flux.api");
 Bundle b = getContentResolver().call(api, "getNodes", null, null);
 if ("permission_required".equals(b.getString("status"))) {
     // 2) the permission dialog: MUST be startActivityForResult (that is how the caller is verified)
-    Intent i = new Intent("com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.huskydg.magicv2ray");
+    Intent i = new Intent("vn.synxiosvn.v2flux.action.REQUEST_NODE_ACCESS").setPackage("vn.synxiosvn.v2flux");
     i.putExtra("level", "full");          // optional: what the app would like; the dialog still starts on "anonymous"
     startActivityForResult(i, 42);        // result: granted, level ("anonymous" | "full"), persistent
 }
@@ -197,41 +197,41 @@ A shell cannot register a receiver or use the provider without root, so it uses 
 
 ```sh
 # Info: `am broadcast` is an ordered broadcast and prints the reply as data="<json>"
-am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray
+am broadcast -a vn.synxiosvn.v2flux.action.GET_INFO -p vn.synxiosvn.v2flux
 # With root, the provider can be called directly:
-su -c 'content call --uri content://com.huskydg.magicv2ray.api --method getInfo'
+su -c 'content call --uri content://vn.synxiosvn.v2flux.api --method getInfo'
 
 # Connect / disconnect (the user still confirms a connect)
-am start -a com.huskydg.magicv2ray.action.CONNECT -p com.huskydg.magicv2ray \
+am start -a vn.synxiosvn.v2flux.action.CONNECT -p vn.synxiosvn.v2flux \
   --es uri 'socks://127.0.0.1:5353' --es name 'Termux' --es exclude com.termux
-am start -a com.huskydg.magicv2ray.action.DISCONNECT -p com.huskydg.magicv2ray
+am start -a vn.synxiosvn.v2flux.action.DISCONNECT -p vn.synxiosvn.v2flux
 ```
 
-A shell cannot receive `STATE_CHANGED`, so poll the info instead. This script checks the API level, then reports every change until Magic V2Ray disconnects:
+A shell cannot receive `STATE_CHANGED`, so poll the info instead. This script checks the API level, then reports every change until V2Flux disconnects:
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-info() { am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray 2>/dev/null \
+info() { am broadcast -a vn.synxiosvn.v2flux.action.GET_INFO -p vn.synxiosvn.v2flux 2>/dev/null \
          | sed -n 's/.*data="\(.*\)".*/\1/p'; }
 J=$(info)
-[ -n "$J" ] || { echo "Magic V2Ray is not installed or too old (no API level 1)"; exit 1; }
-echo "$J" | jq -r '"Magic V2Ray \(.versionName), API \(.api.level), \(.mode)"'
+[ -n "$J" ] || { echo "V2Flux is not installed or too old (no API level 1)"; exit 1; }
+echo "$J" | jq -r '"V2Flux \(.versionName), API \(.api.level), \(.mode)"'
 last=
 while sleep 2; do
   c=$(info | jq -r '.state.connected')
   [ "$c" = "$last" ] || { echo "connected=$c"; last=$c; }
   [ "$c" = "false" ] && break
 done
-echo "Magic V2Ray disconnected"
+echo "V2Flux disconnected"
 ```
 
-Notes: `am start` from the background needs the "Display over other apps" permission for Termux on Android 10+. Whether Magic V2Ray can identify Termux as the caller (and so offer "Always trust") depends on what Android reports for `am`; an unknown caller is always confirmed. Install `jq` with `pkg install jq`.
+Notes: `am start` from the background needs the "Display over other apps" permission for Termux on Android 10+. Whether V2Flux can identify Termux as the caller (and so offer "Always trust") depends on what Android reports for `am`; an unknown caller is always confirmed. Install `jq` with `pkg install jq`.
 
 ### Temporary settings (`overrides`)
 
 Besides a node, `connect` can carry an `overrides` parameter that **temporarily changes** Traffic settings, Network settings, Excluded apps, Routing and Custom hosts while connected. `uri` is optional when `overrides` is present (the node you selected is then used).
 
-- Link: `magicv2ray://connect?uri=...&overrides=<base64url of the JSON>`; intent / broadcast: the `overrides` extra is a JSON string.
+- Link: `v2flux://connect?uri=...&overrides=<base64url of the JSON>`; intent / broadcast: the `overrides` extra is a JSON string.
 - Only whitelisted keys of the right type and range are accepted, everything else is dropped (see `ExternalSession.sanitizeOverrides`). Not overridable: `exposeSocks*`, professional mode, language / theme. Routing rules accept `outboundTag` `proxy`, `direct`, `block`, `drop` or the name of a custom outbound defined in the same request (API level 4, see below); never a node or group of the user.
 
 ```json
@@ -251,7 +251,7 @@ Besides a node, `connect` can carry an `overrides` parameter that **temporarily 
 
 | Mode | Session lives in | Never written to |
 |---|---|---|
-| Root | `/mnt/runtime/magicv2ray/run/override/` (tmpfs, gone at reboot) | `/data/adb/magic_v2ray` |
+| Root | `/mnt/runtime/v2flux/run/override/` (tmpfs, gone at reboot) | `/data/adb/v2flux` |
 | Non-root | `cache/override/` | `files/data/` (not even `config.v2.json`) |
 
 - The engine reads `config.v2.json`, `settings.base64`, `excludelist.txt` and `bypassIface.txt` from the session directory **instead of** your file of the same name; your files are only read, never modified. Disconnecting deletes the session directory and restarts the engine on your own setup.
@@ -265,7 +265,7 @@ Besides a node, `connect` can carry an `overrides` parameter that **temporarily 
 
 `api.level` is `3` when the features `overrides_unlimited`, `overrides_uri` and `custom_assets` are present. Everything above keeps working unchanged.
 
-**1. No limit on rules and hosts.** `routing.rules` and `hosts.entries` accept any number of entries, each host any number of addresses, and a rule's `domain` / `ip` may be a comma separated string **or a JSON array of strings** (a long list is simply written as an array). A rule may also carry `sourceIP` (where the connection comes from: IPs / CIDRs, comma separated string or JSON array, e.g. the clients of your hotspot) and `sourcePort` (a port or range such as `1000-2000`); they are matched together with the other conditions of the rule. A rule may also carry `process`: a list of Android package names (comma separated string or JSON array; the token `__unknown_apps__` matches apps Magic V2Ray cannot resolve) that the rule applies to. Packages are resolved to UIDs on the device; a rule whose apps are not installed is dropped rather than widened to all traffic. What remains is a ceiling on bytes, because an intent cannot carry more than about 1 MB and a phone has limited memory:
+**1. No limit on rules and hosts.** `routing.rules` and `hosts.entries` accept any number of entries, each host any number of addresses, and a rule's `domain` / `ip` may be a comma separated string **or a JSON array of strings** (a long list is simply written as an array). A rule may also carry `sourceIP` (where the connection comes from: IPs / CIDRs, comma separated string or JSON array, e.g. the clients of your hotspot) and `sourcePort` (a port or range such as `1000-2000`); they are matched together with the other conditions of the rule. A rule may also carry `process`: a list of Android package names (comma separated string or JSON array; the token `__unknown_apps__` matches apps V2Flux cannot resolve) that the rule applies to. Packages are resolved to UIDs on the device; a rule whose apps are not installed is dropped rather than widened to all traffic. What remains is a ceiling on bytes, because an intent cannot carry more than about 1 MB and a phone has limited memory:
 
 | Where the overrides travel | Ceiling |
 |---|---|
@@ -298,7 +298,7 @@ JSONArray assets = new JSONArray()
     .put(new JSONObject().put("name", "geoip.dat").put("uri", geoip.toString()))
     .put(new JSONObject().put("name", "geosite.dat").put("uri", site.toString()));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("uri", "freedom://localhost");                 // optional, as before
 i.putExtra("overridesUri", ov.toString());                // the same JSON as `overrides`, from a file
 i.putExtra("assets", assets.toString());
@@ -347,7 +347,7 @@ JSONArray members = new JSONArray()
 
 String uri = "policygroup://localhost/?type=leastPing&members=" + Uri.encode(members.toString());
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("uri", uri);
 startActivity(i);
 ```
@@ -392,7 +392,7 @@ A request can define extra outbounds that are **not** the node of the connection
 
 #### `overrides.traffic.dnsOutboundDomain`: DNS servers for the domain of an outbound
 
-The DNS servers used **only** to resolve the address an outbound is about to dial (the node's own domain, a chain hop, a custom outbound above), never an app's own queries. It is the same value as "DNS domain outbound" in the DNS settings, so it also drives the lookup Magic V2Ray does before it connects.
+The DNS servers used **only** to resolve the address an outbound is about to dial (the node's own domain, a chain hop, a custom outbound above), never an app's own queries. It is the same value as "DNS domain outbound" in the DNS settings, so it also drives the lookup V2Flux does before it connects.
 
 ```json
 { "traffic": { "dnsOutboundDomain": "localdns, https://one.one.one.one/dns-query, 1.1.1.1" } }
@@ -410,7 +410,7 @@ JSONObject ov = new JSONObject()
         .put("rules", new JSONArray().put(new JSONObject()
             .put("domain", "geosite:google").put("outboundTag", "work"))));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("overrides", ov.toString());
 startActivity(i);
 ```

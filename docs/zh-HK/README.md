@@ -1,4 +1,4 @@
-# Magic V2Ray
+# V2Flux
 
 [English](../README.md) | [Tiếng Việt](../vi/README.md) | [Русский](../ru/README.md) | [简体中文](../zh-CN/README.md) | [繁體中文（台灣）](../zh-TW/README.md) | [繁體中文（香港）](./README.md)
 
@@ -10,16 +10,16 @@
 
 ## 下載
 
-- **穩定版**：[GitHub Releases](https://github.com/vincentng295/Magic_V2Ray/releases)
-- **Alpha 版（搶先體驗新功能）**：[alpha-build](https://github.com/vincentng295/Magic_V2Ray/tree/alpha-build)
+- **穩定版**：[GitHub Releases](https://github.com/synxiosvn/V2Flux/releases)
+- **Alpha 版（搶先體驗新功能）**：[alpha-build](https://github.com/synxiosvn/V2Flux/tree/alpha-build)
 
 ---
 
-## 什麼是 Magic V2Ray？
+## 什麼是 V2Flux？
 
-**Magic V2Ray** 是一款針對 Android 的進階網絡客戶端。它以獨立 Android 應用程式的形式發行，內建管理工具與代理內核，為整台裝置提供流暢的網絡連接體驗。
+**V2Flux** 是一款針對 Android 的進階網絡客戶端。它以獨立 Android 應用程式的形式發行，內建管理工具與代理內核，為整台裝置提供流暢的網絡連接體驗。
 
-從 **v2.0** 開始，Magic V2Ray 新增了以 Android `VpnService` 為基礎的**非 Root 模式**，讓未 Root 的用戶也能順暢運行代理引擎。已 Root 的用戶則仍可享有內核層級的守護進程（daemon）路由、持續的後台運行以及底層數據包標記。
+從 **v2.0** 開始，V2Flux 新增了以 Android `VpnService` 為基礎的**非 Root 模式**，讓未 Root 的用戶也能順暢運行代理引擎。已 Root 的用戶則仍可享有內核層級的守護進程（daemon）路由、持續的後台運行以及底層數據包標記。
 
 應用程式附有簡潔的 Web UI，可輕鬆整理代理設定、管理訂閱並監控網絡。
 
@@ -36,7 +36,7 @@
 - **動態重新連接：** 直接監聽內核網絡事件（`ip monitor`），Wi-Fi ↔ 流動網絡切換時即時反應。
 
 ### 2. 非 Root 模式（VpnService）
-從 **v2.0** 開始，沒有 Root 權限的裝置也可以通過 Android 原生 `VpnService` 引擎順暢運行 Magic V2Ray：
+從 **v2.0** 開始，沒有 Root 權限的裝置也可以通過 Android 原生 `VpnService` 引擎順暢運行 V2Flux：
 - 安全、標準的用戶空間代理路由。
 - 不需要 Root，也不需要自訂內核模塊。
 
@@ -57,24 +57,24 @@
 
 ## 安裝與使用
 
-Magic V2Ray 以獨立的 Android 應用程式（`.apk`）形式發行，同時也可作為可刷入的 Root 模塊 zip 使用。
+V2Flux 以獨立的 Android 應用程式（`.apk`）形式發行，同時也可作為可刷入的 Root 模塊 zip 使用。
 
 > [!IMPORTANT]
-> 從 [modules.kernelsu.org](https://modules.kernelsu.org) 下載的 `.zip` 檔案**僅是安裝器**，並不是 APK。請前往[倉庫的 Releases 頁面](https://github.com/vincentng295/Magic_V2Ray/releases)下載 APK。
+> 從 [modules.kernelsu.org](https://modules.kernelsu.org) 下載的 `.zip` 檔案**僅是安裝器**，並不是 APK。請前往[倉庫的 Releases 頁面](https://github.com/synxiosvn/V2Flux/releases)下載 APK。
 
 ### 未 Root 的用戶
-1. 下載並安裝 `magic_v2ray-*-arm64-v8a.apk`（或 `-x86_64.apk`）。
+1. 下載並安裝 `v2flux-*-arm64-v8a.apk`（或 `-x86_64.apk`）。
 2. 開啟應用程式，選擇 **Non-Root (VpnService) Mode**，授予 VPN 權限，然後啟動連接。
 
 ### 已 Root 的用戶（Magisk / KernelSU / APatch）
 **方式 A：通過 Root 管理器安裝（模塊 + 應用程式）**
-1. 將 `magic_v2ray-*.apk` 重新命名為 `magic_v2ray-*.zip`。
+1. 將 `v2flux-*.apk` 重新命名為 `v2flux-*.zip`。
 2. 在 Magisk / KernelSU / APatch 中刷入（Modules → Install from storage）。它會安裝後台模塊，並運行 `pm install` 安裝應用程式介面。
 3. 重新啟動裝置，或直接開啟應用程式。
 
 **方式 B：一般 APK 安裝**
-1. 安裝 `magic_v2ray-*-arm64-v8a.apk` 並開啟。
-2. 授予 Root 權限。應用程式會自動檢查並在 `/data/adb/modules/magic_v2ray` 中部署 Root 守護進程引擎（用戶設定保存在 `/data/adb/magic_v2ray`）。
+1. 安裝 `v2flux-*-arm64-v8a.apk` 並開啟。
+2. 授予 Root 權限。應用程式會自動檢查並在 `/data/adb/modules/v2flux` 中部署 Root 守護進程引擎（用戶設定保存在 `/data/adb/v2flux`）。
 
 *註：模塊的 **Action** 按鈕（Magisk 27+ / KernelSU / APatch）會直接啟動應用程式；若尚未安裝，會自動安裝 `app.apk`。*
 
@@ -82,30 +82,30 @@ Magic V2Ray 以獨立的 Android 應用程式（`.apk`）形式發行，同時�
 
 ## Windows 與 Linux（實驗性）
 
-Magic V2Ray 另提供實驗性的桌面版，使用相同的 WebUI。
+V2Flux 另提供實驗性的桌面版，使用相同的 WebUI。
 
 ### Windows
 
 需要 64 位元 Windows、管理員權限以及 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。安裝程式已內置 Xray 及 `wintun.dll`。
 
 1. 下載安裝程式：
-   - 穩定版: [GitHub Releases](https://github.com/vincentng295/Magic_V2Ray/releases) (`magic_v2ray-*-windows-x64-setup.exe`)
-   - Alpha: [magic_v2ray-alpha-windows-x64-setup.exe](https://github.com/vincentng295/Magic_V2Ray/raw/alpha-build/magic_v2ray-alpha-windows-x64-setup.exe)
+   - 穩定版: [GitHub Releases](https://github.com/synxiosvn/V2Flux/releases) (`v2flux-*-windows-x64-setup.exe`)
+   - Alpha: [v2flux-alpha-windows-x64-setup.exe](https://github.com/synxiosvn/V2Flux/raw/alpha-build/v2flux-alpha-windows-x64-setup.exe)
 2. 執行安裝程式並按精靈指示操作。如 SmartScreen 彈出警告，請確認檔案來自上述連結，再選擇**其他資訊 → 仍要執行**。
-3. 開啟 **Magic V2Ray**，新增節點或訂閱並啟動。關閉視窗後應用程式仍在系統匣中運行；系統匣選單提供 **Start/Stop**、**Start with Windows** 及 **Exit**。
+3. 開啟 **V2Flux**，新增節點或訂閱並啟動。關閉視窗後應用程式仍在系統匣中運行；系統匣選單提供 **Start/Stop**、**Start with Windows** 及 **Exit**。
 
-解除安裝請前往**設定 → 應用程式**。`%APPDATA%\magic_v2ray` 內的資料會保留，除非您選擇刪除。
+解除安裝請前往**設定 → 應用程式**。`%APPDATA%\v2flux` 內的資料會保留，除非您選擇刪除。
 
 ### Linux
 
 需要使用 systemd 的 x86_64 或 arm64 主機、`/dev/net/tun`、root 權限、`ip`、`curl` 及 `tar`（使用 `--tls` 另需 `openssl`）。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/main/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/synxiosvn/V2Flux/main/install.sh -o install.sh
 sudo sh install.sh install
 ```
 
-安裝腳本會將 Magic V2Ray 作為服務運行，並顯示面板地址、用戶 `admin` 及隨機密碼（**只顯示一次**）。在瀏覽器開啟地址並登入。
+安裝腳本會將 V2Flux 作為服務運行，並顯示面板地址、用戶 `admin` 及隨機密碼（**只顯示一次**）。在瀏覽器開啟地址並登入。
 
 > [!WARNING]
 > 預設情況下，面板以明文 HTTP 監聽所有網絡介面，密碼未經加密傳送。在伺服器或不受信任的網絡上，請使用 `--tls`、`--local` 或 VPN。
@@ -129,7 +129,7 @@ sudo mv2 status           # 狀態及面板地址
 mv2 help                  # 查看所有指令
 sudo mv2 reset-password   # 自訂用戶名稱及密碼
 sudo mv2 update           # 更新
-sudo mv2 uninstall        # 解除安裝（資料保留在 /etc/magicv2ray）
+sudo mv2 uninstall        # 解除安裝（資料保留在 /etc/v2flux）
 ```
 
 **桌面版暫未支援：**按裝置限制流量、熱點設定、流動網絡工具、匯入本機 geo 檔案、以 Windows 服務運行。
@@ -138,7 +138,7 @@ sudo mv2 uninstall        # 解除安裝（資料保留在 /etc/magicv2ray）
 
 ## API 與整合
 
-供網站、VPN 商家及其他要整合 Magic V2Ray 的應用程式使用的全部內容（深層連結、連接 / 中斷、節點存取、暫時設定）均載於 [API.md](API.md)：
+供網站、VPN 商家及其他要整合 V2Flux 的應用程式使用的全部內容（深層連結、連接 / 中斷、節點存取、暫時設定）均載於 [API.md](API.md)：
 
 - [供應商深層連結](API.md#供應商深層連結)
 - [從其他應用程式與網站連接](API.md#從其他應用程式與網站連接)
@@ -178,7 +178,6 @@ Web UI 資源位於 `app/src/main/assets/webroot`。應用程式提供了相容 
 
 ## 贊助
 
-Magic V2Ray 是免費的。如果它對您有幫助，歡迎透過 [PayPal](https://paypal.me/huskydg) 支持開發。
 
 ---
 
@@ -186,4 +185,4 @@ Magic V2Ray 是免費的。如果它對您有幫助，歡迎透過 [PayPal](http
 
 本項目採用 **GNU General Public License v3.0（GPL-3.0）** 發行。使用本項目即表示你同意授權條款中規定的條款與條件。更多詳情請參閱本儲存庫中的 [LICENSE](../../LICENSE) 檔案。
 
-簡而言之，你可以自由使用、修改與分發本軟件，前提是在你自己的項目中保留相同的授權條款並公開源碼。此外，在閉源軟件中使用其源碼或仿製 Magic V2Ray 的功能，可能違反授權條款。
+簡而言之，你可以自由使用、修改與分發本軟件，前提是在你自己的項目中保留相同的授權條款並公開源碼。此外，在閉源軟件中使用其源碼或仿製 V2Flux 的功能，可能違反授權條款。

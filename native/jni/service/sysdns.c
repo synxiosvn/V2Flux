@@ -3,7 +3,7 @@
  * xray receives one end of a Unix stream socketpair via MV_DNS_SYSTEM_FD. Every time xray
  * needs the current system DNS servers for `localdns`, it writes a request line ("get <id>\n")
  * to MV_DNS_SYSTEM_FD. This module reads the request, queries a persistent app_process helper
- * (com.huskydg.magicv2ray.SystemDnsMain) over pipes, and writes the reply ("<id> <ip1,ip2>\n")
+ * (vn.synxiosvn.v2flux.SystemDnsMain) over pipes, and writes the reply ("<id> <ip1,ip2>\n")
  * back to xray. */
 #include "common.h"
 #include "service.h"
@@ -21,7 +21,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#define SYSDNS_MAIN            "com.huskydg.magicv2ray.SystemDnsMain"
+#define SYSDNS_MAIN            "vn.synxiosvn.v2flux.SystemDnsMain"
 #define SYSDNS_QUERY_TIMEOUT   3000
 #define SYSDNS_SPAWN_TIMEOUT   6000
 #define SYSDNS_RESPAWN_GUARD   2000

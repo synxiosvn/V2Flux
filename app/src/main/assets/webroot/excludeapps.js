@@ -70,7 +70,7 @@ const _LIST_OTHER_USERS_CMD = String.raw`pm list users 2>/dev/null | sed -n 's/.
 
 // Preferred source: UsersMain (Java, run as root through app_process): real user names, labels and system flags,
 // read with the UserManager / PackageManager APIs. `pm list` (above) is the fallback when it prints nothing.
-const _USERS_JAVA_CMD = `CLASSPATH=${MODDIR}/app.apk app_process /system/bin com.huskydg.magicv2ray.UsersMain 2>/dev/null`;
+const _USERS_JAVA_CMD = `CLASSPATH=${MODDIR}/app.apk app_process /system/bin vn.synxiosvn.v2flux.UsersMain 2>/dev/null`;
 
 function _mergeOtherUsers(apps, add) {
     const byPkg = new Map(apps.map(a => [a.packageName, a]));

@@ -1,4 +1,4 @@
-# Magic V2Ray
+# V2Flux
 
 [English](./README.md) | [Tiếng Việt](./vi/README.md) | [Русский](./ru/README.md) | [简体中文](./zh-CN/README.md) | [繁體中文（台灣）](./zh-TW/README.md) | [繁體中文（香港）](./zh-HK/README.md)
 
@@ -10,16 +10,16 @@ A powerful, modern internet proxy manager for Android devices (supporting both R
 
 ## Download
 
-- **Stable release**: [GitHub Releases](https://github.com/vincentng295/Magic_V2Ray/releases)
-- **Alpha build (early access to new features)**: [alpha-build](https://github.com/vincentng295/Magic_V2Ray/tree/alpha-build)
+- **Stable release**: [GitHub Releases](https://github.com/synxiosvn/V2Flux/releases)
+- **Alpha build (early access to new features)**: [alpha-build](https://github.com/synxiosvn/V2Flux/tree/alpha-build)
 
 ---
 
-## What is Magic V2Ray?
+## What is V2Flux?
 
-**Magic V2Ray** is an advanced network client for Android. Built as a standalone Android app, it packages management tools and proxy cores natively to create a seamless network connection across your device.
+**V2Flux** is an advanced network client for Android. Built as a standalone Android app, it packages management tools and proxy cores natively to create a seamless network connection across your device.
 
-Starting with **v2.0**, Magic V2Ray introduces a **Non-Root Mode** powered by Android's `VpnService`, allowing non-rooted users to run the proxy engine smoothly. Rooted users continue to enjoy kernel-level daemon routing, persistent background processing, and low-level packet marking.
+Starting with **v2.0**, V2Flux introduces a **Non-Root Mode** powered by Android's `VpnService`, allowing non-rooted users to run the proxy engine smoothly. Rooted users continue to enjoy kernel-level daemon routing, persistent background processing, and low-level packet marking.
 
 It features a clean Web UI to organize proxy configurations, manage subscriptions, and monitor your network with ease.
 
@@ -36,7 +36,7 @@ Designed for maximum stability and advanced network routing on rooted devices (M
 - **Dynamic Reconnects:** Listens directly to kernel network events (`ip monitor`) for instant Wi-Fi ↔ Cellular handovers.
 
 ### 2. Non-Root Mode (VpnService)
-Starting with **v2.0**, devices without root access can run Magic V2Ray seamlessly using Android's native `VpnService` engine:
+Starting with **v2.0**, devices without root access can run V2Flux seamlessly using Android's native `VpnService` engine:
 - Safe, standard user-space proxy routing.
 - No root or custom kernel modules required.
 
@@ -57,24 +57,24 @@ Starting with **v2.0**, devices without root access can run Magic V2Ray seamless
 
 ## Installation & Usage
 
-Magic V2Ray is distributed as a standalone Android application (`.apk`), which also doubles as a flashable root module zip.
+V2Flux is distributed as a standalone Android application (`.apk`), which also doubles as a flashable root module zip.
 
 > [!IMPORTANT]
-> The `.zip` downloaded from [modules.kernelsu.org](https://modules.kernelsu.org) is **only an installer**, not the APK. To get the APK, download it from the [repo's Releases page](https://github.com/vincentng295/Magic_V2Ray/releases).
+> The `.zip` downloaded from [modules.kernelsu.org](https://modules.kernelsu.org) is **only an installer**, not the APK. To get the APK, download it from the [repo's Releases page](https://github.com/synxiosvn/V2Flux/releases).
 
 ### Non-Root Users
-1. Download and install `magic_v2ray-*-arm64-v8a.apk` (or `-x86_64.apk`).
+1. Download and install `v2flux-*-arm64-v8a.apk` (or `-x86_64.apk`).
 2. Open the app, select **Non-Root (VpnService) Mode**, grant the VPN permission, and start the connection.
 
 ### Root Users (Magisk / KernelSU / APatch)
 **Option A: Install via Root Manager (Module + App)**
-1. Rename `magic_v2ray-*.apk` to `magic_v2ray-*.zip`.
+1. Rename `v2flux-*.apk` to `v2flux-*.zip`.
 2. Flash it in Magisk / KernelSU / APatch (Modules → Install from storage). It installs the background module and runs `pm install` for the app interface.
 3. Reboot, or open the app directly.
 
 **Option B: Standard APK Installation**
-1. Install `magic_v2ray-*-arm64-v8a.apk` and open it.
-2. Grant Root permissions. The app automatically checks and sets up the root daemon engine in `/data/adb/modules/magic_v2ray` (user settings are preserved in `/data/adb/magic_v2ray`).
+1. Install `v2flux-*-arm64-v8a.apk` and open it.
+2. Grant Root permissions. The app automatically checks and sets up the root daemon engine in `/data/adb/modules/v2flux` (user settings are preserved in `/data/adb/v2flux`).
 
 *Note: The module's **Action** button (Magisk 27+ / KernelSU / APatch) launches the app directly, installing `app.apk` automatically if it is not present.*
 
@@ -82,30 +82,30 @@ Magic V2Ray is distributed as a standalone Android application (`.apk`), which a
 
 ## Windows & Linux (experimental)
 
-Magic V2Ray also has an experimental desktop version with the same WebUI.
+V2Flux also has an experimental desktop version with the same WebUI.
 
 ### Windows
 
 Requires 64-bit Windows, Administrator rights and the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Xray and `wintun.dll` are included in the installer.
 
 1. Download the installer:
-   - Stable: [GitHub Releases](https://github.com/vincentng295/Magic_V2Ray/releases) (`magic_v2ray-*-windows-x64-setup.exe`)
-   - Alpha: [magic_v2ray-alpha-windows-x64-setup.exe](https://github.com/vincentng295/Magic_V2Ray/raw/alpha-build/magic_v2ray-alpha-windows-x64-setup.exe)
+   - Stable: [GitHub Releases](https://github.com/synxiosvn/V2Flux/releases) (`v2flux-*-windows-x64-setup.exe`)
+   - Alpha: [v2flux-alpha-windows-x64-setup.exe](https://github.com/synxiosvn/V2Flux/raw/alpha-build/v2flux-alpha-windows-x64-setup.exe)
 2. Run it and follow the wizard. If SmartScreen shows a warning, check that the file came from the links above, then choose **More info → Run anyway**.
-3. Open **Magic V2Ray**, add a node or subscription and start it. Closing the window keeps the app in the tray; the tray menu has **Start/Stop**, **Start with Windows** and **Exit**.
+3. Open **V2Flux**, add a node or subscription and start it. Closing the window keeps the app in the tray; the tray menu has **Start/Stop**, **Start with Windows** and **Exit**.
 
-To uninstall, use **Settings → Apps**. Your data in `%APPDATA%\magic_v2ray` is kept unless you choose to delete it.
+To uninstall, use **Settings → Apps**. Your data in `%APPDATA%\v2flux` is kept unless you choose to delete it.
 
 ### Linux
 
 Requires an x86_64 or arm64 machine with systemd, `/dev/net/tun`, root access, `ip`, `curl` and `tar` (plus `openssl` for `--tls`).
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/vincentng295/Magic_V2Ray/main/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/synxiosvn/V2Flux/main/install.sh -o install.sh
 sudo sh install.sh install
 ```
 
-The installer runs Magic V2Ray as a service and prints the panel addresses, the user `admin` and a random password (**shown only once**). Open an address in your browser and sign in.
+The installer runs V2Flux as a service and prints the panel addresses, the user `admin` and a random password (**shown only once**). Open an address in your browser and sign in.
 
 > [!WARNING]
 > By default the panel listens on all interfaces over plain HTTP, so the password is sent unencrypted. On a server or an untrusted network, use `--tls`, `--local` or a VPN.
@@ -129,7 +129,7 @@ sudo mv2 status           # status and panel addresses
 mv2 help                  # list all commands
 sudo mv2 reset-password   # custom user name and password
 sudo mv2 update           # update
-sudo mv2 uninstall        # remove (data stays in /etc/magicv2ray)
+sudo mv2 uninstall        # remove (data stays in /etc/v2flux)
 ```
 
 **Not available on desktop:** per-device traffic limits, hotspot setup, mobile network tools, importing a local geo file, and running as a Windows service.
@@ -138,7 +138,7 @@ sudo mv2 uninstall        # remove (data stays in /etc/magicv2ray)
 
 ## API & Integration
 
-Everything for websites, VPN sellers and other apps that integrate with Magic V2Ray (deep links, connect / disconnect, node access, temporary settings) is documented in [API.md](API.md):
+Everything for websites, VPN sellers and other apps that integrate with V2Flux (deep links, connect / disconnect, node access, temporary settings) is documented in [API.md](API.md):
 
 - [Deep Links for Providers](API.md#deep-links-for-providers)
 - [Connect from other apps and websites](API.md#connect-from-other-apps-and-websites)
@@ -179,7 +179,6 @@ The Web UI assets are located at `app/src/main/assets/webroot`. The app exposes 
 
 ## Donate
 
-Magic V2Ray is free. If you find it useful, you can support its development via [PayPal](https://paypal.me/huskydg).
 
 ---
 

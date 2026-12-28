@@ -4,7 +4,7 @@ set -e
 T=/tmp/mvt; rm -rf $T; mkdir -p $T/data
 cat > $T/fakecurl <<'EOS'
 #!/bin/sh
-# fake `xhuskydg_helper curl`: $1 is "curl"; the last argument is the URL, -o names the output
+# fake `v2flux_helper curl`: $1 is "curl"; the last argument is the URL, -o names the output
 out=""; prev=""; for a in "$@"; do [ "$prev" = "-o" ] && out="$a"; prev="$a"; url="$a"; done
 case "$url" in
   http://a/plain) printf 'vless://a#x\r\ntrojan://b#y\r\n' > "$out";;

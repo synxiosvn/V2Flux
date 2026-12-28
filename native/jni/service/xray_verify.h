@@ -1,6 +1,6 @@
 /* Build-time checksum of the xray-core binary this helper belongs to.
  *
- * build.sh hashes module/bin/<arch>/xray and compiles the digest into xhuskydg_helper (-DMV_XRAY_SHA256).
+ * build.sh hashes module/bin/<arch>/xray and compiles the digest into v2flux_helper (-DMV_XRAY_SHA256).
  * Everything in the helper that runs xray (the service daemon, `openxtun`, `vpnrun`) first calls
  * mv_xray_verify() and refuses to exec a binary whose SHA-256 differs. A helper built without the digest
  * refuses too (fail closed). Plain C, usable from C++. */

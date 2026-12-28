@@ -5,7 +5,7 @@
  * xray starts (dns_refresh_prepare) this file starts a one-shot Java process through app_process, from the app's APK:
  *
  *     CLASSPATH=<base.apk> app_process /system/bin --nice-name=mv2r_dnsrefresh \
- *         com.huskydg.magicv2ray.DnsRefreshMain <config> <xhuskydg_helper>
+ *         vn.synxiosvn.v2flux.DnsRefreshMain <config> <v2flux_helper>
  *
  * It rewrites the config and prints "changed" / "unchanged" / "skipped: ...". A running xray is NOT restarted when
  * the network changes: dynamic names (`localdns`) are asked live through MV_DNS_SYSTEM_FD. */
@@ -22,7 +22,7 @@
 #include <sys/wait.h>
 #include <sys/stat.h>
 
-#define APP_PACKAGE   "com.huskydg.magicv2ray"
+#define APP_PACKAGE   "vn.synxiosvn.v2flux"
 #define REFRESH_TIMEOUT_MS 20000
 
 extern char **environ;
@@ -121,7 +121,7 @@ bool run_app_main(const char *apk, const char *cls, const char *arg1, const char
 
 static bool run_java(const char *apk, const char *cfg, const char *helper, char *res, size_t cap)
 {
-    return run_app_main(apk, "com.huskydg.magicv2ray.DnsRefreshMain", cfg, helper, REFRESH_TIMEOUT_MS, res, cap);
+    return run_app_main(apk, "vn.synxiosvn.v2flux.DnsRefreshMain", cfg, helper, REFRESH_TIMEOUT_MS, res, cap);
 }
 
 /* Before xray is started (boot restore, quick settings tile, `proxy_control start`): the config on disk was written
@@ -131,7 +131,7 @@ void dns_refresh_prepare(void)
 {
     char cfg[300], apk[512], helper[300], res[256];
     u_ov_path(cfg, sizeof cfg, CONFIG_NAME, DATADIR "/" CONFIG_NAME);
-    snprintf(helper, sizeof helper, "%s/bin/xhuskydg_helper", g_moddir);
+    snprintf(helper, sizeof helper, "%s/bin/v2flux_helper", g_moddir);
     if (!find_apk(apk, sizeof apk)) { log_msg("dns refresh before start: cannot find the app's APK"); return; }
     if (!run_java(apk, cfg, helper, res, sizeof res)) { log_msg("dns refresh before start: helper failed or timed out"); return; }
     log_msg("dns refresh before start: %s", res[0] ? res : "no output");

@@ -102,7 +102,7 @@ func updateSubs() {
 		nodes := subNodes(body)
 		if err != nil || nodes == "" {
 			log.Printf("subscription %q: no nodes (%v)", cat, err != nil)
-			core.log.Write([]byte("[magicv2ray] subscription update failed: " + cat + "\n"))
+			core.log.Write([]byte("[v2flux] subscription update failed: " + cat + "\n"))
 			continue
 		}
 		key := filepath.Join(cache, sumHex(entry))

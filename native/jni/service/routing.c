@@ -21,7 +21,7 @@
 #define SPEC IPT_SPEC
 #define NOP(x) ((void)(x))
 
-/* The Magic V2Ray app itself may reach the proxy inbound (TUN_ADDR:TUN_PORT) that every other app is
+/* The V2Flux app itself may reach the proxy inbound (TUN_ADDR:TUN_PORT) that every other app is
  * rejected from (its mini browser goes through socks5h://TUN_ADDR:TUN_PORT). The ACCEPT is inserted
  * above the REJECT in filter/OUTPUT; the uid it was installed for is remembered so the rule can always
  * be removed, even if the app came back under another uid meanwhile. */
@@ -657,7 +657,7 @@ static void fake_icmp_clear(void)
  * of XRAY_MARK (mangle/OUTPUT, runs before nat) has already set PROXY_MARK on the packet, and the re-route that
  * follows the DNAT keeps the mark, so the rewritten packet goes into the tun. Only the LAN ranges that are still
  * bypassed are rewritten (a range un-ticked in the LAN bypass list is proxied anyway); loopback is never touched.
- * Not rewritten: xray (MV_XRAY_UID), radio (1001), the Magic V2Ray app, the Exclude apps, lo and the bypass
+ * Not rewritten: xray (MV_XRAY_UID), radio (1001), the V2Flux app, the Exclude apps, lo and the bypass
  * interfaces. Like the bridge's own exclude list, the uids are read when the rules are applied. */
 #define DNS_NAT_CHAIN "XRAY_DNS_NAT"
 #define DNS_NAT_TO    "1.1.1.1"
@@ -788,7 +788,7 @@ static int apply_tproxy_rules(const cfg_t *c, int tp_port)
     };
     if (tproxy_apply(tp_port, &p) != 0) return 1;
 
-    /* Hide socks-test-in / plain pool from ordinary apps, allowing Magic V2Ray's own uid. */
+    /* Hide socks-test-in / plain pool from ordinary apps, allowing V2Flux's own uid. */
     ipt_tx *t = begin(AF_INET, "filter");
     if (t) {
         hide_rules(t, true);
@@ -949,7 +949,7 @@ int apply_routing_rules(void)
 
 /* Soft restart (restart_xray) keeps the firewall but drops the tun, so every
  * packet marked PROXY_MARK falls into the table-100 blackhole. uid 0 must not be caught
- * by that: `xhuskydg_helper dnsjson` (system-DNS resolve of the outbound domain,
+ * by that: `v2flux_helper dnsjson` (system-DNS resolve of the outbound domain,
  * run by the UI as root) needs the real network right then. While the window is
  * open, uid 0 RETURNs from XRAY_MARK before the DNS capture / uid marking, so it stays
  * unmarked and follows normal routing (the default network). Inserted at the head of

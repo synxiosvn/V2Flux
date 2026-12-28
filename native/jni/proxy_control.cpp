@@ -1,9 +1,9 @@
 // proxy_control applet: the control front-end (replaces module/proxy_control.sh).
 //
-//   xhuskydg_helper proxy_control <verb>
+//   v2flux_helper proxy_control <verb>
 //
-//   xhuskydg_helper proxy_control log_read <lines> [-o <file>]   newest <lines> of xray's output (stdout or file)
-//   xhuskydg_helper proxy_control log_flush                      clear it
+//   v2flux_helper proxy_control log_read <lines> [-o <file>]   newest <lines> of xray's output (stdout or file)
+//   v2flux_helper proxy_control log_flush                      clear it
 //
 // A thin client of the service's control FIFO: it creates a private reply
 // FIFO next to the control pipe, writes   REQ <reply-fifo> <verb>   into the control pipe and prints the answer.

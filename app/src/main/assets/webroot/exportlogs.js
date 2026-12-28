@@ -7,7 +7,7 @@
 //   config.txt    the active node's URI payload, UUIDs / passwords replaced with xxxxx
 // and hands them to the APK host (ksu.exportLogs -> LogExporter.java), which adds app.log,
 // xray.log, config.json, deviceinfo.txt, network.txt, ... and saves one zip to
-// Download/MagicV2Ray.
+// Download/V2Flux.
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
@@ -214,7 +214,7 @@
         var theme = (window.MVTheme && MVTheme.get && MVTheme.get()) || {};
         var verEl = $('about-version');
 
-        L.push('Magic V2Ray - settings snapshot');
+        L.push('V2Flux - settings snapshot');
         L.push('Generated: ' + new Date().toString());
         L.push('Labels are in English; values are what the UI shows now (unsaved edits included).');
         L.push('');
@@ -298,7 +298,7 @@
 
     function buildConfigText(sess) {
         var L = [];
-        L.push('Magic V2Ray - active config');
+        L.push('V2Flux - active config');
         L.push('UUIDs, passwords and keys are replaced with ' + MASK + '.');
         L.push('');
         var uris = [], title = '';
@@ -365,7 +365,7 @@
         var done = function () { busy = false; if (btn) btn.disabled = false; };
         var engineStatus = '', excludeList = [];
 
-        execShell(MODDIR + '/bin/xhuskydg_helper proxy_control status', function (status, stderr, errno) {
+        execShell(MODDIR + '/bin/v2flux_helper proxy_control status', function (status, stderr, errno) {
             engineStatus = (status || 'stopped') + (errno === 0 ? ' (running)' : ' (exit code ' + errno + ')');
             execShell('cat ' + shQuote(EXCLUDE_LIST_FILE) + ' 2>/dev/null', function (raw) {
                 excludeList = String(raw || '').split(/\r?\n/).map(function (l) { return l.replace(/#.*/, '').trim(); })

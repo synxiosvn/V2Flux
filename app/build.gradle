@@ -12,11 +12,11 @@ def modProp = { String key ->
 def genRes = layout.buildDirectory.dir("generated/module-res").get().asFile
 
 android {
-    namespace 'com.huskydg.magicv2ray'
+    namespace 'vn.synxiosvn.v2flux'
     compileSdk 37
 
     defaultConfig {
-        applicationId 'com.huskydg.magicv2ray'
+        applicationId 'vn.synxiosvn.v2flux'
         minSdk 26
         targetSdk 37
         versionCode modProp('versionCode').toInteger()
@@ -28,7 +28,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    // xray / xhuskydg_helper (curl is built into it) ship as libxray.so etc. in jniLibs. They are
+    // xray / v2flux_helper (curl is built into it) ship as libxray.so etc. in jniLibs. They are
     // real executables, not JNI libraries: keep them byte-for-byte (no strip) and
     // have the package manager extract them so root can copy them out.
     packaging {
@@ -124,12 +124,12 @@ tasks.register('stageModuleAssets', Sync) {
 }
 
 // The native binaries are produced by ./build.sh (downloads Xray-core, builds
-// xhuskydg_helper with the NDK). Fail early with a clear message if they are absent.
+// v2flux_helper with the NDK). Fail early with a clear message if they are absent.
 tasks.register('checkNativeLibs') {
     doFirst {
         def missing = []
         ['arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'].each { abi ->
-            ['libxray.so', 'libxhuskydg_helper.so', 'libbusybox.so', 'libbpf2socks.so'].each { lib ->
+            ['libxray.so', 'libv2flux_helper.so', 'libbusybox.so', 'libbpf2socks.so'].each { lib ->
                 if (!file("src/main/jniLibs/$abi/$lib").isFile()) missing << "$abi/$lib"
             }
         }

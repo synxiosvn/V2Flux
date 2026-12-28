@@ -1,8 +1,8 @@
 // Run mode, answered by the APK host (KsuBridge): "root" = the iptables engine, "nonroot" = the
 // VpnService engine, whose files live in the app's private storage instead of /data/adb.
 const MV_NONROOT = !!(window.ksu && typeof ksu.mode === 'function' && ksu.mode() === 'nonroot');
-const MODDIR = MV_NONROOT ? ksu.moddir() : "/data/adb/modules/magic_v2ray";
-const DATADIR = MV_NONROOT ? ksu.datadir() : "/data/adb/magic_v2ray";
+const MODDIR = MV_NONROOT ? ksu.moddir() : "/data/adb/modules/v2flux";
+const DATADIR = MV_NONROOT ? ksu.datadir() : "/data/adb/v2flux";
 const PROFILES_FILE = `${DATADIR}/profiles.base64`;
 const SETTINGS_FILE = `${DATADIR}/settings.base64`;
 const ACTIVE_FILE = `${DATADIR}/active_config.txt`;
@@ -69,14 +69,14 @@ const EXCLUDE_LIST_FILE = `${DATADIR}/excludelist.txt`;
 // settings, exclude list, bypass interfaces and hosts live in OVERRIDE_DIR (root: tmpfs under /dev, gone at reboot;
 // non-root: the cache dir), which the engine reads INSTEAD of the user's file of the same name while the session runs.
 // The user's own files are only read, so ending the session just deletes OVERRIDE_DIR.
-const OVERRIDE_DIR = MV_NONROOT ? (typeof ksu.overrideDir === 'function' ? ksu.overrideDir() : DATADIR + "/../override") : "/mnt/runtime/magicv2ray/run/override";
+const OVERRIDE_DIR = MV_NONROOT ? (typeof ksu.overrideDir === 'function' ? ksu.overrideDir() : DATADIR + "/../override") : "/mnt/runtime/v2flux/run/override";
 // Default User-Agent sent when fetching subscription links, so hosts that
 // gate content on the client (e.g. v2rayNG-only subs) still respond.
 // Per-subscription override lives in profiles[category].useragent.
 const DEFAULT_SUB_USERAGENT = "v2rayNG/2.2.3";
 // Xray's local SOCKS inbound (latency / IP tests, subscription fetch through the proxy).
 // Root mode: fixed 127.17.1.3:808 (iptables keeps app UIDs away from it). Non-root mode: nothing stops an app
-// from probing loopback, so the APK picks a random free endpoint on the first start (xhuskydg_helper
+// from probing loopback, so the APK picks a random free endpoint on the first start (v2flux_helper
 // get_randport), keeps it, and hands it over through ksu.socksLoopback(); Traffic Settings can roll a new one.
 // `let`, because rerollSocksLoopback() swaps it while the page is open.
 let SOCKS_TEST_ADDR = "127.17.1.3";
@@ -108,7 +108,7 @@ const LOCAL_DNS_HOST_DOTTED = "dns-gateway.local";
 const LOCAL_DNS_NO_RESOLVER_HOSTS = ["#3"];
 const EXPOSE_SOCKS_PORT_MIN = 1024;
 const EXPOSE_SOCKS_PORT_MAX = 65535;
-const STUB_DIR = MV_NONROOT ? ksu.stubdir() : "/mnt/runtime/magicv2ray";
+const STUB_DIR = MV_NONROOT ? ksu.stubdir() : "/mnt/runtime/v2flux";
 // Must match TUN_NAME in service.sh; only used to hide it from the
 // upstream-interface list.
 const TUN_NAME_UI = "xraytun0";
@@ -626,15 +626,15 @@ let currentEditingHostDomain = null;
 // About tab (see initAboutTab in main.js).
 // A link whose URL is empty is hidden, so SUPPORT_TELEGRAM_URL can stay ""
 // until the support group link is filled in (e.g. "https://t.me/yourgroup").
-const ABOUT_AUTHOR_GITHUB = "vincentng295";
-const ABOUT_REPO_URL = "https://github.com/vincentng295/Magic_V2Ray";
-const ABOUT_WEBSITE_URL = "https://magicv2ray.duckdns.org/";
+const ABOUT_AUTHOR_GITHUB = "synxiosvn";
+const ABOUT_REPO_URL = "https://github.com/synxiosvn/V2Flux";
+const ABOUT_WEBSITE_URL = "";
 const SUPPORT_TELEGRAM_URL = "";
 // Donations (About tab). The donor list is a JSON object maintained in the website repository:
 // { "name": "amount" } or { "name": { "donated": "amount", "link": "https://…" } }.
-const DONATE_PAYPAL_URL = "https://paypal.me/huskydg";
-const DONATE_BANK = { bank: "BIDV", account: "6110710542", holder: "NGUYEN HOANG THE VI" };
-const DONATION_LIST_URL = "https://github.com/vincentng295/magic-v2ray-site/raw/refs/heads/main/donation.json";
+const DONATE_PAYPAL_URL = ""; // V2Flux: no donation channel configured
+const DONATE_BANK = { bank: "", account: "", holder: "" }; // upstream bank details removed in V2Flux
+const DONATION_LIST_URL = ""; // V2Flux: no donation list (upstream list removed)
 const ABOUT_LINKS = {
     author: `https://github.com/${ABOUT_AUTHOR_GITHUB}`,
     telegram: SUPPORT_TELEGRAM_URL,
@@ -643,6 +643,7 @@ const ABOUT_LINKS = {
     issues: `${ABOUT_REPO_URL}/issues`,
     website: ABOUT_WEBSITE_URL,
     paypal: DONATE_PAYPAL_URL,
+    upstream: "https://github.com/vincentng295/magic_v2ray",
     xray: "https://github.com/XTLS/Xray-core",
     openxtun: "https://github.com/vincentng295/openxtun",
     curl: "https://github.com/vvb2060/curl-android",

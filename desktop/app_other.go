@@ -81,10 +81,10 @@ func run() {
 				}
 			}()
 		}
-		fmt.Println("Magic V2Ray panel on", hostPort)
+		fmt.Println("V2Flux panel on", hostPort)
 	} else {
 		url := "http://" + hostPort + "/?token=" + token
-		fmt.Println("Magic V2Ray PC:", url, "(TUN needs root)")
+		fmt.Println("V2Flux PC:", url, "(TUN needs root)")
 		if !*noBrowser {
 			openBrowser(url)
 		}

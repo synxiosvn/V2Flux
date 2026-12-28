@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic V2Ray Control Board</title>
+    <title>V2Flux Control Board</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,7 +15,7 @@
         <header>
             <div class="header-top-row">
                 <div style="min-width: 0; flex: 1;">
-                    <h1>Magic V2Ray</h1>
+                    <h1>V2Flux</h1>
                 </div>
                 <div class="header-actions">
                 <div class="lang-switcher">
@@ -580,7 +580,7 @@
                     <h3 data-i18n="access_title">Access permissions</h3>
                     <button type="button" class="access-help-btn" onclick="openAccessHelp()" data-i18n-aria="access_howto_title" aria-label="How apps connect">?</button>
                 </div>
-                <p class="restart-notice" data-i18n="access_notice">Other apps and websites can ask Magic V2Ray to route your traffic through a server of theirs. You are always asked first, and the connection only lasts until you disconnect: your own nodes are never changed.</p>
+                <p class="restart-notice" data-i18n="access_notice">Other apps and websites can ask V2Flux to route your traffic through a server of theirs. You are always asked first, and the connection only lasts until you disconnect: your own nodes are never changed.</p>
 
                 <div id="access-session-box" class="settings-group-box ext-session-box" style="display:none;">
                     <div class="ext-banner-text">
@@ -826,7 +826,7 @@
                 <div class="settings-group-box" id="vpn-always-box" style="display:none;">
                     <h4 data-i18n="grp_always_on">Always-on VPN</h4>
                     <div class="setting-item-row">
-                        <label for="btn-vpn-always"><span data-i18n="lbl_always_on">Always-on VPN</span><small data-i18n="desc_always_on">Let Android start Magic V2Ray by itself after a reboot or when the VPN drops. Switch it on in the system VPN settings, where &ldquo;Block connections without VPN&rdquo; is also found. VpnService mode only.</small><small id="app-always-on-status"></small></label>
+                        <label for="btn-vpn-always"><span data-i18n="lbl_always_on">Always-on VPN</span><small data-i18n="desc_always_on">Let Android start V2Flux by itself after a reboot or when the VPN drops. Switch it on in the system VPN settings, where &ldquo;Block connections without VPN&rdquo; is also found. VpnService mode only.</small><small id="app-always-on-status"></small></label>
                         <button type="button" class="btn btn-secondary" id="btn-vpn-always" data-i18n="btn_open_vpn_settings">Open VPN settings</button>
                     </div>
                 </div>
@@ -896,7 +896,7 @@
                 <div class="settings-group-box">
                     <h4 data-i18n="grp_logs">Logs &amp; diagnostics</h4>
                     <div class="setting-item-row">
-                        <label for="btn-export-logs"><span data-i18n="lbl_export_logs">Export app logs</span><small data-i18n="desc_export_logs">Saves a zip with app and Xray logs, settings, config (UUIDs hidden) and device info to Download/MagicV2Ray. Attach it when reporting a bug.</small></label>
+                        <label for="btn-export-logs"><span data-i18n="lbl_export_logs">Export app logs</span><small data-i18n="desc_export_logs">Saves a zip with app and Xray logs, settings, config (UUIDs hidden) and device info to Download/V2Flux. Attach it when reporting a bug.</small></label>
                         <button type="button" class="btn btn-secondary" id="btn-export-logs" data-i18n="btn_export_logs">Export</button>
                     </div>
                 </div>
@@ -909,20 +909,20 @@
         <div id="tab-about" class="tab-content">
             <section class="settings-form-panel about-panel">
                 <div class="settings-group-box about-hero">
-                    <h3>Magic V2Ray</h3>
+                    <h3>V2Flux</h3>
                     <p class="about-tagline" data-i18n="about_tagline">System-wide proxy for rooted Android, powered by Xray-core.</p>
                     <p class="about-version" id="about-version-row" hidden><span data-i18n="about_version">Module version</span>: <b id="about-version"></b></p>
-                    <p class="about-intro" data-i18n="about_intro">Magic V2Ray runs as a root daemon and marks traffic at the Netfilter layer, so every app — system UIDs and hotspot clients included — goes through your proxy without taking Android's single VPN slot.</p>
+                    <p class="about-intro" data-i18n="about_intro">V2Flux runs as a root daemon and marks traffic at the Netfilter layer, so every app — system UIDs and hotspot clients included — goes through your proxy without taking Android's single VPN slot.</p>
                 </div>
 
                 <div class="settings-group-box">
                     <h4 data-i18n="about_author_title">Author</h4>
-                    <a class="about-link" data-about-link="author" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span class="about-link-text"><span>HuskyDG</span><small>@vincentng295 · GitHub</small></span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="about-link" data-about-link="author" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span class="about-link-text"><span>SynxiosVN</span><small>@synxiosvn · GitHub</small></span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
                 </div>
 
                 <div class="settings-group-box">
                     <h4 data-i18n="about_donate_title">Donate</h4>
-                    <p class="about-intro" data-i18n="about_donate_desc">Magic V2Ray is free. If it is useful to you, you can support its development.</p>
+                    <p class="about-intro" data-i18n="about_donate_desc">V2Flux is free. If it is useful to you, you can support its development.</p>
                     <div class="about-bank">
                         <div class="about-link-text">
                             <small data-i18n="about_donate_bank">Bank transfer (Vietnam)</small>
@@ -931,7 +931,7 @@
                         </div>
                         <button type="button" class="btn btn-secondary" onclick="copyDonateAccount()" data-i18n="about_donate_copy">Copy</button>
                     </div>
-                    <a class="about-link" data-about-link="paypal" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span class="about-link-text"><span data-i18n="about_donate_paypal">PayPal (international)</span><small>paypal.me/huskydg</small></span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+                    <a class="about-link" data-about-link="paypal" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span class="about-link-text"><span data-i18n="about_donate_paypal">PayPal (international)</span><small></small></span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
                 </div>
 
                 <div class="settings-group-box">
@@ -953,6 +953,7 @@
                 <div class="settings-group-box">
                     <h4 data-i18n="about_credits_title">Credits</h4>
                     <p class="about-intro" data-i18n="about_credits_desc">Built on pre-built binaries from these open-source projects:</p>
+                    <a class="about-link" data-about-link="upstream" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span>Magic V2Ray (upstream)</span></a>
                     <a class="about-link" data-about-link="xray" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span>Xray-core</span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
                     <a class="about-link" data-about-link="openxtun" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span>openxtun</span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
                     <a class="about-link" data-about-link="curl" href="#" target="_blank" rel="noopener noreferrer" onclick="openExternalLink(event, this)"><span>curl-android</span><svg class="about-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
@@ -1285,10 +1286,10 @@
         <div class="ext-dialog ext-help" role="dialog" aria-modal="true" aria-labelledby="access-help-title">
             <h3 id="access-help-title" class="ext-question" data-i18n="access_howto_title">How apps connect</h3>
             <small class="ext-hint ext-help-text" data-i18n="access_howto_text">Link (websites and apps), with the uri URL-encoded.</small>
-            <pre class="ext-uri ext-code">magicv2ray://connect?uri=socks%3A%2F%2F127.0.0.1%3A4311&amp;name=My%20app&amp;exclude=com.example.app
-magicv2ray://disconnect
+            <pre class="ext-uri ext-code">v2flux://connect?uri=socks%3A%2F%2F127.0.0.1%3A4311&amp;name=My%20app&amp;exclude=com.example.app
+v2flux://disconnect
 
-action  com.huskydg.magicv2ray.action.CONNECT
+action  vn.synxiosvn.v2flux.action.CONNECT
 extras  uri, name, exclude</pre>
             <div class="ext-actions">
                 <button id="access-help-close" class="ext-act" data-i18n="access_help_close">Close</button>

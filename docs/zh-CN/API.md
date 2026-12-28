@@ -1,4 +1,4 @@
-# Magic V2Ray API
+# V2Flux API
 
 [English](../API.md) | [Tiếng Việt](../vi/API.md) | [Русский](../ru/API.md) | [简体中文](./API.md) | [繁體中文（台灣）](../zh-TW/API.md) | [繁體中文（香港）](../zh-HK/API.md)
 
@@ -8,12 +8,12 @@
 
 ## 服务商深度链接
 
-Magic V2Ray 注册了 `magicv2ray://` 和 `v2rayng://` 两种 scheme。VPN 商家可以把这些链接放在网站或机器人消息中，让客户一键完成设置。从应用外部打开的链接在添加任何内容之前都会请用户确认；只有服务商自己的迷你浏览器内的“同步”链接才会直接导入。
+V2Flux 注册了 `v2flux://` 和 `v2rayng://` 两种 scheme。VPN 商家可以把这些链接放在网站或机器人消息中，让客户一键完成设置。从应用外部打开的链接在添加任何内容之前都会请用户确认；只有服务商自己的迷你浏览器内的“同步”链接才会直接导入。
 
-### 添加服务商本身：`magicv2ray://add-provider`
+### 添加服务商本身：`v2flux://add-provider`
 
 ```
-magicv2ray://add-provider?url=<网站>&remark=<显示名称>
+v2flux://add-provider?url=<网站>&remark=<显示名称>
 ```
 
 | 参数 | 是否必填 | 说明 |
@@ -24,7 +24,7 @@ magicv2ray://add-provider?url=<网站>&remark=<显示名称>
 示例（请对值进行 URL 编码）：
 
 ```
-magicv2ray://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20VLESS
+v2flux://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20VLESS
 ```
 
 用户确认后，应用会创建一个分类，获取站点的 `<title>` 和图标，并在迷你浏览器中打开该站点。`add-privider` 可作为 `add-provider` 的别名使用。
@@ -37,7 +37,7 @@ magicv2ray://add-provider?url=vless4gtiktok.duckdns.org&remark=Free%20Server%20V
 v2rayng://install-config?url=<经 URL 编码的订阅链接>
 ```
 
-`v2rayng://install-sub?...` 以及 `magicv2ray://install-config?...` / `magicv2ray://install-sub?...` 的作用相同。给网站作者的说明：
+`v2rayng://install-sub?...` 以及 `v2flux://install-config?...` / `v2flux://install-sub?...` 的作用相同。给网站作者的说明：
 
 - 请用 `encodeURIComponent` 对订阅链接进行编码（必须是 `http(s)://`）。未编码的 `&` 会截断 URL。
 - 把链接放在普通按钮或 `<a href>` 后面即可；用 JavaScript 的 `location.href = ...` 也可以。
@@ -49,13 +49,13 @@ v2rayng://install-config?url=<经 URL 编码的订阅链接>
 
 ```
 v2rayng://install-config?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
-magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
+v2flux://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 ```
 
 ### 服务商网站示例代码
 
 ```html
-<a href="magicv2ray://add-provider?url=example.com&remark=My%20VPN">添加到 Magic V2Ray</a>
+<a href="v2flux://add-provider?url=example.com&remark=My%20VPN">添加到 V2Flux</a>
 
 <script>
   const sub = 'https://example.com/sub/USER_TOKEN';
@@ -69,19 +69,19 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ## 从其他应用和网站连接
 
-任何应用或网站都可以请求 Magic V2Ray 在一段时间内让流量通过某个服务器。该服务器是**临时**的：你自己的节点不会被改动，结束连接后会恢复你之前选择的节点（如果之前在运行，则会重新运行）。
+任何应用或网站都可以请求 V2Flux 在一段时间内让流量通过某个服务器。该服务器是**临时**的：你自己的节点不会被改动，结束连接后会恢复你之前选择的节点（如果之前在运行，则会重新运行）。
 
 | 方式 | 格式 |
 |---|---|
-| 链接 | `magicv2ray://connect?uri=<urlencoded uri>&name=<名称>&exclude=<package,package>` |
-| 链接 | `magicv2ray://disconnect` |
-| 原生应用 | 使用 `startActivity`，action 为 `com.huskydg.magicv2ray.action.CONNECT` / `.DISCONNECT`，extras 为 `uri`、`name`、`exclude` |
+| 链接 | `v2flux://connect?uri=<urlencoded uri>&name=<名称>&exclude=<package,package>` |
+| 链接 | `v2flux://disconnect` |
+| 原生应用 | 使用 `startActivity`，action 为 `vn.synxiosvn.v2flux.action.CONNECT` / `.DISCONNECT`，extras 为 `uri`、`name`、`exclude` |
 | 原生应用 | 使用 `sendBroadcast`，action 和 extras 相同（connect 会显示一条“点按以查看”的通知，因为 Android 10+ 禁止从后台打开确认窗口） |
 
 - **本地 SOCKS5**：发送 `uri=socks://127.0.0.1:4311`。无需任何新机制，SOCKS 节点本来就受支持。
 - **显示名称**（状态标签、通知、磁贴：`RUNNING - <名称>`）：依次取 `name` 参数、调用方应用名称、uri 的 remark、其主机名。它只是一个标签，不会因此信任任何对象。
 - **防止回环**：提供 SOCKS5 端口并通过本设备访问互联网的应用必须被排除在 VPN 之外，否则它的流量会回流到自身。请传入 `exclude=<package>`；已验证的、提供本地地址服务的原生调用方会被自动排除。非 Root 模式使用 VPN 的 disallowed-apps 列表，Root 模式则将 uid 加入 iptables 的 `XRAY_EXCLUDE_APP` 链。两者都只在连接持续期间生效，不受“排除应用”开关影响。
-- **结束连接**：`magicv2ray://disconnect`、通知中的按钮、快速设置磁贴、应用内的“停止 / 断开连接”按钮。重启设备也会结束连接。
+- **结束连接**：`v2flux://disconnect`、通知中的按钮、快速设置磁贴、应用内的“停止 / 断开连接”按钮。重启设备也会结束连接。
 - **安全**：任何网站都可以触发 `connect` 链接，因此每次连接都需确认，并显示完整的 uri、调用方和被排除的应用。只有当调用方信息由 Android 提供（绝不使用可伪造的 `EXTRA_REFERRER`）且不是浏览器时，才算“已验证”。明文 VLESS / Trojan 节点仍保留原有警告。**访问权限**标签页列出了设为“始终信任”的应用；该选项仅对来自已验证原生应用的显式 intent 提供（链接和浏览器永远不行），并绑定到应用的签名证书。即使是受信任的应用，遇到明文节点以及排除自身以外的应用时仍需确认。
 
 ### 信息与状态事件（API level 1）
@@ -92,29 +92,29 @@ magicv2ray://install-sub?url=https%3A%2F%2Fexample.com%2Fsub%2Ftoken
 
 ```java
 // A) ContentProvider：同步，无界面，可在任意线程调用
-Bundle b = getContentResolver().call(Uri.parse("content://com.huskydg.magicv2ray.api"), "getInfo", null, null);
+Bundle b = getContentResolver().call(Uri.parse("content://vn.synxiosvn.v2flux.api"), "getInfo", null, null);
 String json = b.getString("json");        // 完整 JSON，见下文
 int apiLevel = b.getInt("apiLevel");      // 另有：versionName、versionCode、mode、connected、known
-// "getState" 仅返回状态。query(content://com.huskydg.magicv2ray.api/info | /state) 返回一行数据。
+// "getState" 仅返回状态。query(content://vn.synxiosvn.v2flux.api/info | /state) 返回一行数据。
 
 // B) Ordered broadcast：回复为 JSON（result data）+ extras json / versionName / apiLevel
-Intent i = new Intent("com.huskydg.magicv2ray.action.GET_INFO").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.GET_INFO").setPackage("vn.synxiosvn.v2flux");
 sendOrderedBroadcast(i, null, new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent r) { String json = getResultData(); }   // null = 未安装
 }, null, Activity.RESULT_CANCELED, null, null);
 ```
 
-Android 11+：请在调用方应用的 manifest 中添加 `<queries><package android:name="com.huskydg.magicv2ray"/></queries>`。
+Android 11+：请在调用方应用的 manifest 中添加 `<queries><package android:name="vn.synxiosvn.v2flux"/></queries>`。
 
 ```json
-{ "app": "Magic V2Ray", "package": "com.huskydg.magicv2ray", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
+{ "app": "V2Flux", "package": "vn.synxiosvn.v2flux", "versionName": "v2.5-alpha", "versionCode": 192, "mode": "root",
   "api": { "level": 4,
-           "actions": ["com.huskydg.magicv2ray.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
-           "schemes": ["magicv2ray://connect", "magicv2ray://disconnect"],
-           "events": ["com.huskydg.magicv2ray.event.STATE_CHANGED"],
+           "actions": ["vn.synxiosvn.v2flux.action.CONNECT", "...DISCONNECT", "...GET_INFO"],
+           "schemes": ["v2flux://connect", "v2flux://disconnect"],
+           "events": ["vn.synxiosvn.v2flux.event.STATE_CHANGED"],
            "extras": ["uri", "name", "exclude", "overrides", "overridesUri", "assets"],
            "overrides": ["traffic", "network", "exclude", "routing", "hosts", "assets"],
-           "provider": { "authority": "com.huskydg.magicv2ray.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
+           "provider": { "authority": "vn.synxiosvn.v2flux.api", "methods": ["getInfo", "getState", "getNodes", "getActiveNode", "getNodeAccess"], "uris": ["..."] },
            "features": ["connect", "disconnect", "overrides", "exclude", "info", "state_events", "state_provider", "nodes", "node_access_request", "connect_freedom", "connect_chain", "connect_nodeid", "overrides_unlimited", "overrides_uri", "custom_assets", "connect_policygroup", "custom_outbounds", "dns_outbound_domain"] },
   "state": { "connected": true, "known": true, "mode": "root",
              "session": { "active": true, "name": "My server", "caller": "com.example.app", "startedAt": 1731670000000 } } }
@@ -122,7 +122,7 @@ Android 11+：请在调用方应用的 manifest 中添加 `<queries><package and
 
 | 字段 | 含义 |
 |---|---|
-| `versionName`、`versionCode` | 当前安装的 Magic V2Ray 版本 |
+| `versionName`、`versionCode` | 当前安装的 V2Flux 版本 |
 | `mode` | `root` 或 `nonroot` |
 | `api.level` | 每当 API 新增了其他应用需要检测的内容时递增 |
 | `api.actions`、`schemes`、`extras`、`overrides` | 支持的 action、深度链接、extras 以及 `overrides` 分组 |
@@ -134,7 +134,7 @@ Android 11+：请在调用方应用的 manifest 中添加 `<queries><package and
 
 请检测 `api.level` 或 `features` 中的名称，而不是比较应用版本号。返回的数据绝不包含服务器地址或设置。
 
-**2. 状态事件**：广播 `com.huskydg.magicv2ray.event.STATE_CHANGED`
+**2. 状态事件**：广播 `vn.synxiosvn.v2flux.event.STATE_CHANGED`
 
 | Extra | 值 |
 |---|---|
@@ -142,23 +142,23 @@ Android 11+：请在调用方应用的 manifest 中添加 `<queries><package and
 | `reason` | `started`、`session_started`、`session_ended`（外部会话已结束）、`stopped`（正常停止）、`error`（引擎出错、VPN 权限丢失）、`crashed` |
 | `session`、`sessionName`、`caller` | 是否涉及外部会话 / 会话名称 / 发起会话的应用包名 |
 | `mode` | `root` 或 `nonroot` |
-| `time`、`seq` | 时间（epoch ms）和序号，在每个 Magic V2Ray 进程内递增 |
+| `time`、`seq` | 时间（epoch ms）和序号，在每个 V2Flux 进程内递增 |
 
 ```java
 registerReceiver(new BroadcastReceiver() {
     @Override public void onReceive(Context c, Intent i) {
         if (!i.getBooleanExtra("connected", false)) {
-            onMagicV2RayDisconnected(i.getStringExtra("reason"));
+            onV2FluxDisconnected(i.getStringExtra("reason"));
         }
     }
-}, new IntentFilter("com.huskydg.magicv2ray.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
+}, new IntentFilter("vn.synxiosvn.v2flux.event.STATE_CHANGED"), Context.RECEIVER_EXPORTED);
 ```
 
-- **谁能收到**：任何应用在运行时注册的 receiver（`registerReceiver`）都会将其作为普通广播收到；拥有该会话的应用可能会收到同一事件两次，请按 `seq` + `time` 去重。发起外部会话的应用还会被**显式**投递，因此在 manifest 中声明的 receiver 也能收到。对于在 Android 14 以下通过 `sendBroadcast` 发起的会话，Magic V2Ray 无法得知调用方是哪个应用，请使用运行时注册的 receiver 或下面的 observer。
-- **用 observer 代替 receiver**：`registerContentObserver(Uri.parse("content://com.huskydg.magicv2ray.api/state"), false, observer)`，被回调时再读取 `getState`。
+- **谁能收到**：任何应用在运行时注册的 receiver（`registerReceiver`）都会将其作为普通广播收到；拥有该会话的应用可能会收到同一事件两次，请按 `seq` + `time` 去重。发起外部会话的应用还会被**显式**投递，因此在 manifest 中声明的 receiver 也能收到。对于在 Android 14 以下通过 `sendBroadcast` 发起的会话，V2Flux 无法得知调用方是哪个应用，请使用运行时注册的 receiver 或下面的 observer。
+- **用 observer 代替 receiver**：`registerContentObserver(Uri.parse("content://vn.synxiosvn.v2flux.api/state"), false, observer)`，被回调时再读取 `getState`。
 - **通知时机**：只有在 2 秒后引擎仍处于关闭状态时才会通知断开，因此重启或重新加载（切换节点、更改设置）不会被视为断开。外部会话结束（`session_ended`）会立即通知。如果启动失败且此前并未在运行，则不产生事件。
 - **Root 模式**：Root 服务通过 `am broadcast ... ENGINE_CHANGED` 通知应用，应用重新读取真实状态后再发出事件。该广播的内容不被信任，因此其他应用伪造发送也只会让应用重新检查状态。这样同样能捕获崩溃以及来自 shell 的停止命令。
-- **限制**：在非 Root 模式下，如果 Magic V2Ray 进程被系统杀掉，VPN 也会随之终止，无法发送任何事件。若此事很重要，请定期调用 `getState`。
+- **限制**：在非 Root 模式下，如果 V2Flux 进程被系统杀掉，VPN 也会随之终止，无法发送任何事件。若此事很重要，请定期调用 `getState`。
 - **隐私**：事件和 info 只包含状态，不含服务器地址、节点 uri 或设置。
 
 ### 节点与特殊 connect uri（API level 2，仅限应用）
@@ -177,11 +177,11 @@ registerReceiver(new BroadcastReceiver() {
 
 ```java
 // 1) ask. status: ok | permission_required | unknown_caller | unavailable
-Uri api = Uri.parse("content://com.huskydg.magicv2ray.api");
+Uri api = Uri.parse("content://vn.synxiosvn.v2flux.api");
 Bundle b = getContentResolver().call(api, "getNodes", null, null);
 if ("permission_required".equals(b.getString("status"))) {
     // 2) the permission dialog: MUST be startActivityForResult (that is how the caller is verified)
-    Intent i = new Intent("com.huskydg.magicv2ray.action.REQUEST_NODE_ACCESS").setPackage("com.huskydg.magicv2ray");
+    Intent i = new Intent("vn.synxiosvn.v2flux.action.REQUEST_NODE_ACCESS").setPackage("vn.synxiosvn.v2flux");
     i.putExtra("level", "full");          // optional: what the app would like; the dialog still starts on "anonymous"
     startActivityForResult(i, 42);        // result: granted, level ("anonymous" | "full"), persistent
 }
@@ -213,41 +213,41 @@ shell 无法注册 receiver，在没有 Root 时也无法使用 provider，因�
 
 ```sh
 # Info：`am broadcast` 是 ordered broadcast，会以 data="<json>" 的形式输出回复
-am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray
+am broadcast -a vn.synxiosvn.v2flux.action.GET_INFO -p vn.synxiosvn.v2flux
 # 有 Root 时，可以直接调用 provider：
-su -c 'content call --uri content://com.huskydg.magicv2ray.api --method getInfo'
+su -c 'content call --uri content://vn.synxiosvn.v2flux.api --method getInfo'
 
 # Connect / disconnect（connect 仍需用户确认）
-am start -a com.huskydg.magicv2ray.action.CONNECT -p com.huskydg.magicv2ray \
+am start -a vn.synxiosvn.v2flux.action.CONNECT -p vn.synxiosvn.v2flux \
   --es uri 'socks://127.0.0.1:5353' --es name 'Termux' --es exclude com.termux
-am start -a com.huskydg.magicv2ray.action.DISCONNECT -p com.huskydg.magicv2ray
+am start -a vn.synxiosvn.v2flux.action.DISCONNECT -p vn.synxiosvn.v2flux
 ```
 
-shell 收不到 `STATE_CHANGED`，所以请轮询 info。下面的脚本会检查 API level，然后在每次状态变化时报告，直到 Magic V2Ray 断开：
+shell 收不到 `STATE_CHANGED`，所以请轮询 info。下面的脚本会检查 API level，然后在每次状态变化时报告，直到 V2Flux 断开：
 
 ```sh
 #!/data/data/com.termux/files/usr/bin/sh
-info() { am broadcast -a com.huskydg.magicv2ray.action.GET_INFO -p com.huskydg.magicv2ray 2>/dev/null \
+info() { am broadcast -a vn.synxiosvn.v2flux.action.GET_INFO -p vn.synxiosvn.v2flux 2>/dev/null \
          | sed -n 's/.*data="\(.*\)".*/\1/p'; }
 J=$(info)
-[ -n "$J" ] || { echo "Magic V2Ray 未安装或版本过旧（没有 API level 1）"; exit 1; }
-echo "$J" | jq -r '"Magic V2Ray \(.versionName), API \(.api.level), \(.mode)"'
+[ -n "$J" ] || { echo "V2Flux 未安装或版本过旧（没有 API level 1）"; exit 1; }
+echo "$J" | jq -r '"V2Flux \(.versionName), API \(.api.level), \(.mode)"'
 last=
 while sleep 2; do
   c=$(info | jq -r '.state.connected')
   [ "$c" = "$last" ] || { echo "connected=$c"; last=$c; }
   [ "$c" = "false" ] && break
 done
-echo "Magic V2Ray 已断开"
+echo "V2Flux 已断开"
 ```
 
-注意：从 Android 10 起，后台执行 `am start` 需要为 Termux 授予“显示在其他应用上层”权限。Magic V2Ray 能否将 Termux 识别为调用方（从而提供“始终信任”），取决于 Android 为 `am` 报告的信息；未知调用方始终需要确认。请使用 `pkg install jq` 安装 `jq`。
+注意：从 Android 10 起，后台执行 `am start` 需要为 Termux 授予“显示在其他应用上层”权限。V2Flux 能否将 Termux 识别为调用方（从而提供“始终信任”），取决于 Android 为 `am` 报告的信息；未知调用方始终需要确认。请使用 `pkg install jq` 安装 `jq`。
 
 ### 临时设置（`overrides`）
 
 除节点外，`connect` 还可以携带 `overrides` 参数，在连接期间**临时更改**流量设置、网络设置、排除应用、路由和自定义 hosts。存在 `overrides` 时，`uri` 为可选（此时使用你当前选中的节点）。
 
-- 链接：`magicv2ray://connect?uri=...&overrides=<JSON 的 base64url>`；intent / broadcast：`overrides` extra 为 JSON 字符串。
+- 链接：`v2flux://connect?uri=...&overrides=<JSON 的 base64url>`；intent / broadcast：`overrides` extra 为 JSON 字符串。
 - 只接受白名单内、类型和取值范围正确的键，其余一律丢弃（参见 `ExternalSession.sanitizeOverrides`）。不可覆盖：`exposeSocks*`、专业模式、语言 / 主题。路由规则的 `outboundTag` 接受 `proxy`、`direct`、`block`、`drop`，或同一请求中定义的自定义 outbound 名称（API level 4，见下文）；绝不接受用户的节点或节点组。
 
 ```json
@@ -267,7 +267,7 @@ echo "Magic V2Ray 已断开"
 
 | 模式 | 会话存放位置 | 绝不写入 |
 |---|---|---|
-| Root | `/mnt/runtime/magicv2ray/run/override/`（tmpfs，重启后消失） | `/data/adb/magic_v2ray` |
+| Root | `/mnt/runtime/v2flux/run/override/`（tmpfs，重启后消失） | `/data/adb/v2flux` |
 | 非 Root | `cache/override/` | `files/data/`（连 `config.v2.json` 也不会） |
 
 - 引擎会从会话目录读取 `config.v2.json`、`settings.base64`、`excludelist.txt` 和 `bypassIface.txt`，**取代**你的同名文件；你的文件只会被读取，不会被修改。断开连接即删除会话目录，并以你自己的配置重启引擎。
@@ -314,7 +314,7 @@ JSONArray assets = new JSONArray()
     .put(new JSONObject().put("name", "geoip.dat").put("uri", geoip.toString()))
     .put(new JSONObject().put("name", "geosite.dat").put("uri", site.toString()));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("uri", "freedom://localhost");                 // optional, as before
 i.putExtra("overridesUri", ov.toString());                // the same JSON as `overrides`, from a file
 i.putExtra("assets", assets.toString());
@@ -363,7 +363,7 @@ JSONArray members = new JSONArray()
 
 String uri = "policygroup://localhost/?type=leastPing&members=" + Uri.encode(members.toString());
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("uri", uri);
 startActivity(i);
 ```
@@ -408,7 +408,7 @@ startActivity(i);
 
 #### `overrides.traffic.dnsOutboundDomain`: outbound 域名的 DNS 服务器
 
-**仅**用于解析 outbound 即将连接的地址（节点自身的域名、链中的某一跳、上面的自定义 outbound）的 DNS 服务器，绝不用于应用自己的查询。它与 DNS 设置中的“DNS domain outbound”是同一个值，因此也决定 Magic V2Ray 在连接之前所做的解析。
+**仅**用于解析 outbound 即将连接的地址（节点自身的域名、链中的某一跳、上面的自定义 outbound）的 DNS 服务器，绝不用于应用自己的查询。它与 DNS 设置中的“DNS domain outbound”是同一个值，因此也决定 V2Flux 在连接之前所做的解析。
 
 ```json
 { "traffic": { "dnsOutboundDomain": "localdns, https://one.one.one.one/dns-query, 1.1.1.1" } }
@@ -426,7 +426,7 @@ JSONObject ov = new JSONObject()
         .put("rules", new JSONArray().put(new JSONObject()
             .put("domain", "geosite:google").put("outboundTag", "work"))));
 
-Intent i = new Intent("com.huskydg.magicv2ray.action.CONNECT").setPackage("com.huskydg.magicv2ray");
+Intent i = new Intent("vn.synxiosvn.v2flux.action.CONNECT").setPackage("vn.synxiosvn.v2flux");
 i.putExtra("overrides", ov.toString());
 startActivity(i);
 ```

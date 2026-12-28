@@ -1,13 +1,13 @@
-; makensis -DSRC=dist/windows-amd64 -DOUT=dist/MagicV2Ray-Setup.exe installer.nsi
+; makensis -DSRC=dist/windows-amd64 -DOUT=dist/V2Flux-Setup.exe installer.nsi
 Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
-!define NAME "Magic V2Ray"
+!define NAME "V2Flux"
 !ifndef VERSION
   !define VERSION "0.1"
 !endif
-!define EXE "magicv2ray-pc.exe"
-!define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\MagicV2Ray"
+!define EXE "v2flux-pc.exe"
+!define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\V2Flux"
 !define MUI_ICON "app.ico"
 !define MUI_UNICON "app.ico"
 
@@ -56,7 +56,7 @@ Section "${NAME}" SecMain
   WriteRegStr HKLM "${UNKEY}" "DisplayName" "${NAME}"
   WriteRegStr HKLM "${UNKEY}" "DisplayIcon" "$INSTDIR\${EXE}"
   WriteRegStr HKLM "${UNKEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKLM "${UNKEY}" "Publisher" "HuskyDG"
+  WriteRegStr HKLM "${UNKEY}" "Publisher" "SynxiosVN"
   WriteRegStr HKLM "${UNKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${UNKEY}" "UninstallString" '"$INSTDIR\uninstall.exe"'
   WriteRegDWORD HKLM "${UNKEY}" "NoModify" 1
@@ -74,7 +74,7 @@ FunctionEnd
 
 Section "Uninstall"
   !insertmacro StopApp
-  nsExec::Exec 'schtasks /delete /tn MagicV2Ray /f'
+  nsExec::Exec 'schtasks /delete /tn V2Flux /f'
   Pop $0
   SetShellVarContext all
   Delete "$SMPROGRAMS\${NAME}.lnk"
@@ -90,7 +90,7 @@ Section "Uninstall"
   RMDir "$INSTDIR"
   DeleteRegKey HKLM "${UNKEY}"
   SetShellVarContext current
-  MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Delete saved nodes and settings too?$\n$APPDATA\magic_v2ray" /SD IDNO IDNO keep
-  RMDir /r "$APPDATA\magic_v2ray"
+  MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Delete saved nodes and settings too?$\n$APPDATA\v2flux" /SD IDNO IDNO keep
+  RMDir /r "$APPDATA\v2flux"
   keep:
 SectionEnd

@@ -189,7 +189,7 @@ class LiveServiceTests(unittest.TestCase):
             o = tmp / (src.name + ".o")
             subprocess.run([CXX, "-std=c++17", "-w", *defs, "-c", str(src), "-o", str(o)], check=True)
             objs.append(str(o))
-        helper = tmp / "mod/bin/xhuskydg_helper"
+        helper = tmp / "mod/bin/v2flux_helper"
         subprocess.run([CXX, *objs, "-o", str(helper), "-lpthread"], check=True)
 
         svc = subprocess.Popen([str(helper), "service", "-m", str(tmp / "mod"), "-f"],

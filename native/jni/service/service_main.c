@@ -1,5 +1,5 @@
-/* Magic V2Ray service entry point: boot sequencer (service.sh sections 1 and 9).
- * Applet of xhuskydg_helper:  xhuskydg_helper service -m $MODDIR [-f]
+/* V2Flux service entry point: boot sequencer (service.sh sections 1 and 9).
+ * Applet of v2flux_helper:  v2flux_helper service -m $MODDIR [-f]
  * main.cpp calls run_service() with argv[0] = "service". */
 #include "service.h"
 #include "ipt.h"
@@ -293,7 +293,7 @@ static void run_probe(void)
     printf("xtables lock %s: %s\n", MV_XTABLES_LOCK, u_exists(MV_XTABLES_LOCK) ? "present" : "absent");
 }
 
-static void usage(const char *a0) { fprintf(stderr, "usage: xhuskydg_helper %s [-m MODDIR] [-f] [-p] [--netinfo] [--stop]\n  -m  module dir (default: parent of the dir holding this binary)\n  -f  stay in foreground\n  --stop  stop the running service (xray, monitors, routing rules, mounts)\n  -p  probe xtables access and print diagnostics, then exit\n  --netinfo  print the interface xray's uid routes to, with its IPv4/IPv6 addresses, then exit\n", a0); }
+static void usage(const char *a0) { fprintf(stderr, "usage: v2flux_helper %s [-m MODDIR] [-f] [-p] [--netinfo] [--stop]\n  -m  module dir (default: parent of the dir holding this binary)\n  -f  stay in foreground\n  --stop  stop the running service (xray, monitors, routing rules, mounts)\n  -p  probe xtables access and print diagnostics, then exit\n  --netinfo  print the interface xray's uid routes to, with its IPv4/IPv6 addresses, then exit\n", a0); }
 
 int run_service(int argc, char **argv)
 {
@@ -344,7 +344,7 @@ int run_service(int argc, char **argv)
     g_debug = prop_debug();
     log_open();
     if (logfd >= 0) log_attach_fd(logfd);
-    log_msg("=== magic_v2ray service starting (debug=%d, moddir=%s) ===", g_debug, g_moddir);
+    log_msg("=== v2flux service starting (debug=%d, moddir=%s) ===", g_debug, g_moddir);
 
     pthread_t bt;
     pthread_attr_t at; pthread_attr_init(&at); pthread_attr_setdetachstate(&at, PTHREAD_CREATE_DETACHED);

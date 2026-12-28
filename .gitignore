@@ -1,8 +1,8 @@
 /dist
 /module/bin/*/xray
 /module/bin/*/xray.version
-/module/bin/*/xhuskydg_helper
-/module/bin/*/xhuskydg_helper.version
+/module/bin/*/v2flux_helper
+/module/bin/*/v2flux_helper.version
 /module/bin/*/busybox
 /module/bin/*/bpf2socks
 /module/bin/*/busybox.version

@@ -246,7 +246,7 @@ void real_iface_refresh(void)
     /* a pinned interface only needs Java for the backup rule, once netd offers nothing */
     if (!is_auto_mode() && (get_active_interface(act, sizeof act) == 0 || fallback_upstream(act, sizeof act) == 0)) return;
     bool ok = find_apk(apk, sizeof apk) &&
-              run_app_main(apk, "com.huskydg.magicv2ray.GetRealInterface", NULL, NULL, 8000, res, sizeof res);
+              run_app_main(apk, "vn.synxiosvn.v2flux.GetRealInterface", NULL, NULL, 8000, res, sizeof res);
     u_trim(res);
     if (!ok) log_msg("auto: GetRealInterface failed");
     if (strlen(res) >= IF_NAMESIZE || !strncmp(res, "tun", 3) || !strcmp(res, TUN_NAME) || !if_nametoindex(res)) res[0] = 0;
@@ -328,7 +328,7 @@ int get_routed_interface(char *out, size_t cap)
     return -1;
 }
 
-/* `xhuskydg_helper service --netinfo` */
+/* `v2flux_helper service --netinfo` */
 void print_netinfo(void)
 {
     char ifn[64] = "", v4[INET_ADDRSTRLEN] = "", v6[1024] = "";

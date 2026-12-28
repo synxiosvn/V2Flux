@@ -1,4 +1,4 @@
-/* ===== Material Design 3 — Magic V2Ray ===== */
+/* ===== Material Design 3 — V2Flux ===== */
 
 /* MD3 Color Tokens — dark/green fallback; theme.js sets the real light/dark scheme at runtime */
 :root {
@@ -59,8 +59,8 @@
     --md-shape-xs: 4px;
     --md-shape-sm: 8px;
     --md-shape-md: 12px;
-    --md-shape-lg: 16px;
-    --md-shape-xl: 28px;
+    --md-shape-lg: 12px;
+    --md-shape-xl: 16px;
     --md-shape-full: 9999px;
 
     /* Motion */
@@ -69,8 +69,8 @@
     --md-motion-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
 
     /* Fonts */
-    --md-font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-    --md-font-body: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    --md-font-display: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --md-font-body: system-ui, 'Segoe UI', Roboto, sans-serif;
     --md-font-mono: 'Roboto Mono', 'Courier New', monospace;
 
     /* Compat aliases for any inline styles */
@@ -579,10 +579,10 @@ a.about-donor .about-donor-name { color: var(--md-primary); }
     box-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
 :root[data-theme="light"] .btn-start {
-    background: linear-gradient(180deg, #2E9E57, #1F8043);
+    background: var(--md-primary);
 }
 :root[data-theme="light"] .btn-stop {
-    background: linear-gradient(180deg, #E5483F, #C5302A);
+    background: var(--md-error);
 }
 :root[data-theme="light"] .btn-start:hover,
 :root[data-theme="light"] .btn-stop:hover {
@@ -3884,3 +3884,40 @@ html.has-bg .view-head {
 }
 .view-head-actions { display: flex; align-items: center; gap: 12px; flex: none; }
 .view-head-save:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ===== V2Flux flat theme =====
+   Plain, serious native-app look: neutral surfaces, 1px borders, no shadows,
+   no gradients/glow/glass. Overrides only; DOM ids/classes/hooks unchanged. */
+:root {
+    --md-shadow-1: none;
+    --md-shadow-2: none;
+    --md-shadow-3: none;
+}
+body { letter-spacing: 0; }
+header { border-bottom: 1px solid var(--md-outline-variant); }
+header h1 { font-size: 20px; font-weight: 650; letter-spacing: -.2px; }
+.dash-card, .settings-group-box, .settings-form-panel, .dns-card, .access-card,
+.config-item, .category-group, .confirm-window, .about-hero {
+    box-shadow: none !important;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 12px;
+}
+.btn, button { box-shadow: none !important; border-radius: 10px; font-weight: 600; }
+.btn-primary, .btn-start { background: var(--md-primary); color: var(--md-on-primary); border: 1px solid transparent; }
+.btn-secondary { background: transparent; border: 1px solid var(--md-outline-variant); color: var(--md-on-surface); }
+input, select, textarea {
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 0;
+}
+.status-badge { border-radius: 999px; box-shadow: none; }
+.tab-btn, .nav-tab { border-radius: 10px; box-shadow: none !important; }
+.modal, .dialog, .sheet, .action-menu-overlay > * { box-shadow: none !important; }
+* { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+@media (max-width: 480px) {
+    .container { padding: 0 12px 28px; }
+    header h1 { font-size: 19px; }
+}
