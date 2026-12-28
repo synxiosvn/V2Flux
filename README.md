@@ -19,7 +19,7 @@
 
 ## Tiếng Việt
 
-V2Flux là bản fork của [Magic V2Ray](https://github.com/vincentng295/magic_v2ray) (HuskyDG @vincentng295), giữ nguyên toàn bộ tính năng và protocol, đổi tên/package/module riêng (`vn.synxiosvn.v2flux`) và giao diện tối giản phẳng. Giấy phép GPL-3.0, source công khai tại repo này.
+V2Flux là bản fork của [Magic V2Ray](https://github.com/vincentng295/magic_v2ray) (HuskyDG @vincentng295). Giấy phép GPL-3.0, source công khai tại repo này.
 
 ### Tính năng
 
