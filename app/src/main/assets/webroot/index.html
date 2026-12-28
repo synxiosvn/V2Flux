@@ -10,16 +10,17 @@
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
 </head>
-<body>
+<body data-tab="tab-dashboard">
     <div class="container">
         <header>
-            <div class="header-top-row">
-                <div style="min-width: 0; flex: 1;">
-                    <h1>V2Flux</h1>
+            <div class="header-top-row vf-top">
+                <div class="vf-brand">
+                    <span class="vf-logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 192 192" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M43 43 L96 103 L149 43" stroke="#FFFFFF" stroke-width="24"/><path d="M43 86 L96 146 L149 86" stroke="#6FD3C5" stroke-width="24"/></svg></span>
+                    <span class="vf-wordmark"><h1>V2Flux</h1><small>XRAY-CORE ENGINE</small></span>
                 </div>
                 <div class="header-actions">
                 <div class="lang-switcher">
-                    <select id="lang-select" onchange="changeLanguage(this.value)" style="padding: 4px 8px; border-radius: 4px; background: var(--md-surface-2); color: var(--md-on-surface); border: 1px solid var(--md-outline-variant);">
+                    <select id="lang-select" class="vf-lang" onchange="changeLanguage(this.value)">
                         <option value="auto" data-i18n="lang_auto">Auto (system)</option>
                         <option value="en">English</option>
                         <option value="vi">Tiếng Việt</option>
@@ -36,33 +37,35 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
                     </button>
                     <div id="tab-menu" class="tab-menu-dropdown" role="menu" aria-labelledby="tab-menu-btn">
-                        <button type="button" role="menuitem" class="tab-menu-item active" aria-current="page" data-tab="tab-dashboard" onclick="switchTab('tab-dashboard', event)" data-i18n="tab_dashboard">Dashboard</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-settings" onclick="switchTab('tab-settings', event)" data-i18n="tab_settings">Traffic Settings</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-network" onclick="switchTab('tab-network', event)" data-i18n="tab_network">Network Settings</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-exclude" onclick="switchTab('tab-exclude', event)" data-i18n="tab_exclude">Exclude Apps</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-access" onclick="switchTab('tab-access', event)" data-i18n="tab_access">Access permissions</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-routing" onclick="switchTab('tab-routing', event)" data-i18n="tab_routing">Routing Settings</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-hosts" onclick="switchTab('tab-hosts', event)" data-i18n="tab_hosts">Custom Hosts</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-log" onclick="switchTab('tab-log', event)" data-i18n="tab_log">Xray Log</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-latency" onclick="switchTab('tab-latency', event)" data-i18n="tab_latency">Network Latency</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-traffic" onclick="switchTab('tab-traffic', event)" data-i18n="tab_traffic">Traffic Monitor</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-appsettings" onclick="switchTab('tab-appsettings', event)" data-i18n="tab_appsettings">App Settings</button>
-                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-about" onclick="switchTab('tab-about', event)" data-i18n="tab_about">About</button>
+                        <button type="button" role="menuitem" class="tab-menu-item active" data-tab="tab-dashboard" onclick="switchTab('tab-dashboard', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 1 1 16 0"/><path d="M12 13l4-4"/><path d="M4 19h16"/></svg><span data-i18n="tab_dashboard">Dashboard</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-settings" onclick="switchTab('tab-settings', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-i18n="tab_settings">Traffic Settings</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-network" onclick="switchTab('tab-network', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span data-i18n="tab_network">Network Settings</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-exclude" onclick="switchTab('tab-exclude', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/><path d="M17.5 4v7M4 17.5h7"/></svg><span data-i18n="tab_exclude">Exclude Apps</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-access" onclick="switchTab('tab-access', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="tab_access">Access permissions</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-routing" onclick="switchTab('tab-routing', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5v-4a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/></svg><span data-i18n="tab_routing">Routing Settings</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-hosts" onclick="switchTab('tab-hosts', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span data-i18n="tab_hosts">Custom Hosts</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-log" onclick="switchTab('tab-log', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><span data-i18n="tab_log">Xray Log</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-latency" onclick="switchTab('tab-latency', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M14 6h4v4"/></svg><span data-i18n="tab_latency">Network Latency</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-traffic" onclick="switchTab('tab-traffic', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-8M21 19H3"/></svg><span data-i18n="tab_traffic">Traffic Monitor</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-appsettings" onclick="switchTab('tab-appsettings', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span data-i18n="tab_appsettings">App Settings</span></button>
+                        <button type="button" role="menuitem" class="tab-menu-item" data-tab="tab-about" onclick="switchTab('tab-about', event)"><svg class="vf-nav-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg><span data-i18n="tab_about">About</span></button>
                     </div>
                 </div>
                 </div>
             </div>
-            <div class="header-top-row">
-              <div style="flex: 1; min-width: 0;">
+            <section class="vf-hero">
+              <div class="vf-hero-main">
+                <span class="vf-hero-label">V2FLUX ENGINE</span>
                 <div class="status-badge" id="service-status" role="button" tabindex="0"
                         onclick="openProxyInfo()"
                         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProxyInfo();}">Status: Checking...</div>
                 <div class="status-ip" id="status-ip" data-i18n="status_ip_hint">Tap the status to check</div>
               </div>
-            </div>
-            <section class="control-actions header-control-actions">
-                <button class="btn btn-start" onclick="toggleService('start')" data-i18n="btn_start">Start Engine</button>
-                <button class="btn btn-stop" onclick="toggleService('stop')" data-i18n="btn_stop">Stop Engine</button>
+              <span class="vf-hero-mark" aria-hidden="true"><svg width="92" height="92" viewBox="0 0 192 192" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M43 43 L96 103 L149 43" stroke="rgba(255,255,255,.28)" stroke-width="20"/><path d="M43 86 L96 146 L149 86" stroke="rgba(111,211,197,.55)" stroke-width="20"/></svg></span>
+              <section class="control-actions header-control-actions">
+                <button class="btn btn-start" onclick="toggleService('start')"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="btn_start">Start Engine</span></button>
+                <button class="btn btn-stop" onclick="toggleService('stop')"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-i18n="btn_stop">Stop Engine</span></button>
+              </section>
             </section>
         </header>
 
@@ -1176,6 +1179,14 @@
             </section>
         </div>
     </div>
+
+        <nav class="vf-bottombar" aria-label="Primary">
+            <button type="button" class="vf-bottom-item" data-bottom-tab="tab-dashboard" onclick="switchTab('tab-dashboard', event)"><svg class="vf-bottom-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 1 1 16 0"/><path d="M12 13l4-4"/><path d="M4 19h16"/></svg><span data-i18n="tab_dashboard">Dashboard</span></button>
+            <button type="button" class="vf-bottom-item" data-bottom-tab="tab-routing" onclick="switchTab('tab-routing', event)"><svg class="vf-bottom-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5v-4a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/></svg><span data-i18n="tab_routing">Routing Settings</span></button>
+            <button type="button" class="vf-bottom-item" data-bottom-tab="tab-traffic" onclick="switchTab('tab-traffic', event)"><svg class="vf-bottom-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-8M21 19H3"/></svg><span data-i18n="tab_traffic">Traffic Monitor</span></button>
+            <button type="button" class="vf-bottom-item" data-bottom-tab="tab-log" onclick="switchTab('tab-log', event)"><svg class="vf-bottom-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><span data-i18n="tab_log">Xray Log</span></button>
+            <button type="button" class="vf-bottom-item" data-bottom-tab="menu" onclick="toggleTabMenu(event)"><svg class="vf-bottom-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i18n="tab_menu">Menu</span></button>
+        </nav>
     <script src="native-shim.js"></script>
     <script src="helper.js"></script>
     <script src="i18n.js"></script>
@@ -1389,7 +1400,7 @@ extras  uri, name, exclude</pre>
                 <!-- WireGuard-specific fields -->
                 <div id="subfields-wireguard" class="conditional-fields" style="display:none;">
                     <div class="edit-item-field" style="flex-basis:100%;">
-                        <button type="button" id="btn-generate-warp" class="btn btn-secondary" onclick="generateWarpAccount()" data-i18n="btn_generate_warp" style="width:100%;">🌐 Generate built-in WARP account</button>
+                        <button type="button" id="btn-generate-warp" class="btn btn-secondary" onclick="generateWarpAccount()" data-i18n="btn_generate_warp" style="width:100%;">Generate built-in WARP account</button>
                         <small data-i18n="hint_generate_warp" style="opacity:.7;display:block;margin-top:4px;">Registers a free Cloudflare WARP account and fills the fields below. Run again anytime for a new account.</small>
                     </div>
                     <div class="edit-item-field">
@@ -1893,7 +1904,7 @@ extras  uri, name, exclude</pre>
                 </div>
                 <div id="chain-hop-list" class="chain-hop-list"></div>
                 <div class="chain-arrow">↓</div>
-                <div class="chain-internet-label" data-i18n="chain_internet">🌐 Internet</div>
+                <div class="chain-internet-label" data-i18n="chain_internet">Internet</div>
             </div>
         </div>
     </div>
@@ -2308,7 +2319,7 @@ extras  uri, name, exclude</pre>
         </div>
     </div>
 
-    <div id="loading-overlay" class="modal-overlay" style="display: none; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(3px);">
+    <div id="loading-overlay" class="modal-overlay" style="display: none; justify-content: center; align-items: center; z-index: 9999;">
         <div style="background: rgba(0, 0, 0, 0.85); padding: 24px 40px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 16px; border: 1px solid #333; box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
             <div class="spinner"></div>
             <div id="loading-text" style="color: #fff; font-size: 15px; font-weight: 500;" data-i18n="loading_please_wait">Please wait...</div>

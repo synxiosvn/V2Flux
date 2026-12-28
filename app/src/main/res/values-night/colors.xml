@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- V2Flux dark tokens: neutral charcoal, teal accent. -->
-    <color name="mv_bg">#121414</color>
-    <color name="mv_surface_container">#1B1E1D</color>
-    <color name="mv_surface_container_high">#242827</color>
-    <color name="mv_on_surface">#E7E9E7</color>
-    <color name="mv_on_surface_variant">#A7ADAA</color>
+    <color name="mv_bg">#121614</color>
+    <color name="mv_surface_container">#1B201E</color>
+    <color name="mv_surface_container_high">#242B28</color>
+    <color name="mv_on_surface">#E9EDEA</color>
+    <color name="mv_on_surface_variant">#9BA79F</color>
     <color name="mv_primary">#6FD3C5</color>
     <color name="mv_on_primary">#06302B</color>
     <color name="mv_primary_container">#0B4F49</color>

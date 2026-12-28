@@ -1,3 +1,14 @@
+# V2Flux v1.0.1 Release Notes
+
+Interface release. The control board is rebuilt with its own visual language instead of the upstream look; no feature, protocol, parser or config generation changed.
+
+- **New interface, from scratch:** `style.css` was rewritten wholesale (the old upstream stylesheet and its override layer are gone). Warm paper background, ink text, one teal accent, hairline borders, flat surfaces — no gradients, glow, glass or decorative emoji. Full light and dark themes, and the custom accent color / wallpaper settings still apply.
+- **New chrome:** brand header with the Flux mark and wordmark, a deep-teal engine hero with live status, active node, exit IP and start/stop controls, a fixed bottom tab bar on phones (Dashboard / Routing / Traffic / Log / Menu) and a left navigation rail on desktop. The full menu opens as a bottom sheet with line icons.
+- **Cleaner lists:** connection categories and nodes are flat rows with mono protocol/address meta and a clear selected state; settings, routing, hosts, app exclusion and access permissions use grouped lists with teal switches; modals are bottom sheets on phones. The remote WebUI login page and the native welcome/setup screens match the same palette.
+- Everything else is unchanged: VLESS, VMess, Trojan, Shadowsocks, Hysteria2, WireGuard, MASQUE, SOCKS5, HTTP/HTTPS proxy, freedom/direct, proxy chain, policy groups, subscriptions, routing rules, root and non-root modes.
+
+---
+
 # V2Flux v1.0.0 Release Notes
 
 First V2Flux release. V2Flux is a fork of Magic V2Ray (HuskyDG @vincentng295, based on v8.1.3-alpha) with the full feature set and protocol support kept intact.

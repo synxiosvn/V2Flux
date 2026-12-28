@@ -45,9 +45,9 @@ Tải APK tại [Releases](https://github.com/synxiosvn/V2Flux/releases):
 
 | File | Máy |
 |---|---|
-| `v2flux-v1.0.0-arm64-v8a.apk` | Android 64-bit (hầu hết máy hiện nay) |
-| `v2flux-v1.0.0-armeabi-v7a.apk` | Android 32-bit (máy cũ) |
-| `v2flux-v1.0.0-universal.apk` | Mọi ABI (file lớn hơn) |
+| `v2flux-v1.0.1-arm64-v8a.apk` | Android 64-bit (hầu hết máy hiện nay) |
+| `v2flux-v1.0.1-armeabi-v7a.apk` | Android 32-bit (máy cũ) |
+| `v2flux-v1.0.1-universal.apk` | Mọi ABI (file lớn hơn) |
 
 Kiểm tra toàn vẹn bằng `SHA256SUMS.txt` đính kèm release.
 
@@ -146,9 +146,9 @@ Download an APK from [Releases](https://github.com/synxiosvn/V2Flux/releases):
 
 | File | Device |
 |---|---|
-| `v2flux-v1.0.0-arm64-v8a.apk` | 64-bit Android (most current phones) |
-| `v2flux-v1.0.0-armeabi-v7a.apk` | 32-bit Android (older phones) |
-| `v2flux-v1.0.0-universal.apk` | All ABIs (larger file) |
+| `v2flux-v1.0.1-arm64-v8a.apk` | 64-bit Android (most current phones) |
+| `v2flux-v1.0.1-armeabi-v7a.apk` | 32-bit Android (older phones) |
+| `v2flux-v1.0.1-universal.apk` | All ABIs (larger file) |
 
 Verify integrity with the attached `SHA256SUMS.txt`.
 

@@ -2310,7 +2310,7 @@ function _mkDirectNodeItem() {
     actions.className = 'node-actions-container';
     if (isSelected) {
         const pin = document.createElement('span');
-        pin.textContent = '📌';
+        pin.className = 'node-pin';
         actions.appendChild(pin);
     }
     item.appendChild(actions);
@@ -2474,8 +2474,8 @@ function renderProfiles() {
             } else if (isChain) {
                 const chainHops = parseChainHops(node.rawUri);
                 metaLine = chainHops.length
-                    ? `⛓ CHAIN: ${chainHops.map(hop => hop.split('://')[0].toUpperCase()).join(' → ')}`
-                    : '⛓ CHAIN';
+                    ? `CHAIN: ${chainHops.map(hop => hop.split('://')[0].toUpperCase()).join(' → ')}`
+                    : 'CHAIN';
             } else {
                 // Assigned via textContent below, so no manual escaping here.
                 metaLine = `${(node.protocol || '').toUpperCase()} | ${bracketIPv6(node.address)}:${node.port}`;
@@ -2504,7 +2504,7 @@ function renderProfiles() {
             actions.className = 'node-actions-container';
             if (isSelected) {
                 const pin = document.createElement('span');
-                pin.textContent = '📌';
+                pin.className = 'node-pin';
                 actions.appendChild(pin);
             }
 
@@ -4756,6 +4756,7 @@ function _switchTabNow(tabId, evt) {
     });
 
     document.getElementById(tabId).classList.add('active');
+    document.body.dataset.tab = tabId;   // V2Flux bottom bar active state
     // Was reading the deprecated global `event`, which is undefined in strict
     // mode and on non-Chromium engines. Fall back to matching by tab id.
     const trigger = (evt && evt.currentTarget)
@@ -9478,7 +9479,7 @@ function _policyGroupMeta(g) {
     const parts = [t(POLICY_GROUP_TYPE_KEYS[g.type] || 'pg_type_random'), g.category || t('opt_pg_all')];
     if ((g.filter || '').trim()) parts.push(`/${g.filter.trim()}/i`);
     parts.push(t('pg_nodes_count', { count: _policyGroupNodes(g).length }));
-    return '⚖ ' + parts.join(' | ');
+    return parts.join(' | ');
 }
 
 // Groups created by the earlier version were kept in advSettings.policyGroups;

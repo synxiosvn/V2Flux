@@ -3,11 +3,11 @@
     <!-- V2Flux flat palette: warm neutral surfaces, one restrained teal accent.
          values-night/colors.xml holds the dark tokens. Setup/welcome screens only;
          the WebUI is themed by theme.js with the same seed. -->
-    <color name="mv_bg">#F7F7F5</color>
+    <color name="mv_bg">#F4F3EF</color>
     <color name="mv_surface_container">#FFFFFF</color>
-    <color name="mv_surface_container_high">#EFEFEC</color>
-    <color name="mv_on_surface">#171A19</color>
-    <color name="mv_on_surface_variant">#5A605E</color>
+    <color name="mv_surface_container_high">#ECEAE2</color>
+    <color name="mv_on_surface">#17201D</color>
+    <color name="mv_on_surface_variant">#68736E</color>
     <color name="mv_primary">#0F766E</color>
     <color name="mv_on_primary">#FFFFFF</color>
     <color name="mv_primary_container">#D7ECE9</color>
@@ -20,5 +20,5 @@
     <color name="mv_error_container">#F9DEDC</color>
     <color name="mv_ripple">#330F766E</color>
     <color name="mv_ripple_on_primary">#33FFFFFF</color>
-    <color name="mv_card_stroke">#1F171A19</color>
+    <color name="mv_card_stroke">#E2E0D8</color>
 </resources>
