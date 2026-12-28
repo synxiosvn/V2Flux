@@ -413,7 +413,7 @@ input[type="checkbox"] {
     appearance: none;
     -webkit-appearance: none;
     flex: none;
-    width: 48px; height: 28px;
+    width: 52px; height: 32px;
     margin: 0;
     border-radius: 999px;
     background: var(--vf-line-strong);
@@ -425,13 +425,15 @@ input[type="checkbox"] {
 input[type="checkbox"]::after {
     content: "";
     position: absolute; top: 3px; left: 3px;
-    width: 22px; height: 22px; border-radius: 50%;
+    width: 26px; height: 26px; border-radius: 50%;
     background: #FFFFFF;
     box-shadow: 0 1px 3px rgba(0, 0, 0, .28);
     transition: transform .15s ease;
 }
 input[type="checkbox"]:checked { background: var(--vf-accent); }
 input[type="checkbox"]:checked::after { transform: translateX(20px); }
+/* A switch must never stretch: form rules below set width:100% on inputs. */
+input[type="checkbox"] { width: 52px !important; height: 32px !important; min-height: 0; }
 input[type="checkbox"]:disabled { opacity: .4; cursor: default; }
 /* Small inline checkboxes (log auto-refresh, remember-me) stay switches too. */
 .log-autorefresh-label input[type="checkbox"],
@@ -499,7 +501,12 @@ input[type="checkbox"]:disabled { opacity: .4; cursor: default; }
     border-left: 2px solid var(--vf-accent-soft);
 }
 .sub-setting-panel .setting-item-row:first-child { border-top: 0; }
-.conditional-fields { }
+/* JS shows these containers with inline display:flex — they are field
+   stacks, so the direction must be column or every field gets squeezed
+   into one row of narrow columns (the v1.0.1 Security-section breakage). */
+.conditional-fields { flex-direction: column; min-width: 0; }
+.conditional-fields > * { min-width: 0; width: 100%; }
+#spoof-fields { width: 100%; min-width: 0; }
 
 .field-hint, .routing-strategy-hint {
     display: block;
@@ -1225,8 +1232,8 @@ html[data-theme="dark"] .log-output { background: #0D100F; }
     border-top: 1px solid var(--vf-line);
 }
 .settings-group-box > .pinfo-row:first-of-type { border-top: 0; }
-.pinfo-row span { color: var(--vf-mut); font-size: 14px; font-weight: 600; flex: none; }
-.pinfo-row b { font: 650 14px var(--vf-mono); text-align: right; overflow-wrap: anywhere; }
+.pinfo-row span { color: var(--vf-mut); font-size: 14px; font-weight: 600; flex: 1; min-width: 0; overflow-wrap: break-word; }
+.pinfo-row b { font: 650 14px var(--vf-mono); text-align: right; overflow-wrap: anywhere; min-width: 0; }
 
 .about-panel { }
 .about-hero {
@@ -1323,17 +1330,25 @@ html[data-theme="dark"] .log-output { background: #0D100F; }
 .edit-item-field {
     display: flex; flex-direction: column; gap: 7px;
     margin-bottom: 14px;
+    min-width: 0; width: 100%;
 }
 .edit-item-field > label {
     font-size: 12px; font-weight: 750;
-    letter-spacing: .1em; text-transform: uppercase;
+    letter-spacing: .08em; text-transform: uppercase;
     color: var(--vf-mut);
+    min-width: 0; overflow-wrap: break-word;
 }
-.edit-item-field input, .edit-item-field select, .edit-item-field textarea { width: 100%; min-height: 48px; }
-.edit-item-field small { color: var(--vf-mut); font-size: 12.5px; line-height: 1.45; }
+.edit-item-field input:not([type="checkbox"]),
+.edit-item-field select, .edit-item-field textarea {
+    width: 100%; min-width: 0; min-height: 48px;
+}
+.edit-item-field small { color: var(--vf-mut); font-size: 12.5px; line-height: 1.45; overflow-wrap: break-word; }
 .edit-item-field .toggle-row, .edit-item-field.toggle-row {
     flex-direction: row; align-items: center; justify-content: space-between;
+    gap: 16px; width: 100%; min-width: 0;
 }
+.toggle-row > label { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.toggle-row > input[type="checkbox"] { flex: none; }
 
 .outbound-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .outbound-options button, .outbound-options .choice {
@@ -1563,7 +1578,7 @@ html[data-theme="dark"] .log-output { background: #0D100F; }
     cursor: pointer;
 }
 .sio-scope:first-child { border-top: 0; }
-.sio-selectrow { display: flex; gap: 18px; padding: 4px 2px 10px; }
+.sio-selectrow { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 4px 2px 10px; }
 .sio-link { color: var(--vf-accent); font-weight: 700; font-size: 14px; padding: 4px 0; }
 .sio-warn {
     margin-top: 12px; padding: 11px 13px;
@@ -1647,6 +1662,38 @@ html[data-theme="dark"] .toast-error { color: #2A0E0C; }
 #loading-text { color: var(--vf-ink) !important; }
 .loading { opacity: .6; pointer-events: none; }
 
+/* ================= Mobile forms: one column, nothing squeezed ================= */
+
+@media (max-width: 640px) {
+    /* Label + control rows stack: label on top, control full width.
+       Toggle rows keep label left / switch right. */
+    .setting-item-row { flex-wrap: wrap; row-gap: 8px; }
+    .setting-item-row.toggle-row { flex-wrap: nowrap; }
+    .setting-item-row.toggle-row > label { flex: 1; min-width: 0; }
+    .setting-item-row > label { flex: 1 1 60%; }
+    .setting-item-row > select,
+    .setting-item-row > input[type="text"],
+    .setting-item-row > input[type="number"],
+    .setting-item-row > input[type="password"],
+    .setting-item-row > input[type="url"],
+    .setting-item-row > input[type="search"],
+    .setting-item-row > textarea {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+    }
+    .setting-item-row > input[type="range"],
+    .setting-item-row > input[type="color"] { flex: none; }
+    .setting-item-column { flex-direction: column; align-items: stretch; }
+    .sub-setting-panel { padding-left: 12px; }
+    .modal-body { padding-left: 14px; padding-right: 14px; }
+    .edit-item-field > label { letter-spacing: .06em; }
+    .dns-add-row { flex-wrap: wrap; }
+    .dns-add-row > input { flex: 1 1 100%; min-width: 0; }
+    .hosts-row, .exclude-row, .access-row { min-width: 0; }
+    .latency-network-info { grid-template-columns: 1fr 1fr; }
+}
+
 /* ================= Desktop: left rail ================= */
 
 @media (min-width: 900px) {
@@ -1684,9 +1731,6 @@ html[data-theme="dark"] .toast-error { color: #2A0E0C; }
     .latency-stats-row { grid-template-columns: repeat(2, 1fr); }
     .latency-network-info { grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
     .latency-network-item { padding: 9px 10px; }
-    .setting-item-row > select,
-    .setting-item-row > input[type="text"],
-    .setting-item-row > input[type="number"] { width: 42%; }
     .vf-wordmark small { font-size: 8.5px; letter-spacing: .14em; }
     .vf-wordmark h1 { font-size: 21px; }
     .vf-logo { width: 40px; height: 40px; border-radius: 12px; }

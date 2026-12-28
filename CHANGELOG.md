@@ -1,3 +1,9 @@
+# V2Flux v1.0.2 Release Notes
+
+Form layout fix. The node editor's conditional sections (TLS/Security, transport subfields, WireGuard/Hysteria2/MASQUE fields) were squeezed into narrow side-by-side columns on phones, and switches stretched across the row. Fields now stack one per row at full width on mobile, labels wrap normally, switches keep their standard size, and settings rows with a select or text input stack label-over-control. No feature, protocol, parser or config generation changed.
+
+---
+
 # V2Flux v1.0.1 Release Notes
 
 Interface release. The control board is rebuilt with its own visual language instead of the upstream look; no feature, protocol, parser or config generation changed.
